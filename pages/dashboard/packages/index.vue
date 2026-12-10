@@ -50,7 +50,11 @@
                 </span>
               </td>
               <td class="px-6 py-4">
-                <button @click="editPackage(pkg)" class="font-medium text-brand-blue hover:underline">Edit</button>
+                <div class="flex items-center gap-3 whitespace-nowrap">
+                  <button @click="openShare(pkg)" class="font-bold text-brand-green hover:underline">Share</button>
+                  <button @click="editPackage(pkg)" class="font-medium text-brand-blue hover:underline">Edit</button>
+                  <button @click="removePackage(pkg)" class="font-medium text-red-600 hover:underline">Delete</button>
+                </div>
               </td>
             </tr>
             <tr v-if="packages.length === 0">
@@ -244,6 +248,50 @@
         </div>
       </div>
     </UiBaseModal>
+
+    <!-- Share Modal -->
+    <UiBaseModal :show="showShareModal" title="Share this package" @close="closeShare" maxWidth="max-w-xl" contentClass="p-5">
+      <div v-if="shareLoading" class="py-10 text-center text-sm font-bold text-gray-400">Preparing share content…</div>
+
+      <div v-else-if="share" class="space-y-5">
+        <img v-if="share.image" :src="share.image" :alt="share.title" class="h-40 w-full rounded-xl object-cover" />
+
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Public link</p>
+          <div class="flex gap-2">
+            <input :value="share.url" readonly class="flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700" />
+            <button class="rounded-lg bg-brand-blue px-4 py-2 text-xs font-bold text-white hover:opacity-90" @click="copyText(share.url, 'Link copied')">Copy</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Caption</p>
+          <textarea v-model="share.caption" rows="6" class="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700" />
+          <div class="flex flex-wrap gap-2">
+            <button class="rounded-lg bg-brand-green px-4 py-2 text-xs font-bold text-white hover:opacity-90" @click="copyText(share.caption, 'Caption copied')">Copy caption</button>
+            <button class="rounded-lg border border-gray-200 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50" @click="downloadImage">Download image</button>
+            <button class="rounded-lg border border-gray-200 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50" @click="nativeShare">Share…</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Post to</p>
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <button v-for="platform in sharePlatforms" :key="platform.key"
+              class="rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700 hover:border-brand-blue hover:text-brand-blue"
+              @click="openPlatform(platform)">{{ platform.label }}</button>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener"
+               class="rounded-lg border border-gray-200 px-3 py-2 text-center text-xs font-bold text-gray-700 hover:border-pink-500 hover:text-pink-600">Instagram</a>
+          </div>
+          <p class="text-[11px] leading-relaxed text-gray-500">
+            Instagram has no web share link: copy the caption and download the image above, then post it.
+            On a phone, use <strong>Share…</strong> to send it straight to the Instagram app.
+          </p>
+        </div>
+      </div>
+
+      <p v-else class="py-8 text-center text-sm text-gray-500">Could not prepare share content for this package.</p>
+    </UiBaseModal>
   </div>
 </template>
 
@@ -297,6 +345,91 @@ const calculatedTotalPrice = computed(() => {
   const discount = Number(form.value.discountPercentage) || 0;
   return base * (1 - (discount / 100));
 })
+
+const showShareModal = ref(false)
+const shareLoading = ref(false)
+const share = ref<any>(null)
+
+const sharePlatforms = [
+  { key: 'facebook', label: 'Facebook' },
+  { key: 'x', label: 'X' },
+  { key: 'whatsapp', label: 'WhatsApp' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'telegram', label: 'Telegram' },
+  { key: 'pinterest', label: 'Pinterest' },
+  { key: 'email', label: 'Email' },
+]
+
+const openShare = async (pkg: any) => {
+  showShareModal.value = true
+  shareLoading.value = true
+  share.value = null
+  try {
+    const res: any = await packagesApi.getShare(pkg._id)
+    share.value = res?.data?.data ?? res?.data ?? null
+  } catch (error: any) {
+    showToast({ title: 'Share failed', message: error?.message || 'Could not prepare share content', toastType: 'error' })
+  } finally {
+    shareLoading.value = false
+  }
+}
+
+const closeShare = () => {
+  showShareModal.value = false
+  share.value = null
+}
+
+const copyText = async (text: string, message: string) => {
+  try {
+    await navigator.clipboard.writeText(text)
+    showToast({ title: message, message: '', toastType: 'success' })
+  } catch {
+    showToast({ title: 'Copy failed', message: 'Copy it manually from the field', toastType: 'error' })
+  }
+}
+
+const openPlatform = (platform: any) => {
+  const url = share.value?.platforms?.[platform.key]
+  if (url) window.open(url, '_blank', 'noopener,noreferrer')
+}
+
+const nativeShare = async () => {
+  if (!share.value || !navigator.share) {
+    return copyText(share.value?.caption || '', 'Caption copied')
+  }
+  try {
+    await navigator.share({ title: share.value.title, text: share.value.caption, url: share.value.url })
+  } catch { /* user cancelled */ }
+}
+
+const downloadImage = async () => {
+  if (!share.value?.image) return
+  try {
+    const response = await fetch(share.value.image)
+    const blob = await response.blob()
+    const href = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = href
+    link.download = `${(share.value.title || 'package').replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.jpg`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(href)
+  } catch {
+    showToast({ title: 'Download failed', message: 'Open the image in a new tab to save it', toastType: 'error' })
+  }
+}
+
+const removePackage = async (pkg: any) => {
+  if (!confirm(`Delete "${pkg.name}"? This cannot be undone.`)) return
+  try {
+    await packagesApi.remove(pkg._id)
+    showToast({ title: 'Package deleted', message: '', toastType: 'success' })
+    await fetchPackages()
+  } catch (error: any) {
+    showToast({ title: 'Delete failed', message: error?.message || 'Try again', toastType: 'error' })
+  }
+}
 
 const fetchPackages = async () => {
   loading.value = true

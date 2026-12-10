@@ -36,7 +36,7 @@
           {{ item.name }}
           <div v-if="isActive(item.href)" class="ml-auto w-1.5 h-1.5 rounded-full bg-white opacity-80" />
         </NuxtLink>
-        <div class="mt-6 px-1">
+        <div v-if="hasPermission('manage_support')" class="mt-6 px-1">
            <NuxtLink to="/dashboard/support" class="flex items-center justify-between w-full p-4 bg-white border border-gray-200 rounded-2xl text-gray-700 hover:border-gray-300 hover:bg-gray-50 transition-all group">
               <div class="flex items-center gap-3">
                  <div class="h-8 w-8 rounded-lg bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 group-hover:text-gray-900 transition-colors">
@@ -183,6 +183,7 @@ const { connect, newMessages } = useRealtime()
 const totalUnreadMessages = computed(() => newMessages.value.length)
 
 const route = useRoute()
+const router = useRouter()
 const isMobileMenuOpen = ref(false)
 const showLogoutModal = ref(false)
 const mounted = ref(false)
@@ -238,6 +239,52 @@ const userDisplayRole = computed(() => {
   if (typeof user.value.role === 'object') return user.value.role.name.replace('_', ' ').toUpperCase()
   if (user.value.role === 'super_admin') return 'SUPER ADMIN'
   return user.value.role.toString().length > 20 ? 'ADMIN' : user.value.role.replace('_', ' ').toUpperCase()
+})
+
+// Route → permission. Anything not listed requires only admin-panel access.
+const routePermissions: Record<string, string> = {
+  '/dashboard': 'view_dashboard',
+  '/dashboard/packages': 'manage_packages',
+  '/dashboard/agents': 'manage_agents',
+  '/dashboard/tenants': 'manage_tenants',
+  '/dashboard/users': 'manage_team',
+  '/dashboard/bookings': 'view_bookings',
+  '/dashboard/revenue': 'audit_revenue',
+  '/dashboard/storage': 'manage_storage',
+  '/dashboard/emails': 'manage_emails',
+  '/dashboard/campaigns': 'manage_campaigns',
+  '/dashboard/support': 'manage_support',
+  '/dashboard/fraud': 'manage_fraud',
+  '/dashboard/roles': 'manage_roles',
+  '/dashboard/settings': 'manage_settings',
+}
+
+const isSuperAdmin = computed(() => {
+  if (!user.value) return false
+  const roleName = typeof user.value.role === 'object' ? user.value.role?.name : user.value.role
+  return roleName === 'super_admin'
+})
+
+const hasPermission = (permission: string) => {
+  if (isSuperAdmin.value) return true
+  const perms = user.value?.permissions || []
+  return perms.includes('all') || perms.includes(permission)
+}
+
+/**
+ * A role may only open the screens it has permission for. Someone with just
+ * `manage_packages` (Social Media Manager) is bounced to Packages if they land
+ * on the dashboard or type another URL.
+ */
+watchEffect(() => {
+  if (!user.value) return
+  const match = Object.keys(routePermissions)
+    .filter((path) => route.path === path || route.path.startsWith(`${path}/`))
+    .sort((a, b) => b.length - a.length)[0]
+  if (!match) return
+  if (hasPermission(routePermissions[match])) return
+  const fallback = filteredNavigation.value[0]?.href || '/dashboard'
+  if (route.path !== fallback) router.replace(fallback)
 })
 
 const isActive = (href: string) => {

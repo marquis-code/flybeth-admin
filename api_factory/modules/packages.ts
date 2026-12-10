@@ -12,7 +12,12 @@ export const packagesApi = {
     },
     update(id: string, data: any) {
         return GATEWAY_ENDPOINT.post(`/packages/${id}`, data);
-    }
-    // NOTE: a `delete(id)` helper was removed here — the main backend exposes
-    // no `DELETE /packages/:id` route and no admin page called it (dead code).
+    },
+    remove(id: string) {
+        return GATEWAY_ENDPOINT.delete(`/packages/${id}`);
+    },
+    /** Public URL, ready-to-post caption, hashtags and per-platform share links. */
+    getShare(id: string) {
+        return GATEWAY_ENDPOINT.get(`/packages/${id}/share`);
+    },
 };
