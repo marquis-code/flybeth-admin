@@ -254,7 +254,13 @@
       <div v-if="shareLoading" class="py-10 text-center text-sm font-bold text-gray-400">Preparing share content…</div>
 
       <div v-else-if="share" class="space-y-5">
-        <img v-if="share.image" :src="share.image" :alt="share.title" class="h-40 w-full rounded-xl object-cover" />
+        <div class="relative">
+          <img v-if="share.image" :src="share.image" :alt="share.title" class="h-40 w-full rounded-xl object-cover" />
+          <label class="absolute bottom-2 right-2 cursor-pointer rounded-lg bg-white/95 px-3 py-1.5 text-[11px] font-bold text-gray-800 shadow-sm hover:bg-white">
+            {{ replacingImage ? 'Uploading…' : 'Upload new image' }}
+            <input type="file" accept="image/*" class="hidden" :disabled="replacingImage" @change="replaceShareImage" />
+          </label>
+        </div>
 
         <div class="space-y-1.5">
           <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Public link</p>
@@ -360,8 +366,36 @@ const sharePlatforms = [
   { key: 'email', label: 'Email' },
 ]
 
+const replacingImage = ref(false)
+const sharePackageId = ref('')
+
+const replaceShareImage = async (event: any) => {
+  const file = event.target.files?.[0]
+  if (!file || !share.value) return
+  replacingImage.value = true
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('folder', 'packages')
+    const uploaded: any = await adminApiFactory.uploadFile(formData)
+    const url = uploaded?.data?.data?.url || uploaded?.data?.url || uploaded?.data
+    if (!url || typeof url !== 'string') throw new Error('Upload failed')
+
+    await packagesApi.update(sharePackageId.value, { images: [url] })
+    share.value.image = url
+    await fetchPackages()
+    showToast({ title: 'Image updated', message: 'This package now uses the new image', toastType: 'success' })
+  } catch (error: any) {
+    showToast({ title: 'Upload failed', message: error?.message || 'Try a smaller image', toastType: 'error' })
+  } finally {
+    replacingImage.value = false
+    event.target.value = ''
+  }
+}
+
 const openShare = async (pkg: any) => {
   showShareModal.value = true
+  sharePackageId.value = pkg._id
   shareLoading.value = true
   share.value = null
   try {
