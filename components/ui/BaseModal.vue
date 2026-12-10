@@ -20,7 +20,7 @@
           @click.stop
         >
           <!-- Header -->
-          <div class="modal-head flex shrink-0 items-center justify-between gap-3 border-b border-gray-200 px-5 py-4 sm:px-6">
+          <div class="modal-head flex shrink-0 items-center justify-between gap-3 border-b border-gray-200 px-4 py-3.5 sm:px-6 sm:py-4">
             <h3 class="min-w-0 truncate text-[17px] font-bold text-gray-900 sm:text-lg">{{ title }}</h3>
             <button
               @click="close"
@@ -32,14 +32,14 @@
           </div>
 
           <!-- Content -->
-          <div class="modal-body flex-1 overflow-y-auto overscroll-contain" :class="contentClass || 'px-5 py-4 sm:px-6'">
+          <div class="modal-body flex-1 overflow-y-auto overscroll-contain" :class="contentClass || 'px-4 py-4 sm:px-6'">
             <slot />
           </div>
 
           <!-- Footer -->
           <div
             v-if="$slots.footer"
-            class="modal-foot flex shrink-0 justify-end gap-3 border-t border-gray-100 bg-gray-50/60 px-5 py-4 sm:rounded-b-[2rem] sm:px-6"
+            class="modal-foot flex shrink-0 justify-end gap-3 border-t border-gray-100 bg-gray-50/60 px-4 py-3.5 sm:rounded-b-[2rem] sm:px-6 sm:py-4"
           >
             <slot name="footer" />
           </div>

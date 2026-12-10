@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-10 pb-12">
+  <div class="space-y-6 pb-10 sm:space-y-10">
     <!-- Header Section -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
        <div class="space-y-1">
@@ -7,7 +7,7 @@
          <p class="text-gray-600 font-medium text-sm">Curate and manage vacation packages and special deals</p>
        </div>
        <div class="flex items-center gap-3">
-         <UiBaseButton variant="primary" size="lg" @click="openCreateModal">
+         <UiBaseButton variant="primary" @click="openCreateModal">
            <PlusIcon class="h-5 w-5 mr-2" />
            Create Package
          </UiBaseButton>
@@ -29,7 +29,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span v-if="pkg.isFeatured" class="rounded-full bg-yellow-100 px-2 py-0.5 text-[10px] font-bold text-yellow-800">Featured</span>
-                  <h3 class="truncate text-sm font-bold text-gray-900">{{ pkg.name }}</h3>
+                  <h3 class="text-sm font-bold leading-snug text-gray-900">{{ pkg.name }}</h3>
                 </div>
                 <p class="mt-1 text-xs text-gray-500">{{ pkg.destination }} · {{ pkg.duration }} nights</p>
               </div>
@@ -138,7 +138,7 @@
                   <textarea v-model="form.description" rows="3" placeholder="Describe what makes this package special..." class="block w-full rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-brand-blue sm:text-sm p-3.5 bg-gray-50/50" required></textarea>
                 </div>
                 
-                <div class="grid grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                   <div class="relative">
                     <label class="block text-sm font-bold text-gray-700 mb-1">Destination <span class="text-red-500">*</span></label>
                     <div class="relative w-full overflow-visible">
@@ -175,7 +175,7 @@
                   />
                 </div>
 
-                <div class="grid grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                   <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Base Price ($) <span class="text-red-500">*</span></label>
                     <input v-model="form.basePrice" type="number" min="0" step="0.01" class="block w-full rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-brand-blue sm:text-sm p-3.5 bg-gray-50/50" required />
@@ -236,7 +236,7 @@
                   </div>
                 </div>
                 
-                <div class="grid grid-cols-2 gap-5 pt-2">
+                <div class="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 sm:gap-5">
                   <!-- Quality Rating -->
                   <div>
                     <label class="block text-sm font-bold text-gray-700 mb-1">Quality Rating (Stars)</label>
@@ -264,19 +264,22 @@
           </Transition>
         </div>
 
-        <div class="mt-10 flex justify-between gap-3 pt-5 border-t">
+      </div>
+
+      <template #footer>
+        <div class="flex w-full items-center justify-between gap-2 sm:justify-end sm:gap-3">
           <UiBaseButton variant="outline" @click="prevStep" :disabled="currentStep === 1">
             <span :class="currentStep === 1 ? 'opacity-50' : ''">Back</span>
           </UiBaseButton>
-          <div class="flex gap-3">
+          <div class="flex gap-2 sm:gap-3">
             <UiBaseButton variant="outline" @click="closeModal" v-if="currentStep < 3">Cancel</UiBaseButton>
-            <UiBaseButton v-if="currentStep < 3" variant="primary" @click="nextStep">Next Step</UiBaseButton>
+            <UiBaseButton v-if="currentStep < 3" variant="primary" @click="nextStep">Next</UiBaseButton>
             <UiBaseButton v-else variant="primary" @click="savePackage" :loading="saving">
               {{ editingPackage ? 'Update Package' : 'Save Package' }}
             </UiBaseButton>
           </div>
         </div>
-      </div>
+      </template>
     </UiBaseModal>
 
     <!-- Share Modal -->

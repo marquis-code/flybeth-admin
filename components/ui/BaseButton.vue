@@ -62,11 +62,11 @@ const variantClasses = computed(() => {
 const sizeClasses = computed(() => {
   switch (props.size) {
     case 'sm':
-      return 'px-5 py-2.5 text-sm'
+      return 'px-3.5 py-2 text-xs sm:text-sm'
     case 'lg':
-      return 'px-10 py-3 text-sm'
+      return 'px-5 py-2.5 text-sm sm:px-6 sm:py-3'
     default:
-      return 'px-8 py-2.5 text-sm'
+      return 'px-4 py-2.5 text-sm sm:px-5'
   }
 })
 </script>
