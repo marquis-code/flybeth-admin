@@ -19,6 +19,9 @@ export const authApiFactory = {
     resetPassword(payload: any) {
         return GATEWAY_ENDPOINT.post("/auth/reset-password", payload);
     },
+    changePassword(payload: { currentPassword: string; newPassword: string }) {
+        return GATEWAY_ENDPOINT_WITH_AUTH.patch("/auth/change-password", payload);
+    },
     verifyOtp(payload: any) {
         return GATEWAY_ENDPOINT.post("/auth/verify-otp", payload);
     },

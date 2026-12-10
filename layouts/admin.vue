@@ -155,7 +155,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useAuth } from '@/composables/modules/auth/useAuth'
-import { 
+import { UserCircleIcon,
   Squares2X2Icon as HomeIcon, 
   UsersIcon, 
   BuildingOfficeIcon as TenantIcon,
@@ -208,6 +208,7 @@ const navigation = [
   { name: 'Packages', href: '/dashboard/packages', icon: GiftIcon, permission: 'manage_packages' },
   { name: 'Roles & Permissions', href: '/dashboard/roles', icon: RolesIcon, permission: 'manage_roles' },
   { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon, permission: 'manage_settings' },
+  { name: 'Account', href: '/dashboard/account', icon: UserCircleIcon, permission: '' },
 ]
 
 const { logout, user } = useAuth()
@@ -226,6 +227,7 @@ const filteredNavigation = computed(() => {
   // Staff and other roles filter by permissions
   if (user.value.permissions?.length > 0) {
     return navigation.filter(item => {
+      if (!item.permission) return true
       return user.value.permissions.includes(item.permission)
     })
   }
