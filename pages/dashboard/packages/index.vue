@@ -272,11 +272,17 @@
 
         <div class="space-y-1.5">
           <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Caption</p>
-          <textarea v-model="share.caption" rows="6" class="w-full rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700" />
+          <PackageCaptionEditor
+            v-model="share.caption"
+            :original="shareCaptionOriginal"
+            :hashtags="share.hashtags"
+            :share-url="share.url"
+            :image="share.image"
+          />
           <div class="flex flex-wrap gap-2">
-            <button class="rounded-lg bg-brand-green px-4 py-2 text-xs font-bold text-white hover:opacity-90" @click="copyText(share.caption, 'Caption copied')">Copy caption</button>
             <button class="rounded-lg border border-gray-200 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50" @click="downloadImage">Download image</button>
             <button class="rounded-lg border border-gray-200 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50" @click="nativeShare">Share…</button>
+            <span class="self-center text-[11px] text-gray-400">Links below use your edited caption.</span>
           </div>
         </div>
 
@@ -366,6 +372,31 @@ const sharePlatforms = [
   { key: 'email', label: 'Email' },
 ]
 
+const shareCaptionOriginal = ref('')
+
+/**
+ * Platform URLs rebuilt from the *edited* caption, so the share text always
+ * matches what the editor shows.
+ */
+const platformLinks = computed(() => {
+  if (!share.value) return {} as Record<string, string>
+  const url = share.value.url || ''
+  const caption = share.value.caption || ''
+  const title = share.value.title || ''
+  const encodedUrl = encodeURIComponent(url)
+  const encodedCaption = encodeURIComponent(caption)
+  const encodedText = encodeURIComponent(`${title} — ${url}`)
+  return {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodedUrl}`,
+    whatsapp: `https://wa.me/?text=${encodedCaption}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    telegram: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
+    pinterest: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`,
+    email: `mailto:?subject=${encodeURIComponent(title)}&body=${encodedCaption}`,
+  }
+})
+
 const replacingImage = ref(false)
 const sharePackageId = ref('')
 
@@ -401,6 +432,7 @@ const openShare = async (pkg: any) => {
   try {
     const res: any = await packagesApi.getShare(pkg._id)
     share.value = res?.data?.data ?? res?.data ?? null
+    shareCaptionOriginal.value = share.value?.caption || ''
   } catch (error: any) {
     showToast({ title: 'Share failed', message: error?.message || 'Could not prepare share content', toastType: 'error' })
   } finally {
@@ -423,7 +455,7 @@ const copyText = async (text: string, message: string) => {
 }
 
 const openPlatform = (platform: any) => {
-  const url = share.value?.platforms?.[platform.key]
+  const url = platformLinks.value[platform.key]
   if (url) window.open(url, '_blank', 'noopener,noreferrer')
 }
 
