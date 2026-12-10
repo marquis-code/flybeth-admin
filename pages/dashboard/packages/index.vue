@@ -21,7 +21,36 @@
         <p class="mt-4 text-sm font-bold text-gray-900/40">Loading packages...</p>
       </div>
       
-      <div v-else class="overflow-x-auto custom-scrollbar w-full">
+      <div v-else>
+        <!-- Mobile: cards keep every action reachable -->
+        <div class="space-y-3 p-3 md:hidden">
+          <article v-for="pkg in packages" :key="`m-${pkg._id}`" class="rounded-xl border border-gray-200 p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span v-if="pkg.isFeatured" class="rounded-full bg-yellow-100 px-2 py-0.5 text-[10px] font-bold text-yellow-800">Featured</span>
+                  <h3 class="truncate text-sm font-bold text-gray-900">{{ pkg.name }}</h3>
+                </div>
+                <p class="mt-1 text-xs text-gray-500">{{ pkg.destination }} · {{ pkg.duration }} nights</p>
+              </div>
+              <span class="shrink-0 rounded-full px-2 py-1 text-[10px] font-bold" :class="pkg.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'">
+                {{ pkg.isActive ? 'Active' : 'Draft' }}
+              </span>
+            </div>
+            <div class="mt-3 flex items-center justify-between gap-3">
+              <span class="text-base font-black text-gray-900">${{ pkg.totalPrice }}</span>
+              <div class="flex items-center gap-2">
+                <button class="rounded-lg bg-brand-green/10 px-3 py-2 text-xs font-bold text-brand-green" @click="openShare(pkg)">Share</button>
+                <button class="rounded-lg bg-brand-blue/10 px-3 py-2 text-xs font-bold text-brand-blue" @click="editPackage(pkg)">Edit</button>
+                <button class="rounded-lg bg-red-50 px-3 py-2 text-xs font-bold text-red-600" @click="removePackage(pkg)">Delete</button>
+              </div>
+            </div>
+          </article>
+          <p v-if="packages.length === 0" class="py-8 text-center text-sm text-gray-500">No packages found. Create one to get started.</p>
+        </div>
+
+        <!-- Tablet / desktop table -->
+        <div class="hidden overflow-x-auto custom-scrollbar w-full md:block">
         <table class="min-w-[650px] w-full text-left text-sm text-gray-500">
           <thead class="text-xs text-gray-700 uppercase bg-gray-50">
             <tr>
@@ -62,6 +91,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
     </UiBaseCard>
 

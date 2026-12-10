@@ -237,8 +237,8 @@
         leave-from-class="opacity-100 translate-y-0 sm:scale-100"
         leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
       >
-        <div v-if="showDownloadModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md" @click.self="showDownloadModal = false">
-          <div class="bg-white rounded-[2.5rem] border border-white/20 w-full max-w-lg shadow-none shadow-slate-900/20" @click.stop>
+        <div v-if="showDownloadModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md sheet-overlay" @click.self="showDownloadModal = false">
+          <div class="bg-white rounded-[2.5rem] border border-white/20 w-full max-w-lg shadow-none shadow-slate-900/20 sheet-panel" @click.stop>
             <div class="px-10 py-8 flex items-center justify-between border-b border-gray-100 rounded-t-[2.5rem]">
               <h3 class="text-2xl font-bold text-gray-900">Download Ledger</h3>
               <button @click="showDownloadModal = false" class="p-2 hover:bg-gray-100 rounded-2xl transition-all text-gray-400 hover:text-gray-900">

@@ -91,7 +91,7 @@
     <Transition name="picker-fade">
       <div 
         v-if="showDatePicker"
-        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 sheet-overlay"
         @click="closeDatePicker"
       >
         <div 
@@ -199,7 +199,7 @@
     <Transition name="picker-fade">
       <div 
         v-if="showTimePicker"
-        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 sheet-overlay"
         @click="closeTimePicker"
       >
         <div 

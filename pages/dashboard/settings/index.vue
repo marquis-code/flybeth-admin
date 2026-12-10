@@ -987,8 +987,8 @@
 
     <!-- Modal for Adding / Editing Bank Account -->
     <Teleport to="body">
-      <div v-if="showAccountModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
-        <div class="bg-white rounded-[2rem] border border-gray-200 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6" @click.stop>
+      <div v-if="showAccountModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200 sheet-overlay">
+        <div class="bg-white rounded-[2rem] border border-gray-200 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 sheet-panel" @click.stop>
           <div class="flex items-center justify-between pb-4 border-b border-gray-100">
             <div class="flex items-center gap-3">
               <div class="h-10 w-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">

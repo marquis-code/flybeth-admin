@@ -298,9 +298,9 @@
 
     <!-- Modals -->
     <Teleport to="body">
-      <div v-if="showNewChatModal" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
+      <div v-if="showNewChatModal" class="fixed inset-0 z-[200] flex items-center justify-center p-4 sheet-overlay">
         <div class="absolute inset-0 bg-[#f0f2f5]/90 backdrop-blur-sm" @click="showNewChatModal = false" />
-        <div class="relative bg-white w-full max-w-md h-[85vh] flex flex-col shadow-none border border-[#d1d7db] rounded-lg overflow-hidden">
+        <div class="relative bg-white w-full max-w-md h-[85vh] flex flex-col shadow-none border border-[#d1d7db] rounded-lg overflow-hidden sheet-panel">
           <div class="p-4 bg-[#008069] text-white shrink-0 flex items-center gap-6">
              <button @click="showNewChatModal = false" class="p-1 hover:bg-black/10 rounded-full transition-colors"><ArrowLeftIcon class="h-6 w-6" /></button>
              <h3 class="text-lg font-medium">New Chat</h3>

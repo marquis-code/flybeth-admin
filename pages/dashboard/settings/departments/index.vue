@@ -83,8 +83,8 @@
 
     <!-- Create Department Modal -->
     <Teleport to="body">
-      <div v-if="showCreateModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden" @click.stop>
+      <div v-if="showCreateModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 sheet-overlay">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden sheet-panel" @click.stop>
           <div class="px-6 py-4 border-b border-gray-100">
             <h3 class="text-lg font-semibold text-gray-900">Create Department</h3>
           </div>
