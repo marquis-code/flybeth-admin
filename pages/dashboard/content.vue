@@ -34,6 +34,22 @@
               class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm"
               @input="markDirty"
             />
+            <div v-else-if="field.type === 'image'" class="space-y-2">
+              <div class="flex gap-2">
+                <input
+                  v-model="values[field.key]"
+                  type="url"
+                  placeholder="https://…"
+                  class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm"
+                  @input="markDirty"
+                />
+                <label class="flex shrink-0 cursor-pointer items-center rounded-xl bg-brand-blue px-3 text-xs font-bold text-white">
+                  {{ uploadingKey === field.key ? '…' : 'Upload' }}
+                  <input type="file" accept="image/*" class="hidden" :disabled="uploadingKey === field.key" @change="uploadImage($event, field.key)" />
+                </label>
+              </div>
+              <img v-if="values[field.key]" :src="values[field.key]" alt="" class="h-20 w-32 rounded-lg border border-gray-200 object-cover" />
+            </div>
             <input
               v-else
               v-model="values[field.key]"
@@ -54,6 +70,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { siteContentApi } from '@/api_factory/modules/siteContent'
+import { adminApiFactory } from '@/api_factory/modules/admin'
 import { useCustomToast } from '@/composables/core/useCustomToast'
 
 definePageMeta({ layout: 'admin' })
@@ -68,6 +85,29 @@ const saving = ref(false)
 const message = ref('')
 
 const dirty = computed(() => JSON.stringify(values.value) !== JSON.stringify(original.value))
+
+const uploadingKey = ref('')
+
+const uploadImage = async (event: any, key: string) => {
+  const file = event.target.files?.[0]
+  if (!file) return
+  uploadingKey.value = key
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('folder', 'site')
+    const res: any = await adminApiFactory.uploadFile(formData)
+    const url = res?.data?.data?.url || res?.data?.url || res?.data
+    if (!url || typeof url !== 'string') throw new Error('Upload failed')
+    values.value[key] = url
+    markDirty()
+  } catch (error: any) {
+    showToast({ title: 'Upload failed', message: error?.message || '', toastType: 'error' })
+  } finally {
+    uploadingKey.value = ''
+    event.target.value = ''
+  }
+}
 
 const inputType = (type: string) => {
   if (type === 'url' || type === 'image') return 'url'
