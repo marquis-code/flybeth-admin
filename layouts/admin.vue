@@ -205,7 +205,7 @@ const navigation = [
   { name: 'Campaigns', href: '/dashboard/campaigns', icon: EnvelopeIcon, permission: 'manage_campaigns' },
   { name: 'Support Desk', href: '/dashboard/support', icon: ChatBubbleLeftRightIcon, permission: 'manage_support' },
   { name: 'Security', href: '/dashboard/fraud', icon: ShieldExclamationIcon, permission: 'manage_fraud' },
-  { name: 'Packages', href: '/dashboard/packages', icon: GiftIcon, permission: 'manage_packages' },
+  { name: 'Deals', href: '/dashboard/packages', icon: GiftIcon, permission: 'manage_packages' },
   { name: 'Roles & Permissions', href: '/dashboard/roles', icon: RolesIcon, permission: 'manage_roles' },
   { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon, permission: 'manage_settings' },
   { name: 'Account', href: '/dashboard/account', icon: UserCircleIcon, permission: '' },
