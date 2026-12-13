@@ -155,7 +155,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useAuth } from '@/composables/modules/auth/useAuth'
-import { UserCircleIcon,
+import { UserCircleIcon, PencilSquareIcon,
   Squares2X2Icon as HomeIcon, 
   UsersIcon, 
   BuildingOfficeIcon as TenantIcon,
@@ -207,6 +207,7 @@ const navigation = [
   { name: 'Security', href: '/dashboard/fraud', icon: ShieldExclamationIcon, permission: 'manage_fraud' },
   { name: 'Deals', href: '/dashboard/packages', icon: GiftIcon, permission: 'manage_packages' },
   { name: 'Roles & Permissions', href: '/dashboard/roles', icon: RolesIcon, permission: 'manage_roles' },
+  { name: 'Website content', href: '/dashboard/content', icon: PencilSquareIcon, permission: 'manage_settings' },
   { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon, permission: 'manage_settings' },
   { name: 'Account', href: '/dashboard/account', icon: UserCircleIcon, permission: '' },
 ]
