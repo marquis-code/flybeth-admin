@@ -6,9 +6,20 @@
         <h1 class="text-xl font-bold text-gray-900 sm:text-2xl">{{ activeType === 'all' ? 'Deals' : `${typeLabel(activeType)} deals` }}</h1>
         <p class="mt-1 text-sm text-gray-600">Create and publish flights, packages, hotels, cars, transfers, tours and cruises.</p>
       </div>
-      <UiBaseButton variant="primary" @click="openCreate()">
-        <PlusIcon class="mr-2 h-4 w-4" /> New deal
-      </UiBaseButton>
+      <div class="flex flex-wrap items-center gap-2">
+        <UiBaseButton variant="outline" :loading="seedingSamples" @click="restoreSamples">
+          Restore samples
+        </UiBaseButton>
+        <button
+          type="button"
+          class="rounded-xl px-3 py-2.5 text-xs font-bold text-gray-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+          :disabled="seedingSamples"
+          @click="removeSamples"
+        >Remove samples</button>
+        <UiBaseButton variant="primary" @click="openCreate()">
+          <PlusIcon class="mr-2 h-4 w-4" /> New deal
+        </UiBaseButton>
+      </div>
     </div>
 
     <!-- Create by type -->
@@ -588,6 +599,45 @@ watch(
   },
 )
 const changePage = (page: number) => { meta.page = page; fetchDeals() }
+
+const seedingSamples = ref(false)
+const activeScope = () => (activeType.value === 'all' ? undefined : activeType.value)
+const scopeLabel = () => (activeType.value === 'all' ? 'all categories' : typeLabel(activeType.value))
+
+const restoreSamples = async () => {
+  seedingSamples.value = true
+  try {
+    const res: any = await packagesApi.seedSamples(activeScope())
+    const payload = res?.data?.data ?? res?.data ?? {}
+    showToast({
+      title: 'Sample deals restored',
+      message: `${payload.inserted ?? 0} added for ${scopeLabel()}`,
+      toastType: 'success',
+    })
+    await fetchDeals()
+    await fetchTypeCounts()
+  } catch (error: any) {
+    showToast({ title: 'Restore failed', message: error?.response?.data?.message || error?.message || '', toastType: 'error' })
+  } finally {
+    seedingSamples.value = false
+  }
+}
+
+const removeSamples = async () => {
+  if (!confirm(`Remove the shipped sample deals for ${scopeLabel()}? Deals you created yourself are not touched.`)) return
+  seedingSamples.value = true
+  try {
+    const res: any = await packagesApi.removeSamples(activeScope())
+    const payload = res?.data?.data ?? res?.data ?? {}
+    showToast({ title: 'Samples removed', message: `${payload.removed ?? 0} removed`, toastType: 'success' })
+    await fetchDeals()
+    await fetchTypeCounts()
+  } catch (error: any) {
+    showToast({ title: 'Remove failed', message: error?.response?.data?.message || error?.message || '', toastType: 'error' })
+  } finally {
+    seedingSamples.value = false
+  }
+}
 
 const fetchTypeCounts = async () => {
   try {

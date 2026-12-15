@@ -17,6 +17,12 @@ export const packagesApi = {
     update(id: string, data: any) {
         return GATEWAY_ENDPOINT_WITH_AUTH.post(`/packages/${id}`, data);
     },
+    seedSamples(type?: string) {
+        return GATEWAY_ENDPOINT_WITH_AUTH.post("/packages/admin/samples", null, { params: type ? { type } : {} });
+    },
+    removeSamples(type?: string) {
+        return GATEWAY_ENDPOINT_WITH_AUTH.delete("/packages/admin/samples", { params: type ? { type } : {} });
+    },
     duplicate(id: string) {
         return GATEWAY_ENDPOINT_WITH_AUTH.post(`/packages/${id}/duplicate`);
     },
