@@ -36,6 +36,19 @@
           {{ item.name }}
           <div v-if="isActive(item.href)" class="ml-auto w-1.5 h-1.5 rounded-full bg-white opacity-80" />
         </NuxtLink>
+        <div v-if="hasPermission('manage_packages')" class="mt-4 px-4">
+          <p class="pb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">Create a deal</p>
+          <NuxtLink
+            v-for="d in dealNav"
+            :key="d.value"
+            :to="`/dashboard/packages?type=${d.value}`"
+            class="flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-semibold text-gray-500 transition hover:bg-gray-50 hover:text-gray-900"
+            @click="isMobileMenuOpen = false"
+          >
+            <span>{{ d.icon }}</span>{{ d.label }} deals
+          </NuxtLink>
+        </div>
+
         <div v-if="hasPermission('manage_support')" class="mt-6 px-1">
            <NuxtLink to="/dashboard/support" class="flex items-center justify-between w-full p-4 bg-white border border-gray-200 rounded-2xl text-gray-700 hover:border-gray-300 hover:bg-gray-50 transition-all group">
               <div class="flex items-center gap-3">
@@ -192,6 +205,16 @@ onMounted(() => {
   mounted.value = true
   connect()
 })
+
+const dealNav = [
+  { value: 'flight', label: 'Flight', icon: '✈️' },
+  { value: 'hotel', label: 'Hotel', icon: '🏨' },
+  { value: 'transfer', label: 'Transfer', icon: '🚐' },
+  { value: 'activity', label: 'Tour', icon: '🎟️' },
+  { value: 'car', label: 'Car rental', icon: '🚗' },
+  { value: 'package', label: 'Package', icon: '🧳' },
+  { value: 'cruise', label: 'Cruise', icon: '🛳️' },
+]
 
 const navigation = [
   { name: 'Overview', href: '/dashboard', icon: HomeIcon, permission: 'view_dashboard' },

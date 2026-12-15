@@ -3,12 +3,30 @@
     <!-- Header -->
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 class="text-xl font-bold text-gray-900 sm:text-2xl">Deals</h1>
+        <h1 class="text-xl font-bold text-gray-900 sm:text-2xl">{{ activeType === 'all' ? 'Deals' : `${typeLabel(activeType)} deals` }}</h1>
         <p class="mt-1 text-sm text-gray-600">Create and publish flights, packages, hotels, cars, transfers, tours and cruises.</p>
       </div>
-      <UiBaseButton variant="primary" @click="openCreate">
+      <UiBaseButton variant="primary" @click="openCreate()">
         <PlusIcon class="mr-2 h-4 w-4" /> New deal
       </UiBaseButton>
+    </div>
+
+    <!-- Create by type -->
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+      <button
+        v-for="type in dealTypes"
+        :key="`create-${type.value}`"
+        class="group rounded-xl border bg-white p-3 text-left transition hover:border-brand-blue/50 hover:shadow-sm"
+        :class="activeType === type.value ? 'border-brand-blue ring-1 ring-brand-blue/20' : 'border-gray-200'"
+        @click="startType(type.value)"
+      >
+        <div class="flex items-center justify-between">
+          <span class="text-lg">{{ type.icon }}</span>
+          <span class="text-[10px] font-bold text-gray-400">{{ typeCounts[type.value] ?? '·' }}</span>
+        </div>
+        <p class="mt-1.5 text-xs font-bold text-gray-800">{{ type.label }} deals</p>
+        <p class="mt-0.5 text-[10px] font-bold text-brand-blue opacity-0 transition group-hover:opacity-100">+ Create</p>
+      </button>
     </div>
 
     <!-- Type tabs -->
@@ -404,7 +422,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { PlusIcon } from '@heroicons/vue/24/outline'
 import { packagesApi } from '@/api_factory/modules/packages'
 import { adminApiFactory } from '@/api_factory/modules/admin'
@@ -413,6 +431,8 @@ import { useCustomToast } from '@/composables/core/useCustomToast'
 definePageMeta({ layout: 'admin' })
 
 const { showToast } = useCustomToast()
+const route = useRoute()
+const router = useRouter()
 
 const dealTypes = [
   { value: 'package', label: 'Package', icon: '🧳' },
@@ -463,6 +483,7 @@ const sharePlatforms = [
 ]
 
 const activeType = ref('all')
+const typeCounts = ref<Record<string, number>>({})
 const filters = reactive({ search: '', status: 'all' })
 const deals = ref<any[]>([])
 const meta = reactive({ total: 0, page: 1, pages: 1 })
@@ -547,12 +568,50 @@ const debouncedFetch = () => {
   searchTimer = setTimeout(() => { meta.page = 1; fetchDeals() }, 350)
 }
 
-const setType = (type: string) => { activeType.value = type; meta.page = 1; fetchDeals() }
+const setType = (type: string) => {
+  activeType.value = type
+  meta.page = 1
+  router.replace({ query: type === 'all' ? {} : { type } }).catch(() => {})
+  fetchDeals()
+}
+
+watch(
+  () => route.query.type,
+  (value) => {
+    const next = String(value || '')
+    if (next && !dealTypes.some((t) => t.value === next)) return
+    const target = next || 'all'
+    if (activeType.value === target) return
+    activeType.value = target
+    meta.page = 1
+    fetchDeals()
+  },
+)
 const changePage = (page: number) => { meta.page = page; fetchDeals() }
 
-const openCreate = () => {
+const fetchTypeCounts = async () => {
+  try {
+    const results = await Promise.all(
+      dealTypes.map(async (t) => {
+        const res: any = await packagesApi.getAdminList({ type: t.value, limit: 1 })
+        const payload = res?.data?.data ?? res?.data ?? {}
+        return [t.value, Number(payload.total) || 0] as const
+      }),
+    )
+    typeCounts.value = Object.fromEntries(results)
+  } catch { /* counts are advisory */ }
+}
+
+/** Jump straight into creating a specific type (from the type cards or sidebar). */
+const startType = (type: string) => {
+  setType(type)
+  openCreate(type)
+}
+
+const openCreate = (type?: string) => {
   editing.value = null
   form.value = blankForm()
+  if (type) form.value.dealType = type
   currentStep.value = 1
   formError.value = ''
   showBuilder.value = true
@@ -662,6 +721,7 @@ const save = async (publish: boolean) => {
     showToast({ title: publish ? 'Deal published' : 'Draft saved', message: '', toastType: 'success' })
     showBuilder.value = false
     await fetchDeals()
+    await fetchTypeCounts()
   } catch (error: any) {
     const message = error?.response?.data?.message
     formError.value = Array.isArray(message) ? message.join(' · ') : (message || 'Could not save the deal')
@@ -766,5 +826,10 @@ const replaceShareImage = async (event: any) => {
   }
 }
 
-onMounted(fetchDeals)
+onMounted(() => {
+  const queryType = String(route.query.type || '')
+  if (dealTypes.some((t) => t.value === queryType)) activeType.value = queryType
+  fetchDeals()
+  fetchTypeCounts()
+})
 </script>
