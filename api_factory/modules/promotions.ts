@@ -7,6 +7,12 @@ export const promotionsApi = {
   getAdmin(placement?: string) {
     return GATEWAY_ENDPOINT_WITH_AUTH.get("/promotions/admin", { params: placement ? { placement } : {} });
   },
+  seedSamples() {
+    return GATEWAY_ENDPOINT_WITH_AUTH.post("/promotions/admin/samples");
+  },
+  removeSamples() {
+    return GATEWAY_ENDPOINT_WITH_AUTH.delete("/promotions/admin/samples");
+  },
   create(data: any) {
     return GATEWAY_ENDPOINT_WITH_AUTH.post("/promotions", data);
   },

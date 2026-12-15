@@ -5,7 +5,11 @@
         <h1 class="text-xl font-bold text-gray-900 sm:text-2xl">Promotions</h1>
         <p class="mt-1 text-sm text-gray-600">Configure the promotional sections and banners shown on the homepage.</p>
       </div>
-      <UiBaseButton variant="primary" @click="openCreate"><PlusIcon class="mr-2 h-4 w-4" /> New promotion</UiBaseButton>
+      <div class="flex flex-wrap items-center gap-2">
+        <UiBaseButton variant="outline" :loading="seeding" @click="restoreSamples">Restore samples</UiBaseButton>
+        <button class="rounded-xl px-3 py-2.5 text-xs font-bold text-gray-400 transition hover:bg-red-50 hover:text-red-600" :disabled="seeding" @click="removeSamples">Remove samples</button>
+        <UiBaseButton variant="primary" @click="openCreate"><PlusIcon class="mr-2 h-4 w-4" /> New promotion</UiBaseButton>
+      </div>
     </div>
 
     <div class="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
@@ -146,6 +150,7 @@ const showForm = ref(false)
 const editing = ref<any>(null)
 const saving = ref(false)
 const uploading = ref(false)
+const seeding = ref(false)
 const formError = ref('')
 
 const blank = () => ({
@@ -224,6 +229,31 @@ const uploadImage = async (event: any) => {
     uploading.value = false
     event.target.value = ''
   }
+}
+
+const restoreSamples = async () => {
+  seeding.value = true
+  try {
+    const res: any = await promotionsApi.seedSamples()
+    const payload = res?.data?.data ?? res?.data ?? {}
+    showToast({ title: 'Sample promotions restored', message: `${payload.inserted ?? 0} added`, toastType: 'success' })
+    await fetchAll()
+  } catch (error: any) {
+    showToast({ title: 'Restore failed', message: error?.message || '', toastType: 'error' })
+  } finally { seeding.value = false }
+}
+
+const removeSamples = async () => {
+  if (!confirm('Remove the shipped sample promotions? Promotions you created are not touched.')) return
+  seeding.value = true
+  try {
+    const res: any = await promotionsApi.removeSamples()
+    const payload = res?.data?.data ?? res?.data ?? {}
+    showToast({ title: 'Samples removed', message: `${payload.removed ?? 0} removed`, toastType: 'success' })
+    await fetchAll()
+  } catch (error: any) {
+    showToast({ title: 'Remove failed', message: error?.message || '', toastType: 'error' })
+  } finally { seeding.value = false }
 }
 
 onMounted(fetchAll)
