@@ -229,6 +229,8 @@ const navigation = [
   { name: 'Support Desk', href: '/dashboard/support', icon: ChatBubbleLeftRightIcon, permission: 'manage_support' },
   { name: 'Security', href: '/dashboard/fraud', icon: ShieldExclamationIcon, permission: 'manage_fraud' },
   { name: 'Deals', href: '/dashboard/packages', icon: GiftIcon, permission: 'manage_packages' },
+  { name: 'Deal bookings', href: '/dashboard/deal-bookings', icon: TicketIcon, permission: 'manage_packages' },
+  { name: 'Promotions', href: '/dashboard/promotions', icon: GiftIcon, permission: 'manage_packages' },
   { name: 'Roles & Permissions', href: '/dashboard/roles', icon: RolesIcon, permission: 'manage_roles' },
   { name: 'Website content', href: '/dashboard/content', icon: PencilSquareIcon, permission: 'manage_settings' },
   { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon, permission: 'manage_settings' },
