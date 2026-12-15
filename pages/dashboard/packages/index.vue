@@ -63,10 +63,16 @@
     <div class="flex flex-col gap-2 sm:flex-row">
       <input v-model="filters.search" type="search" placeholder="Search deals…" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm sm:max-w-xs" @input="debouncedFetch" />
       <UiSelectMenu
-        class="sm:w-44"
+        class="sm:w-40"
         :model-value="filters.status"
         :options="statusFilterOptions"
         @update:model-value="(v) => { filters.status = v; fetchDeals() }"
+      />
+      <UiSelectMenu
+        class="sm:w-44"
+        :model-value="filters.source"
+        :options="sourceFilterOptions"
+        @update:model-value="(v) => { filters.source = v; fetchDeals() }"
       />
     </div>
 
@@ -114,10 +120,12 @@
             <tbody>
               <tr v-for="deal in deals" :key="deal._id" class="border-t border-gray-100 hover:bg-gray-50/60">
                 <td class="px-4 py-3">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <span v-if="deal.isFeatured" class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">Featured</span>
-                    <span class="font-semibold text-gray-900">{{ deal.name }}</span>
+                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold" :class="sourceClass(deal.source)">{{ sourceLabel(deal.source) }}</span>
+                    <span v-if="deal.isSample" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">Sample</span>
                   </div>
+                  <span class="mt-1 block font-semibold text-gray-900">{{ deal.name }}</span>
                   <p class="text-xs text-gray-400">{{ deal.duration ? `${deal.duration} nights` : '' }}</p>
                 </td>
                 <td class="px-4 py-3"><span class="rounded-md bg-gray-100 px-2 py-1 text-[11px] font-bold text-gray-600">{{ typeLabel(deal.dealType) }}</span></td>
@@ -206,6 +214,11 @@
             <div>
               <label class="mb-1 block text-xs font-bold text-gray-700">Supplier / partner</label>
               <input v-model="form.supplier" placeholder="Optional" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-gray-700">Sold by</label>
+              <UiSelectMenu v-model="form.source" :options="sourceOptions" />
+              <p class="mt-1 text-[11px] text-gray-500">“Flybeth” = your own deal. Duffel/Amadeus/Partner mark third-party fulfilled deals.</p>
             </div>
           </div>
         </div>
@@ -505,6 +518,21 @@ const tiers = [
 const currencies = ['USD', 'NGN', 'GBP', 'EUR']
 const currencyOptions = currencies.map((c) => ({ label: c, value: c }))
 const starOptions = [1, 2, 3, 4, 5].map((n) => ({ label: `${n} star${n > 1 ? 's' : ''}`, value: n }))
+const sourceFilterOptions = [
+  { label: 'All sources', value: 'all' },
+  { label: 'Flybeth (own deals)', value: 'business' },
+  { label: 'Duffel', value: 'duffel' },
+  { label: 'Amadeus', value: 'amadeus' },
+  { label: 'Partner', value: 'partner' },
+]
+const sourceOptions = sourceFilterOptions.filter((o) => o.value !== 'all')
+const sourceLabel = (value?: string) =>
+  ({ business: 'Flybeth', duffel: 'Duffel', amadeus: 'Amadeus', partner: 'Partner' } as Record<string, string>)[String(value || 'business')] || 'Flybeth'
+const sourceClass = (value?: string) =>
+  String(value || 'business') === 'business'
+    ? 'bg-emerald-50 text-emerald-700'
+    : 'bg-violet-50 text-violet-700'
+
 const statusFilterOptions = [
   { label: 'All statuses', value: 'all' },
   { label: 'Published', value: 'published' },
@@ -519,7 +547,7 @@ const sharePlatforms = [
 
 const activeType = ref('all')
 const typeCounts = ref<Record<string, number>>({})
-const filters = reactive({ search: '', status: 'all' })
+const filters = reactive({ search: '', status: 'all', source: 'all' })
 const deals = ref<any[]>([])
 const meta = reactive({ total: 0, page: 1, pages: 1 })
 const loading = ref(false)
@@ -553,6 +581,7 @@ const blankForm = () => ({
   contactPhone: '', contactEmail: '',
   seoTitle: '', seoDescription: '',
   isFeatured: false, isPublished: false,
+  source: 'business',
 })
 
 const form = ref<any>(blankForm())
@@ -586,6 +615,7 @@ const fetchDeals = async () => {
     const res: any = await packagesApi.getAdminList({
       type: activeType.value,
       status: filters.status,
+      source: filters.source,
       search: filters.search,
       page: meta.page,
       limit: 20,
