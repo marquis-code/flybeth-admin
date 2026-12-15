@@ -223,7 +223,7 @@ const dealNavOpen = ref(false)
 const NAV_GROUPS: Record<string, string[]> = {
   Overview: ["Overview"],
   Operations: ["Bookings", "Deal bookings", "Agents", "Agencies", "Team", "Revenue"],
-  Marketing: ["Deals", "Promotions", "Campaigns", "Templates"],
+  Marketing: ["Deals", "Promotions", "Booking options", "Campaigns", "Templates"],
   "Support & security": ["Support Desk", "Security"],
   Configuration: ["Files", "Roles & Permissions", "Website content", "Settings", "Account"],
 }
@@ -245,6 +245,7 @@ const navigation = [
   { name: 'Deals', href: '/dashboard/packages', icon: GiftIcon, permission: 'manage_packages' },
   { name: 'Deal bookings', href: '/dashboard/deal-bookings', icon: TicketIcon, permission: 'manage_packages' },
   { name: 'Promotions', href: '/dashboard/promotions', icon: GiftIcon, permission: 'manage_packages' },
+  { name: 'Booking options', href: '/dashboard/booking-options', icon: Cog6ToothIcon, permission: 'manage_packages' },
   { name: 'Roles & Permissions', href: '/dashboard/roles', icon: RolesIcon, permission: 'manage_roles' },
   { name: 'Website content', href: '/dashboard/content', icon: PencilSquareIcon, permission: 'manage_settings' },
   { name: 'Settings', href: '/dashboard/settings', icon: Cog6ToothIcon, permission: 'manage_settings' },
