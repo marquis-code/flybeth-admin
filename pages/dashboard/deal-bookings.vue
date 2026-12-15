@@ -17,13 +17,12 @@
 
     <div class="flex flex-col gap-2 sm:flex-row">
       <input v-model="filters.search" placeholder="Search reference, deal or email…" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm sm:max-w-xs" @input="debounced" />
-      <select v-model="filters.status" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm sm:w-44" @change="fetchAll">
-        <option value="all">All statuses</option>
-        <option value="pending">Pending</option>
-        <option value="paid">Paid</option>
-        <option value="confirmed">Confirmed</option>
-        <option value="cancelled">Cancelled</option>
-      </select>
+      <UiSelectMenu
+        class="sm:w-44"
+        :model-value="filters.status"
+        :options="statusFilterOptions"
+        @update:model-value="(v) => { filters.status = v; fetchAll() }"
+      />
     </div>
 
     <div class="rounded-2xl border border-gray-200 bg-white">
@@ -37,7 +36,13 @@
           <tbody>
             <tr v-for="b in items" :key="b._id" class="border-t border-gray-100">
               <td class="px-4 py-3 font-mono text-xs">{{ b.reference }}</td>
-              <td class="px-4 py-3"><p class="font-semibold text-gray-900">{{ b.dealName }}</p><p class="text-xs text-gray-400">{{ b.tier }} · {{ b.travellers }} traveller(s)</p></td>
+              <td class="px-4 py-3">
+                <p class="font-semibold text-gray-900">{{ b.dealName }}</p>
+                <p class="text-xs text-gray-400">{{ b.tier }} · {{ b.adults || b.travellers }} adult(s)<span v-if="b.children?.length"> · {{ b.children.length }} child(ren)</span></p>
+                <p v-if="b.breakdown?.length" class="mt-0.5 text-[10px] text-gray-400" :title="b.breakdown.map(l => l.label + ': ' + l.amount).join(' | ')">
+                  {{ b.breakdown.map(l => l.label).join(' + ') }}
+                </p>
+              </td>
               <td class="px-4 py-3"><p class="text-gray-800">{{ b.customer?.name }}</p><p class="text-xs text-gray-400">{{ b.customer?.email }}</p></td>
               <td class="px-4 py-3 font-bold text-gray-900">{{ money(b.amount, b.currency) }}</td>
               <td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-[10px] font-bold" :class="statusClass(b.status)">{{ b.status }}</span></td>
@@ -74,6 +79,13 @@ const loading = ref(true)
 const filters = reactive({ search: '', status: 'all' })
 const meta = reactive({ total: 0, page: 1, pages: 1 })
 const stats = ref<any>({ total: 0, paid: 0, pending: 0, cancelled: 0, revenue: {} })
+const statusFilterOptions = [
+  { label: 'All statuses', value: 'all' },
+  { label: 'Pending', value: 'pending' },
+  { label: 'Paid', value: 'paid' },
+  { label: 'Confirmed', value: 'confirmed' },
+  { label: 'Cancelled', value: 'cancelled' },
+]
 
 const money = (value: any, currency = 'USD') => {
   const sym = currency === 'NGN' ? '₦' : currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : '$'

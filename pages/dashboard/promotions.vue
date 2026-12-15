@@ -48,9 +48,7 @@
         <p v-if="formError" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{{ formError }}</p>
         <div>
           <label class="mb-1 block text-xs font-bold text-gray-700">Placement</label>
-          <select v-model="form.placement" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm">
-            <option v-for="p in placements" :key="p.value" :value="p.value">{{ p.label }}</option>
-          </select>
+          <UiSelectMenu v-model="form.placement" :options="placements" />
         </div>
         <div>
           <label class="mb-1 block text-xs font-bold text-gray-700">Title *</label>
@@ -102,10 +100,7 @@
           </div>
           <div>
             <label class="mb-1 block text-xs font-bold text-gray-700">Status</label>
-            <select v-model="form.isActive" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm">
-              <option :value="true">Active</option>
-              <option :value="false">Inactive</option>
-            </select>
+            <UiSelectMenu v-model="form.isActive" :options="statusOptions" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -144,6 +139,10 @@ const placements = [
   { value: 'app-banner', label: 'App banner' },
 ]
 const placement = ref('home-strip')
+const statusOptions = [
+  { label: 'Active', value: true },
+  { label: 'Inactive', value: false },
+]
 const items = ref<any[]>([])
 const loading = ref(true)
 const showForm = ref(false)

@@ -62,11 +62,12 @@
     <!-- Filters -->
     <div class="flex flex-col gap-2 sm:flex-row">
       <input v-model="filters.search" type="search" placeholder="Search deals…" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm sm:max-w-xs" @input="debouncedFetch" />
-      <select v-model="filters.status" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm sm:w-40" @change="fetchDeals">
-        <option value="all">All statuses</option>
-        <option value="published">Published</option>
-        <option value="draft">Drafts</option>
-      </select>
+      <UiSelectMenu
+        class="sm:w-44"
+        :model-value="filters.status"
+        :options="statusFilterOptions"
+        @update:model-value="(v) => { filters.status = v; fetchDeals() }"
+      />
     </div>
 
     <!-- List -->
@@ -279,9 +280,7 @@
             </div>
             <div>
               <label class="mb-1 block text-xs font-bold text-gray-700">Currency</label>
-              <select v-model="form.currency" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm">
-                <option v-for="c in currencies" :key="c" :value="c">{{ c }}</option>
-              </select>
+              <UiSelectMenu v-model="form.currency" :options="currencyOptions" />
             </div>
           </div>
 
@@ -302,6 +301,26 @@
             <p class="mt-1.5 text-[11px] text-gray-500">Leave a tier at 0 if you don't sell it. “From” uses the lowest positive price.</p>
           </div>
 
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-gray-500">Children's pricing</label>
+              <button type="button" class="text-xs font-bold text-brand-blue" @click="addChildBand">+ Add age band</button>
+            </div>
+            <div class="space-y-2">
+              <div v-for="(band, idx) in form.childPricing" :key="`band-${idx}`" class="grid grid-cols-12 items-center gap-2">
+                <input v-model="band.label" placeholder="Label (e.g. Child 2-11)" class="col-span-12 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-4" />
+                <input v-model.number="band.minAge" type="number" min="0" max="17" placeholder="From age" class="col-span-4 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-2" />
+                <input v-model.number="band.maxAge" type="number" min="0" max="17" placeholder="To age" class="col-span-4 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-2" />
+                <div class="col-span-3 flex items-center gap-1 sm:col-span-3">
+                  <input v-model.number="band.percent" type="number" min="0" max="100" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs" />
+                  <span class="text-xs text-gray-500">%</span>
+                </div>
+                <button type="button" class="col-span-1 text-gray-400 hover:text-red-600" @click="form.childPricing.splice(idx, 1)">✕</button>
+              </div>
+            </div>
+            <p class="mt-1.5 text-[11px] text-gray-500">Percent of the adult per-person fare (e.g. 75 = 25% off). Children outside every band pay full fare. Family prices are per package and ignore bands.</p>
+          </div>
+
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="mb-1 block text-xs font-bold text-gray-700">Discount %</label>
@@ -309,9 +328,7 @@
             </div>
             <div>
               <label class="mb-1 block text-xs font-bold text-gray-700">Star rating</label>
-              <select v-model.number="form.stars" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm">
-                <option v-for="n in 5" :key="n" :value="n">{{ n }} ★</option>
-              </select>
+              <UiSelectMenu v-model="form.stars" :options="starOptions" />
             </div>
           </div>
         </div>
@@ -486,6 +503,13 @@ const tiers = [
 ]
 
 const currencies = ['USD', 'NGN', 'GBP', 'EUR']
+const currencyOptions = currencies.map((c) => ({ label: c, value: c }))
+const starOptions = [1, 2, 3, 4, 5].map((n) => ({ label: `${n} star${n > 1 ? 's' : ''}`, value: n }))
+const statusFilterOptions = [
+  { label: 'All statuses', value: 'all' },
+  { label: 'Published', value: 'published' },
+  { label: 'Drafts', value: 'draft' },
+]
 const sharePlatforms = [
   { key: 'facebook', label: 'Facebook' }, { key: 'x', label: 'X' },
   { key: 'whatsapp', label: 'WhatsApp' }, { key: 'linkedin', label: 'LinkedIn' },
@@ -521,6 +545,10 @@ const blankForm = () => ({
   currency: 'USD',
   priceTiers: { single: 0, sharing: 0, family3: 0, family4: 0, family5: 0, family6: 0, family8: 0 },
   discountPercentage: 0,
+  childPricing: [
+    { minAge: 0, maxAge: 1, label: 'Infant (0-1)', percent: 10 },
+    { minAge: 2, maxAge: 11, label: 'Child (2-11)', percent: 75 },
+  ],
   images: [],
   contactPhone: '', contactEmail: '',
   seoTitle: '', seoDescription: '',
@@ -673,6 +701,7 @@ const openEdit = (deal: any) => {
     ...blankForm(),
     ...deal,
     composition: { ...blankForm().composition, ...(deal.composition || {}) },
+    childPricing: Array.isArray(deal.childPricing) && deal.childPricing.length ? deal.childPricing.map((b: any) => ({ ...b })) : blankForm().childPricing,
     priceTiers: { ...blankForm().priceTiers, ...(deal.priceTiers || {}) },
     inclusions: (deal.inclusions || []).length ? [...deal.inclusions] : [''],
     exclusions: [...(deal.exclusions || [])],
@@ -735,6 +764,10 @@ const uploadImage = async (event: any) => {
     uploading.value = false
     event.target.value = ''
   }
+}
+
+const addChildBand = () => {
+  form.value.childPricing.push({ minAge: 0, maxAge: 17, label: '', percent: 75 })
 }
 
 const addImageUrl = () => {
