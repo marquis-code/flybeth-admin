@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto max-w-lg space-y-6">
+  <div class="mx-auto max-w-lg space-y-4">
     <div>
       <h1 class="text-2xl font-bold text-gray-900">Account</h1>
       <p class="mt-1 text-sm text-gray-600">Update the password for {{ user?.email }}.</p>

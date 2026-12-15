@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-8 pb-12">
+  <div class="space-y-5 pb-12">
     <!-- Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="flex items-center space-x-4 sm:space-x-6 min-w-0">
         <button @click="navigateTo('/dashboard/tenants')" class="h-10 w-10 flex items-center justify-center rounded-xl bg-gray-50 text-gray-500 hover:bg-white hover:shadow-none transition-all border border-gray-200 hover:border-gray-200 flex-shrink-0">
           <ArrowLeftIcon class="h-5 w-5" />
@@ -45,14 +45,14 @@
     </div>
 
     <!-- Tab Contents -->
-    <div class="mt-8">
+    <div class="mt-5">
       
       <!-- TAB: Business Profile -->
-      <div v-if="activeTab === 'business'" class="grid lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-8">
+      <div v-if="activeTab === 'business'" class="grid lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 space-y-5">
           <UiBaseCard padding title="Core Information">
-            <div class="grid md:grid-cols-2 gap-8 pt-4">
-              <div class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-5 pt-4">
+              <div class="space-y-4">
                  <div class="space-y-1">
                     <p class="text-xs font-bold text-gray-400  uppercase">Registration No.</p>
                     <p class="text-base font-bold text-gray-900">{{ tenant?.businessRegistrationNumber || 'N/A' }}</p>
@@ -62,7 +62,7 @@
                     <p class="text-base font-bold text-gray-900">{{ tenant?.country || 'N/A' }}</p>
                  </div>
               </div>
-              <div class="space-y-6">
+              <div class="space-y-4">
                  <div class="space-y-1">
                     <p class="text-xs font-bold text-gray-400  uppercase">Billing / Physical Address</p>
                     <p class="text-base font-medium text-gray-900 leading-relaxed">{{ tenant?.billingAddress || 'N/A' }}</p>
@@ -76,7 +76,7 @@
           </UiBaseCard>
           
           <UiBaseCard padding title="Corporate Contacts">
-            <div class="grid md:grid-cols-2 gap-8 pt-4">
+            <div class="grid md:grid-cols-2 gap-5 pt-4">
               <div class="flex items-center space-x-4">
                  <div class="h-12 w-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-500">
                     <EnvelopeIcon class="h-6 w-6" />
@@ -108,15 +108,15 @@
           </UiBaseCard>
         </div>
         
-        <div class="space-y-8">
+        <div class="space-y-5">
           <UiBaseCard padding class="text-center">
-             <div class="h-24 w-24 bg-gray-900 rounded-[2.5rem] flex items-center justify-center text-4xl  text-white mx-auto mb-6">
+             <div class="h-24 w-24 bg-gray-900 rounded-2xl flex items-center justify-center text-4xl  text-white mx-auto mb-4">
                 {{ tenant?.name?.[0] }}
              </div>
              <h4 class="text-xl font-bold text-gray-900 mb-1">{{ tenant?.name }}</h4>
              <p class="text-sm font-bold text-gray-500 ">{{ tenant?.slug }}</p>
              
-             <div class="mt-8 grid grid-cols-2 gap-4 border-t border-gray-200 pt-8">
+             <div class="mt-5 grid grid-cols-2 gap-4 border-t border-gray-200 pt-8">
                <div>
                   <p class="text-2xl  text-gray-900">{{ tenant?.totalAgents || 0 }}</p>
                   <p class="text-xs font-bold text-gray-400  uppercase mt-1">Staff Bound</p>
@@ -131,9 +131,9 @@
       </div>
 
       <!-- TAB: Compliance & KYC -->
-      <div v-if="activeTab === 'compliance'" class="grid lg:grid-cols-2 gap-8">
+      <div v-if="activeTab === 'compliance'" class="grid lg:grid-cols-2 gap-5">
          <UiBaseCard padding title="Agent Verification (KYC)">
-          <div class="grid md:grid-cols-2 gap-6 pt-4">
+          <div class="grid md:grid-cols-2 gap-4 pt-4">
              <div class="space-y-4">
                 <p class="text-xs font-bold text-gray-500  uppercase">Gov ID Document</p>
                 <div v-if="tenant?.kycDocuments?.idCard" class="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-gray-200 bg-gray-100 cursor-pointer" @click="openDoc(tenant?.kycDocuments?.idCard)">
@@ -165,8 +165,8 @@
         </UiBaseCard>
 
         <UiBaseCard padding title="Legal Business Documentation">
-           <div class="grid gap-6 pt-4">
-             <div class="p-6 bg-white border-2 border-gray-200 rounded-3xl flex items-center justify-between shadow-none">
+           <div class="grid gap-4 pt-4">
+             <div class="p-4 bg-white border-2 border-gray-200 rounded-3xl flex items-center justify-between shadow-none">
                 <div class="flex items-center space-x-6">
                    <div class="h-16 w-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
                       <DocumentIcon class="h-8 w-8" />
@@ -192,12 +192,12 @@
       </div>
 
       <!-- TAB: Finance & Payouts -->
-      <div v-if="activeTab === 'finance'" class="grid lg:grid-cols-2 gap-8">
-         <div class="bg-gray-900 text-white overflow-hidden relative rounded-3xl p-8 shadow-none">
+      <div v-if="activeTab === 'finance'" class="grid lg:grid-cols-2 gap-5">
+         <div class="bg-gray-900 text-white overflow-hidden relative rounded-3xl p-5 shadow-none">
            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
            <p class="text-xs font-bold text-white/50  uppercase mb-10">Verified Settlement Destination</p>
            
-           <div class="space-y-8 relative z-10">
+           <div class="space-y-5 relative z-10">
               <div class="space-y-1">
                  <p class="text-xs font-bold text-white/50  uppercase">Institution</p>
                  <p class="text-xl font-bold ">{{ tenant?.bankDetails?.bankName || 'Awaiting Setup' }}</p>
@@ -221,9 +221,9 @@
            </div>
         </div>
         
-        <div class="space-y-8">
+        <div class="space-y-5">
            <UiBaseCard padding title="Revenue Analytics">
-             <div class="p-8 flex flex-col items-center justify-center space-y-4 border-2 border-dashed border-gray-200 rounded-3xl min-h-[200px] bg-gray-50">
+             <div class="p-5 flex flex-col items-center justify-center space-y-4 border-2 border-dashed border-gray-200 rounded-3xl min-h-[200px] bg-gray-50">
                 <ChartBarIcon class="h-12 w-12 text-gray-500" />
                 <p class="text-gray-500 font-bold text-sm text-center">Comprehensive ledger routing for this agency is currently being processed. Analytics block will populate after the first successful net bill transaction.</p>
              </div>
@@ -232,10 +232,10 @@
       </div>
 
       <!-- TAB: Settings -->
-      <div v-if="activeTab === 'settings'" class="gap-8">
+      <div v-if="activeTab === 'settings'" class="gap-5">
         <UiBaseCard padding title="Agency Operational Overrides">
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 pt-4">
-             <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 pt-4">
+             <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200">
                 <p class="text-xs font-bold text-gray-500 uppercase  mb-1">Global Markup Ceiling</p>
                 <div class="flex items-end space-x-2">
                   <p class="text-3xl  text-gray-900">{{ tenant?.settings?.markupPercentage ?? 0 }}</p>
@@ -243,7 +243,7 @@
                 </div>
              </div>
              
-             <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+             <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200">
                 <p class="text-xs font-bold text-gray-500 uppercase  mb-1">Commission Split Rate</p>
                 <div class="flex items-end space-x-2">
                   <p class="text-3xl  text-gray-900">{{ tenant?.settings?.commissionPercentage ?? 0 }}</p>
@@ -251,12 +251,12 @@
                 </div>
              </div>
              
-             <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+             <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200">
                 <p class="text-xs font-bold text-gray-500 uppercase  mb-1">Base Currency Link</p>
                 <p class="text-3xl  text-gray-900">{{ tenant?.settings?.defaultCurrency || 'USD' }}</p>
              </div>
 
-             <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+             <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200">
                 <p class="text-xs font-bold text-gray-500 uppercase  mb-1">Subscription Class</p>
                 <p class="text-lg font-bold text-gray-900 capitalize">{{ tenant?.subscription?.plan || 'Standard' }}</p>
                 <p class="text-xs font-medium text-green-600 mt-1 uppercase ">Status: {{ tenant?.subscription?.status || 'Active' }}</p>
@@ -269,7 +269,7 @@
 
     <!-- NATIVE IN-APP DOCUMENT VIEWER MODAL -->
     <UiBaseModal :model-value="!!previewUrl" @update:model-value="previewUrl = null" :title="`Secure Document Viewer`" max-width="4xl">
-      <div v-if="previewUrl" class="space-y-6">
+      <div v-if="previewUrl" class="space-y-4">
         <div class="bg-gray-100 rounded-xl overflow-hidden border border-gray-200 mt-4 h-[600px] flex items-center justify-center">
             <embed v-if="previewUrl.includes('.pdf')" :src="previewUrl" class="w-full h-full" type="application/pdf">
             <img v-else :src="previewUrl" class="max-w-full max-h-full object-contain">

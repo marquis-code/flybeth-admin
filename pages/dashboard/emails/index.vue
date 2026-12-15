@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-10">
+  <div class="space-y-4">
     <!-- Documentation Note -->
-    <div class="bg-brand-blue/5 border border-brand-blue/10 rounded-3xl p-6 mb-8 flex items-center justify-between">
+    <div class="bg-brand-blue/5 border border-brand-blue/10 rounded-3xl p-4 mb-5 flex items-center justify-between">
       <div class="flex items-center space-x-4">
         <div class="h-10 w-10 bg-white border border-brand-blue/10 rounded-xl flex items-center justify-center text-brand-blue">
           <InformationCircleIcon class="h-5 w-5" />
@@ -29,7 +29,7 @@
     </div>
 
     <!-- Templates Table -->
-    <div class="bg-white border border-gray-200 rounded-[2.5rem] p-8 shadow-none">
+    <div class="bg-white border border-gray-200 rounded-2xl p-5 shadow-none">
       <UiBaseTable 
         :columns="columns" 
         :items="templates"

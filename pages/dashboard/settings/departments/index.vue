@@ -1,7 +1,7 @@
 <template>
-  <div class="p-4 sm:p-6 md:p-8">
+  <div class="p-4 sm:p-4 md:p-5">
     <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-5">
         <div>
           <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Departments</h1>
           <p class="text-xs sm:text-sm text-gray-500 mt-1">Manage support departments and their assigned team members.</p>
@@ -20,11 +20,11 @@
           <table class="min-w-[650px] w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
               <tr>
-                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Department</th>
-                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Slug</th>
-                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Members</th>
-                <th scope="col" class="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                <th scope="col" class="px-6 py-4 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Department</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Slug</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Members</th>
+                <th scope="col" class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                <th scope="col" class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
@@ -42,16 +42,16 @@
                 </td>
               </tr>
               <tr v-for="dept in departments" :key="dept._id" class="hover:bg-gray-50 transition-colors">
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <div class="text-sm font-medium text-gray-900">{{ dept.name }}</div>
                   <div class="text-xs text-gray-500 truncate max-w-[200px]">{{ dept.description || 'No description' }}</div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
                     {{ dept.slug }}
                   </span>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <div class="flex -space-x-2 overflow-hidden items-center">
                     <template v-if="dept.members?.length > 0">
                       <div v-for="(member, i) in dept.members.slice(0, 3)" :key="i" class="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs" :title="member.firstName">
@@ -65,12 +65,12 @@
                     <span v-else class="text-sm text-gray-500">No members</span>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <span :class="[dept.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800', 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full']">
                     {{ dept.isActive ? 'Active' : 'Inactive' }}
                   </span>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
                   <button @click="openManageMembers(dept)" class="text-indigo-600 hover:text-indigo-900 mr-4">Members</button>
                   <button @click="deleteDepartment(dept._id)" class="text-red-600 hover:text-red-900">Delete</button>
                 </td>
@@ -85,11 +85,11 @@
     <Teleport to="body">
       <div v-if="showCreateModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 sheet-overlay">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden sheet-panel" @click.stop>
-          <div class="px-6 py-4 border-b border-gray-100">
+          <div class="px-4 py-3 border-b border-gray-100">
             <h3 class="text-lg font-semibold text-gray-900">Create Department</h3>
           </div>
           <form @submit.prevent="submitCreate">
-            <div class="p-6 space-y-4">
+            <div class="p-4 space-y-4">
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Department Name</label>
                 <input v-model="form.name" required @input="autoGenerateSlug" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g. Flight Bookings">
@@ -103,7 +103,7 @@
                 <textarea v-model="form.description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" placeholder="Optional details..."></textarea>
               </div>
             </div>
-            <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex justify-end space-x-3">
+            <div class="px-4 py-3 border-t border-gray-100 bg-gray-50 flex justify-end space-x-3">
               <button type="button" @click="showCreateModal = false" class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
               <button type="submit" :disabled="isSubmitting" class="px-4 py-2 text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 disabled:opacity-50">
                 {{ isSubmitting ? 'Creating...' : 'Create' }}

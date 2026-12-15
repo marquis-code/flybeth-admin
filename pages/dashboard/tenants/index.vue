@@ -1,6 +1,6 @@
 <template>
-  <div class="space-y-10 pb-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+  <div class="space-y-4 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
        <div class="space-y-1">
          <h1 class="text-2xl font-bold text-gray-900 ">Agencies</h1>
          <p class="text-gray-600 font-medium text-sm">Review and manage all travel agency partners</p>
@@ -14,7 +14,7 @@
     <!-- Filters & Search -->
      <!-- Filters & Search -->
 <UiBaseCard padding class="!py-4 !overflow-visible" style="overflow: visible !important;">
-  <div class="flex flex-col lg:flex-row gap-6 items-center" style="overflow: visible;">
+  <div class="flex flex-col lg:flex-row gap-4 items-center" style="overflow: visible;">
     <div class="w-full lg:flex-grow max-w-2xl">
       <UiAnimatedInput 
         v-model="searchQuery" 
@@ -46,7 +46,7 @@
   </div>
 </UiBaseCard>
     <!-- <UiBaseCard padding class="!py-4">
-      <div class="flex flex-col lg:flex-row gap-6 items-center">
+      <div class="flex flex-col lg:flex-row gap-4 items-center">
         <div class="w-full lg:flex-grow max-w-2xl">
           <UiAnimatedInput 
             v-model="searchQuery" 
@@ -75,7 +75,7 @@
     </UiBaseCard> -->
 
     <!-- Tenants Table -->
-    <div v-if="loading && tenants.length === 0" class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-gray-200">
+    <div v-if="loading && tenants.length === 0" class="flex flex-col items-center justify-center py-6 bg-white rounded-3xl border border-gray-200">
       <div class="h-10 w-10 border-4 border-brand-blue/10 border-t-brand-blue rounded-full animate-spin"></div>
       <p class="mt-4 text-sm font-bold text-gray-900/40  ">Loading agent records...</p>
     </div>
@@ -142,7 +142,7 @@
       size="full"
       @close="showAddAgent = false"
     >
-      <div class="space-y-8">
+      <div class="space-y-5">
         <p class="text-sm text-gray-600 leading-relaxed font-medium">Initiate the vetting process for a new travel agency partner.</p>
         
         <div class="space-y-4">
@@ -150,7 +150,7 @@
           <UiAnimatedInput v-model="newAgent.email" label="Owner email" type="email" />
           <UiAnimatedInput v-model="newAgent.slug" label="Portal code" />
           
-          <div class="bg-gray-50/50 p-6 rounded-2xl border border-dashed border-gray-200 text-center transition-colors hover:border-brand-blue/30 group cursor-pointer">
+          <div class="bg-gray-50/50 p-4 rounded-2xl border border-dashed border-gray-200 text-center transition-colors hover:border-brand-blue/30 group cursor-pointer">
              <CloudIcon class="h-8 w-8 mx-auto text-brand-gray/20 group-hover:text-gray-900/40" />
              <p class="text-sm font-bold text-gray-500   mt-2">Upload KYC documents</p>
           </div>

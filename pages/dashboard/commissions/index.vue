@@ -1,5 +1,5 @@
 <template>
-  <div class="p-6 space-y-6">
+  <div class="p-4 space-y-4">
     <div class="flex justify-between items-center">
       <h1 class="text-2xl font-bold text-gray-900">Airline Commissions</h1>
       <UiBaseButton @click="showAddModal = true" variant="primary">
@@ -56,10 +56,10 @@
       size="full"
       @close="resetForm"
     >
-      <div class="space-y-6">
+      <div class="space-y-4">
         <p class="text-sm text-gray-600 leading-relaxed font-medium">Configure IATA-compliant commission overrides for prioritized global carriers.</p>
         
-        <form @submit.prevent="saveCommission" class="space-y-6">
+        <form @submit.prevent="saveCommission" class="space-y-4">
           <UiAnimatedInput 
             v-model="form.airlineCode"
             label="Airline Code (IATA)"
@@ -68,7 +68,7 @@
             required
           />
 
-          <div class="grid grid-cols-1 gap-6">
+          <div class="grid grid-cols-1 gap-4">
             <UiBaseSelect 
               v-model="form.type"
               label="Commission Type"

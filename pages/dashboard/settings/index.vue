@@ -1,6 +1,6 @@
 <template>
   <div class="container mx-auto space-y-12 pb-24 text-brand-gray">
-    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-6 bg-white border border-gray-200 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] shadow-none transition-premium">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 bg-white border border-gray-200 p-5 sm:p-5 rounded-2xl sm:rounded-[2rem] shadow-none transition-premium">
       <div class="space-y-2">
         <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Platform Settings</h1>
         <p class="text-gray-500 font-medium text-xs sm:text-sm">Manage commissions, regional access, and infrastructure connectors.</p>
@@ -21,7 +21,7 @@
       <div class="lg:col-span-2 space-y-12">
         <!-- Commission & Service Fees -->
         <UiBaseCard padding>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue">
                 <PercentIcon class="h-5 w-5" />
@@ -65,13 +65,13 @@
           </div>
 
           <!-- LOCAL / DOMESTIC FLIGHTS -->
-          <div v-if="activeFeeTab === 'domestic' && config.flightFees?.domestic" class="space-y-6">
+          <div v-if="activeFeeTab === 'domestic' && config.flightFees?.domestic" class="space-y-4">
             <div class="p-3.5 bg-blue-50/60 border border-blue-100 rounded-2xl text-xs text-blue-900 flex items-center justify-between">
               <span class="font-medium">Rules below apply to <strong>domestic Nigerian flights</strong> (e.g. Lagos, Abuja, Port Harcourt, Kano).</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">Domestic Engine</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <!-- B2B Fee -->
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <div class="flex items-center justify-between">
@@ -186,13 +186,13 @@
           </div>
 
           <!-- FOREIGN / INTERNATIONAL FLIGHTS -->
-          <div v-else-if="activeFeeTab === 'international' && config.flightFees?.international" class="space-y-6">
+          <div v-else-if="activeFeeTab === 'international' && config.flightFees?.international" class="space-y-4">
             <div class="p-3.5 bg-emerald-50/60 border border-emerald-100 rounded-2xl text-xs text-emerald-900 flex items-center justify-between">
               <span class="font-medium">Rules below apply to <strong>cross-border and foreign flights</strong> (e.g. London, New York, Dubai, Paris).</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">International Engine</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <!-- B2B Fee -->
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <div class="flex items-center justify-between">
@@ -307,13 +307,13 @@
           </div>
 
           <!-- GLOBAL / NON-FLIGHT BASELINE -->
-          <div v-else class="space-y-6">
+          <div v-else class="space-y-4">
             <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl text-xs text-gray-600 flex items-center justify-between">
               <span class="font-medium">Baseline rates for non-flight services (Hotels, Transfers, Activities, Car Rentals).</span>
               <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 bg-gray-200 px-2 py-0.5 rounded-md">Baseline Services</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Agency Fee (B2B)</label>
                 <div class="relative group">
@@ -358,7 +358,7 @@
 
         <!-- Agency Fee Taxonomy & Legal Refund Protection -->
         <UiBaseCard padding>
-          <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center justify-between mb-5">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
                 <ShieldCheckIcon class="h-5 w-5" />
@@ -373,7 +373,7 @@
             </span>
           </div>
 
-          <div class="space-y-6">
+          <div class="space-y-4">
             <div class="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl text-xs text-amber-900 space-y-1">
               <p class="font-bold flex items-center gap-1.5">
                 <AlertCircleIcon class="w-4 h-4 text-amber-700" />
@@ -384,7 +384,7 @@
               </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- Agency Fee Label -->
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Customer-Facing Fee Label</label>
@@ -460,7 +460,7 @@
 
         <!-- Extra Services Pricing -->
         <UiBaseCard padding>
-          <div class="flex items-center space-x-3 mb-8">
+          <div class="flex items-center space-x-3 mb-5">
             <div class="h-10 w-10 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-500">
               <BriefcaseIcon class="h-5 w-5" />
             </div>
@@ -470,7 +470,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Extra Baggage -->
             <div class="space-y-3 bg-gray-50/60 p-4 rounded-2xl border border-gray-200">
               <div class="flex items-center justify-between gap-2">
@@ -607,7 +607,7 @@
 
         <!-- Corporate Profile & Registered Business Address -->
         <UiBaseCard padding>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-gray-100">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
                 <BuildingIcon class="h-5 w-5" />
@@ -714,7 +714,7 @@
 
         <!-- Bank Accounts & Settlement Instructions -->
         <UiBaseCard padding>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
                 <LandmarkIcon class="h-5 w-5" />
@@ -735,7 +735,7 @@
           </div>
 
           <!-- Accounts List -->
-          <div v-if="!config.bankAccounts || config.bankAccounts.length === 0" class="text-center py-10 bg-gray-50/60 rounded-2xl border border-dashed border-gray-200">
+          <div v-if="!config.bankAccounts || config.bankAccounts.length === 0" class="text-center py-6 bg-gray-50/60 rounded-2xl border border-dashed border-gray-200">
             <LandmarkIcon class="h-8 w-8 text-gray-300 mx-auto mb-2" />
             <p class="text-sm font-bold text-gray-700">No settlement accounts configured</p>
             <p class="text-xs text-gray-400 mt-1 mb-4">Add a bank account to receive customer wire transfers and invoices.</p>
@@ -856,7 +856,7 @@
 
         <!-- Geo-Fencing -->
         <UiBaseCard padding>
-          <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center justify-between mb-5">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-brand-green/10 rounded-2xl flex items-center justify-center text-brand-green">
                 <GlobeIcon class="h-5 w-5" />
@@ -873,7 +873,7 @@
             </div>
           </div>
 
-          <div class="space-y-8" :class="{ 'opacity-40 grayscale pointer-events-none': !config.isWhitelistingEnabled }">
+          <div class="space-y-5" :class="{ 'opacity-40 grayscale pointer-events-none': !config.isWhitelistingEnabled }">
             <div class="space-y-5">
               <label class="text-sm font-bold text-gray-400 uppercase  block ml-1">Operational Whitelist (States/Regions)</label>
               <div class="flex flex-wrap gap-3">
@@ -904,14 +904,14 @@
 
         <!-- Infrastructure Connectors -->
         <UiBaseCard padding>
-          <div class="flex items-center space-x-3 mb-8">
+          <div class="flex items-center space-x-3 mb-5">
             <div class="h-10 w-10 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue">
               <CloudIcon class="h-5 w-5" />
             </div>
             <h3 class="text-xl font-bold text-gray-900">Infrastructure Connectors</h3>
           </div>
 
-          <div class="space-y-6">
+          <div class="space-y-4">
             <div v-if="loading" class="space-y-4">
               <div v-for="i in 3" :key="i" class="h-20 bg-gray-50 animate-pulse rounded-[2rem]"></div>
             </div>
@@ -944,7 +944,7 @@
 
         <!-- Department Management -->
         <UiBaseCard padding>
-          <div class="flex items-center space-x-3 mb-8">
+          <div class="flex items-center space-x-3 mb-5">
             <div class="h-10 w-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-500">
               <UsersIcon class="h-5 w-5" />
             </div>
@@ -969,7 +969,7 @@
 
       <!-- Right Sidebar -->
       <div class="space-y-12">
-        <div class="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-200 space-y-8">
+        <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-5">
            <h4 class="text-xs font-bold text-gray-400 uppercase ">System Status</h4>
            <div class="space-y-4">
               <div v-for="env in ['Flight Engine 4.0', 'Booking Gateway', 'Margin Resolver']" :key="env" class="flex items-center justify-between p-5 bg-white border border-gray-200 rounded-2xl shadow-none hover:border-brand-blue/20 transition-premium">
@@ -988,7 +988,7 @@
     <!-- Modal for Adding / Editing Bank Account -->
     <Teleport to="body">
       <div v-if="showAccountModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200 sheet-overlay">
-        <div class="bg-white rounded-[2rem] border border-gray-200 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-6 sheet-panel" @click.stop>
+        <div class="bg-white rounded-[2rem] border border-gray-200 shadow-2xl max-w-lg w-full p-4 sm:p-5 space-y-4 sheet-panel" @click.stop>
           <div class="flex items-center justify-between pb-4 border-b border-gray-100">
             <div class="flex items-center gap-3">
               <div class="h-10 w-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">

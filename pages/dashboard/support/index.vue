@@ -1,7 +1,7 @@
 <template>
-  <div class="p-6 lg:p-10 space-y-8">
+  <div class="p-4 lg:p-4 space-y-5">
     
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <h1 class="text-3xl  text-gray-900 ">Support & Outreach</h1>
         <p class="text-sm text-gray-500 font-medium mt-1">Manage user inquiries and newsletter subscriptions.</p>
@@ -27,7 +27,7 @@
 
     <!-- ── Newsletter Tab ── -->
     <div v-if="activeTab === 'newsletter'" class="bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
-      <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+      <div class="p-4 border-b border-gray-200 flex items-center justify-between">
         <h3 class="font-bold text-gray-800">Newsletter Subscriptions</h3>
         <button @click="fetchSubscriptions" class="p-2 hover:bg-gray-50 rounded-lg text-gray-400">
           <RefreshCcw class="h-4 w-4" :class="{ 'animate-spin': loading }" />
@@ -38,18 +38,18 @@
         <table class="w-full min-w-[650px] text-left">
           <thead>
             <tr class="bg-gray-50/50">
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Email Address</th>
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Status</th>
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Source</th>
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Date Joined</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Email Address</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Status</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Source</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Date Joined</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
             <tr v-for="sub in subscriptions" :key="sub._id" class="hover:bg-gray-50/50 transition-colors">
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <span class="text-sm font-bold text-gray-900">{{ sub.email }}</span>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <span 
                   class="px-3 py-1 rounded-full text-sm  uppercase "
                   :class="sub.status === 'active' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'"
@@ -57,10 +57,10 @@
                   {{ sub.status }}
                 </span>
               </td>
-              <td class="px-6 py-4 font-medium text-gray-400 text-xs">
+              <td class="px-4 py-3 font-medium text-gray-400 text-xs">
                 {{ sub.source || 'N/A' }}
               </td>
-              <td class="px-6 py-4 font-medium text-gray-400 text-xs">
+              <td class="px-4 py-3 font-medium text-gray-400 text-xs">
                 {{ new Date(sub.createdAt).toLocaleDateString() }}
               </td>
             </tr>
@@ -74,7 +74,7 @@
 
     <!-- ── Inquiries Tab ── -->
     <div v-if="activeTab === 'inquiries'" class="bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
-      <div class="p-6 border-b border-gray-200 flex items-center justify-between">
+      <div class="p-4 border-b border-gray-200 flex items-center justify-between">
         <h3 class="font-bold text-gray-800">Contact Inquiries</h3>
         <button @click="fetchInquiries" class="p-2 hover:bg-gray-50 rounded-lg text-gray-400">
           <RefreshCcw class="h-4 w-4" :class="{ 'animate-spin': loading }" />
@@ -85,27 +85,27 @@
         <table class="w-full min-w-[650px] text-left">
           <thead>
             <tr class="bg-gray-50/50">
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">User</th>
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Inquiry</th>
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Status</th>
-              <th class="px-6 py-4 text-sm  uppercase  text-gray-400">Actions</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">User</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Inquiry</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Status</th>
+              <th class="px-4 py-3 text-sm  uppercase  text-gray-400">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
             <tr v-for="inq in inquiries" :key="inq._id" class="hover:bg-gray-50/50 transition-colors">
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <div class="flex flex-col">
                   <span class="text-sm font-bold text-gray-900">{{ inq.name }}</span>
                   <span class="text-xs text-gray-400">{{ inq.email }}</span>
                 </div>
               </td>
-              <td class="px-6 py-4 max-w-xs">
+              <td class="px-4 py-3 max-w-xs">
                 <div class="flex flex-col">
                   <span class="text-sm font-bold text-gray-700 truncate">{{ inq.subject }}</span>
                   <span class="text-xs text-gray-400 line-clamp-1 mt-1">{{ inq.message }}</span>
                 </div>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <span 
                   class="px-3 py-1 rounded-full text-sm  uppercase "
                   :class="getStatusClass(inq.status)"
@@ -113,7 +113,7 @@
                   {{ inq.status }}
                 </span>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <div class="flex items-center gap-2">
                   <button @click="selectedInquiry = inq" class="p-2 hover:bg-primary/5 rounded-lg text-primary transition-colors">
                     <Eye class="h-4 w-4" />
@@ -134,9 +134,9 @@
 
     <!-- ── Inquiry Detail Modal ── -->
     <Teleport to="body">
-      <div v-if="selectedInquiry" class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/60 backdrop-blur-md sheet-overlay">
-        <div class="bg-white rounded-[2.5rem] w-full max-w-2xl overflow-hidden shadow-none animate-in fade-in zoom-in duration-300 sheet-panel" @click.stop>
-        <div class="p-8 lg:p-10 border-b border-gray-200 flex items-center justify-between">
+      <div v-if="selectedInquiry" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md sheet-overlay">
+        <div class="bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-none animate-in fade-in zoom-in duration-300 sheet-panel" @click.stop>
+        <div class="p-5 lg:p-4 border-b border-gray-200 flex items-center justify-between">
           <div class="flex items-center gap-4">
              <div class="h-12 w-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary">
                <MessageSquare class="h-6 w-6" />
@@ -151,8 +151,8 @@
           </button>
         </div>
         
-        <div class="p-8 lg:p-10 space-y-8 overflow-y-auto max-h-[60vh] no-scrollbar">
-          <div class="grid grid-cols-2 gap-8">
+        <div class="p-5 lg:p-4 space-y-5 overflow-y-auto max-h-[60vh] no-scrollbar">
+          <div class="grid grid-cols-2 gap-5">
             <div class="space-y-1">
               <p class="text-[9px]  uppercase  text-gray-300 ml-1">From</p>
               <p class="text-sm  text-gray-900">{{ selectedInquiry.name }}</p>
@@ -170,13 +170,13 @@
 
           <div class="space-y-1">
             <p class="text-[9px]  uppercase  text-gray-300 ml-1">Message</p>
-            <div class="p-6 rounded-3xl bg-gray-50 text-sm text-gray-600 leading-relaxed font-medium">
+            <div class="p-4 rounded-3xl bg-gray-50 text-sm text-gray-600 leading-relaxed font-medium">
               {{ selectedInquiry.message }}
             </div>
           </div>
         </div>
 
-        <div class="p-8 lg:p-10 bg-gray-50/50 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="p-5 lg:p-4 bg-gray-50/50 flex flex-col sm:flex-row items-center justify-between gap-4">
            <div class="flex items-center gap-3">
              <span class="text-sm uppercase text-gray-400 font-semibold">Update Status</span>
              <div class="relative">

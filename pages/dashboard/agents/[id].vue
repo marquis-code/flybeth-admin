@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8 pb-12 font-sans overflow-x-hidden">
+  <div class="space-y-5 pb-12 font-sans overflow-x-hidden">
     <!-- Loading -->
     <div v-if="!agent && loading" class="flex items-center justify-center min-h-[400px]">
       <div class="flex flex-col items-center space-y-4">
@@ -10,16 +10,16 @@
 
     <template v-else-if="agent">
       <!-- Header / Profile Section -->
-      <div class="relative bg-white border border-gray-200 rounded-none shadow-sm overflow-hidden mb-8">
+      <div class="relative bg-white border border-gray-200 rounded-none shadow-sm overflow-hidden mb-5">
         <!-- Decorative Header Background -->
         <div class="h-32 w-full bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 relative">
           <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CiAgPHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0wIDEwaDQwTTAgMjBoNDBNMCAzMGg0ME0xMCAwVjQwTTIwIDBWNDBNMzAgMFY0MCIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMDUpIiBzdHJva2Utd2lkdGg9IjEiLz4KPC9zdmc+')] opacity-30"></div>
         </div>
         
-        <div class="px-4 sm:px-8 pb-6 sm:pb-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-12 relative z-10">
+        <div class="px-4 sm:px-5 pb-6 sm:pb-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-12 relative z-10">
             <!-- Avatar & Identity -->
-            <div class="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-6">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-4">
               <div class="h-24 w-24 sm:h-28 sm:w-28 rounded-xl border-4 border-white bg-gray-50 flex items-center justify-center text-3xl sm:text-4xl font-black text-blue-600 shadow-md flex-shrink-0">
                 {{ agent.firstName?.charAt(0) || '' }}{{ agent.lastName?.charAt(0) || '' }}
               </div>
@@ -59,26 +59,26 @@
       </div>
 
       <!-- Content Tabs & Layout -->
-      <div class="space-y-8">
+      <div class="space-y-5">
         <!-- Clean Tab Navigation -->
         <div class="flex items-center space-x-2 border-b border-gray-200 overflow-x-auto custom-scrollbar pb-px">
            <button 
              v-for="tab in tabs" 
              :key="tab.id" 
              @click="activeTab = tab.id"
-             class="px-6 py-4 text-sm font-bold transition-all border-b-2 whitespace-nowrap outline-none"
+             class="px-4 py-3 text-sm font-bold transition-all border-b-2 whitespace-nowrap outline-none"
              :class="activeTab === tab.id ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-400 hover:text-gray-600 hover:border-gray-300'"
            >
              {{ tab.name }}
            </button>
         </div>
 
-        <div class="grid lg:grid-cols-3 gap-8 items-start">
+        <div class="grid lg:grid-cols-3 gap-5 items-start">
           <!-- Main Tab Content -->
-          <div class="lg:col-span-2 space-y-8">
+          <div class="lg:col-span-2 space-y-5">
             
             <!-- Tab: Overview -->
-            <div v-if="activeTab === 'overview'" class="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div v-if="activeTab === 'overview'" class="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-300">
                <UiBaseCard class="!rounded-none border-gray-200 shadow-sm" padding>
                   <template #header><h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4">Personal & Contact Overview</h3></template>
                   <div class="grid md:grid-cols-2 gap-y-8 gap-x-12 py-2">
@@ -92,7 +92,7 @@
                <UiBaseCard class="!rounded-none border-gray-200 shadow-sm" padding>
                   <template #header><h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4">Financials</h3></template>
                   <div class="py-2">
-                    <div class="p-6 bg-gray-50 border border-gray-200 rounded-none flex items-center justify-between">
+                    <div class="p-4 bg-gray-50 border border-gray-200 rounded-none flex items-center justify-between">
                       <div>
                         <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-1">Available Wallet Balance</p>
                         <h4 class="text-3xl font-black text-gray-900">{{ agent.preferences?.currency || 'NGN' }} {{ agent.walletBalance?.toLocaleString() || '0' }}</h4>
@@ -106,7 +106,7 @@
             </div>
 
             <!-- Tab: Security & Access -->
-            <div v-if="activeTab === 'security'" class="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div v-if="activeTab === 'security'" class="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-300">
                <UiBaseCard class="!rounded-none border-gray-200 shadow-sm" padding>
                   <template #header><h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4">Security Metrics</h3></template>
                   <div class="grid md:grid-cols-2 gap-y-8 gap-x-12 py-2">
@@ -140,7 +140,7 @@
             </div>
 
             <!-- Tab: Preferences -->
-            <div v-if="activeTab === 'preferences'" class="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div v-if="activeTab === 'preferences'" class="space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-300">
                <UiBaseCard class="!rounded-none border-gray-200 shadow-sm" padding>
                   <template #header><h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4">System Preferences</h3></template>
                   <div class="grid md:grid-cols-2 gap-y-8 gap-x-12 py-2">
@@ -155,7 +155,7 @@
           </div>
 
           <!-- Sidebar -->
-          <div class="space-y-8">
+          <div class="space-y-5">
             <!-- Tier Management -->
             <UiBaseCard class="!rounded-none border-gray-200 shadow-sm" padding>
               <template #header><h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">Partnership Tier</h3></template>
@@ -206,7 +206,7 @@
       size="md"
       @close="showSuspendModal = false"
     >
-        <div class="space-y-6">
+        <div class="space-y-4">
             <div class="flex items-center gap-3 p-4 bg-red-50 border border-red-100 mb-2">
                 <ExclamationCircleIcon class="h-5 w-5 text-red-600" />
                 <p class="text-sm font-bold text-red-700 uppercase tracking-wider">Account Suspension</p>

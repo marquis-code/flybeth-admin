@@ -101,7 +101,7 @@
               </div>
             </div>
           </article>
-          <p v-if="!deals.length" class="py-8 text-center text-sm text-gray-500">No deals yet. Create your first one.</p>
+          <p v-if="!deals.length" class="py-5 text-center text-sm text-gray-500">No deals yet. Create your first one.</p>
         </div>
 
         <!-- Desktop table -->
@@ -429,7 +429,7 @@
 
     <!-- Share -->
     <UiBaseModal :show="showShare" title="Share this deal" maxWidth="max-w-xl" contentClass="px-4 py-4" @close="showShare = false">
-      <div v-if="shareLoading" class="py-10 text-center text-sm font-bold text-gray-400">Preparing share content…</div>
+      <div v-if="shareLoading" class="py-6 text-center text-sm font-bold text-gray-400">Preparing share content…</div>
       <div v-else-if="share" class="space-y-4">
         <div class="relative">
           <img v-if="share.image" :src="share.image" alt="" class="h-36 w-full rounded-xl object-cover" />

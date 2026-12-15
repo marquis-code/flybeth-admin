@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-10 max-w-6xl mx-auto pb-20">
+  <div class="space-y-4 max-w-6xl mx-auto pb-20">
     <!-- Implementation Notes -->
-    <div class="bg-brand-blue/5 border border-brand-blue/10 rounded-3xl p-8 mb-4">
+    <div class="bg-brand-blue/5 border border-brand-blue/10 rounded-3xl p-5 mb-4">
       <div class="flex items-start space-x-6">
         <div class="h-12 w-12 bg-white rounded-2xl flex items-center justify-center text-brand-blue flex-shrink-0">
           <InformationCircleIcon class="h-6 w-6" />
@@ -19,7 +19,7 @@
       </div>
     </div>
     <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-6">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
       <div>
         <NuxtLink to="/dashboard/emails" class="text-sm text-brand-green mb-4 flex items-center group cursor-pointer">
           <ChevronLeftIcon class="h-3 w-3 mr-2 group-hover:-translate-x-1 transition-premium" />
@@ -44,7 +44,7 @@
     </div>
 
     <!-- Template Info -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <div class="space-y-1">
         <label class="text-sm  text-brand-gray/50 ml-1">Template Name</label>
         <input 
@@ -88,7 +88,7 @@
     <UiBaseModal :show="showPreviewModal" @close="showPreviewModal = false" title="Template Preview" maxWidth="max-w-5xl">
        <div class="flex flex-col h-[75vh]">
           <!-- Device Toggle -->
-          <div class="flex justify-center mb-6">
+          <div class="flex justify-center mb-4">
              <div class="bg-gray-100 p-1.5 rounded-2xl inline-flex border border-gray-200 shadow-none">
                 <button 
                   @click="previewDevice = 'mobile'"
@@ -108,7 +108,7 @@
              </div>
           </div>
           
-          <div class="flex-1 bg-gray-50 rounded-[2.5rem] p-6 overflow-y-auto border border-gray-200 flex justify-center items-start shadow-inner">
+          <div class="flex-1 bg-gray-50 rounded-2xl p-4 overflow-y-auto border border-gray-200 flex justify-center items-start shadow-inner">
              <iframe 
                 v-if="template.htmlContent"
                 :srcdoc="template.htmlContent" 

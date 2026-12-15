@@ -1,6 +1,6 @@
 <template>
-  <div class="space-y-10 pb-12 text-brand-gray">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+  <div class="space-y-4 pb-12 text-brand-gray">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
        <div class="space-y-1">
          <h1 class="text-3xl font-bold text-gray-900 ">Financial performance</h1>
          <p class="text-gray-600 font-medium text-sm">Settle transactions and monitor global revenue streams</p>
@@ -18,13 +18,13 @@
     </div>
 
     <!-- Revenue Highlights -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <UiBaseCard padding class="!bg-brand-blue text-white overflow-hidden relative group">
         <div class="absolute -right-12 -bottom-12 h-40 w-40 bg-white/5 rounded-full blur-2xl group-hover:bg-white/10 transition-premium" />
         <p class="text-sm font-bold text-white/40   mb-2 leading-none">Gross settled revenue</p>
         <div v-if="loading" class="h-10 bg-white/20 animate-pulse rounded w-1/2 mb-2"></div>
         <h4 v-else class="text-4xl font-bold leading-none">${{ metrics.grossRevenue?.toLocaleString() || '0' }}</h4>
-        <div class="mt-8 flex items-center justify-between">
+        <div class="mt-5 flex items-center justify-between">
            <div class="flex flex-col w-full">
               <span class="text-sm font-bold text-white/30  ">Commission earned</span>
               <div v-if="loading" class="h-6 bg-white/20 animate-pulse rounded w-1/3 mt-1"></div>
@@ -40,7 +40,7 @@
           <div v-if="loading" class="h-10 bg-gray-200 animate-pulse rounded w-1/2"></div>
           <h4 v-else class="text-4xl font-bold text-gray-900 leading-none">${{ metrics.pendingDisbursements?.toLocaleString() || '0' }}</h4>
         </div>
-        <div class="mt-8">
+        <div class="mt-5">
            <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
               <div class="bg-brand-blue h-full" style="width: 65%"></div>
            </div>
@@ -54,7 +54,7 @@
           <div v-if="loading" class="h-10 bg-gray-200 animate-pulse rounded w-1/3"></div>
           <h4 v-else class="text-4xl font-bold text-gray-900 leading-none">{{ metrics.takeRate || '0' }}%</h4>
         </div>
-        <div class="mt-8 flex items-center space-x-2">
+        <div class="mt-5 flex items-center space-x-2">
            <div v-for="i in 5" :key="i" class="flex-1 h-1 rounded-full" :class="i < 4 ? 'bg-brand-green' : 'bg-gray-100'"></div>
            <span class="text-sm font-bold text-brand-green   ml-2">Above target</span>
         </div>
@@ -67,7 +67,7 @@
           <div v-if="loading" class="h-10 bg-gray-200 animate-pulse rounded w-1/2"></div>
           <h4 v-else class="text-4xl font-bold text-gray-900 leading-none">${{ metrics.vipRevenue?.toLocaleString() || '0' }}</h4>
         </div>
-        <div class="mt-8 flex items-center justify-between">
+        <div class="mt-5 flex items-center justify-between">
            <div class="flex flex-col w-full">
               <span class="text-sm font-bold text-gray-500">Upsell Conversion</span>
               <div v-if="loading" class="h-6 bg-gray-200 animate-pulse rounded w-1/3 mt-1"></div>
@@ -80,7 +80,7 @@
 
     <!-- Settlements Table -->
     <UiBaseCard>
-      <div class="px-8 py-6 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="px-5 py-6 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <h3 class="text-xl font-bold text-gray-900">Global settlement ledger</h3>
         <div class="flex items-center space-x-4">
            <UiDatePicker v-model="filterDate" />
@@ -91,31 +91,31 @@
         <table v-if="!loading && transactions.length > 0" class="min-w-[800px] w-full text-left border-collapse">
           <thead>
             <tr class="bg-gray-50/50">
-              <th class="px-8 py-5 text-sm font-bold text-brand-gray/50  ">Transaction ID</th>
-              <th class="px-8 py-5 text-sm font-bold text-brand-gray/50  ">Agency source</th>
-              <th class="px-8 py-5 text-sm font-bold text-brand-gray/50  ">Total amount</th>
-              <th class="px-8 py-5 text-sm font-bold text-brand-gray/50  ">Comm. rate</th>
-              <th class="px-8 py-5 text-sm font-bold text-brand-gray/50  ">Net payout</th>
-              <th class="px-8 py-5 text-sm font-bold text-brand-gray/50  ">Settlement</th>
-              <th class="px-8 py-5 text-right text-sm font-bold text-brand-gray/50  ">Action</th>
+              <th class="px-5 py-5 text-sm font-bold text-brand-gray/50  ">Transaction ID</th>
+              <th class="px-5 py-5 text-sm font-bold text-brand-gray/50  ">Agency source</th>
+              <th class="px-5 py-5 text-sm font-bold text-brand-gray/50  ">Total amount</th>
+              <th class="px-5 py-5 text-sm font-bold text-brand-gray/50  ">Comm. rate</th>
+              <th class="px-5 py-5 text-sm font-bold text-brand-gray/50  ">Net payout</th>
+              <th class="px-5 py-5 text-sm font-bold text-brand-gray/50  ">Settlement</th>
+              <th class="px-5 py-5 text-right text-sm font-bold text-brand-gray/50  ">Action</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
             <tr v-for="tx in transactions" :key="tx.id" class="hover:bg-brand-blue/[0.01] transition-all duration-300 group">
-              <td class="px-8 py-6 font-bold text-gray-900/50 text-[11px]">{{ tx.id }}</td>
-              <td class="px-8 py-6">
+              <td class="px-5 py-6 font-bold text-gray-900/50 text-[11px]">{{ tx.id }}</td>
+              <td class="px-5 py-6">
                 <div class="text-sm font-bold text-gray-900 ">{{ tx.agency }}</div>
                 <div class="text-sm font-bold text-brand-gray/30   mt-0.5">{{ tx.date }}</div>
               </td>
-              <td class="px-8 py-6 font-bold text-gray-900 text-sm ">${{ tx.amount?.toLocaleString() }}</td>
-              <td class="px-8 py-6 text-sm font-bold text-gray-600">{{ tx.rate }}%</td>
-              <td class="px-8 py-6 font-bold text-brand-green text-sm ">${{ tx.payout?.toLocaleString() }}</td>
-              <td class="px-8 py-6">
+              <td class="px-5 py-6 font-bold text-gray-900 text-sm ">${{ tx.amount?.toLocaleString() }}</td>
+              <td class="px-5 py-6 text-sm font-bold text-gray-600">{{ tx.rate }}%</td>
+              <td class="px-5 py-6 font-bold text-brand-green text-sm ">${{ tx.payout?.toLocaleString() }}</td>
+              <td class="px-5 py-6">
                 <span class="px-4 py-1.5 rounded-xl text-sm font-bold   inline-block border bg-white" :class="tx.settled ? 'border-brand-green/20 text-brand-green bg-brand-green/5' : 'border-yellow-200 text-yellow-600 bg-yellow-50/50'">
                   {{ tx.settled ? 'Settled' : 'In transit' }}
                 </span>
               </td>
-              <td class="px-8 py-6 text-right">
+              <td class="px-5 py-6 text-right">
                  <button class="bg-gray-50 text-gray-500 hover:bg-brand-blue/5 hover:text-gray-900 h-9 w-9 flex items-center justify-center rounded-xl transition-all duration-300 ml-auto">
                    <ArrowTopRightOnSquareIcon class="h-4 w-4" />
                  </button>
@@ -125,12 +125,12 @@
         </table>
         
         <!-- Loading State -->
-        <div v-else-if="loading" class="flex flex-col p-8 space-y-4">
+        <div v-else-if="loading" class="flex flex-col p-5 space-y-4">
            <div v-for="i in 5" :key="i" class="h-16 w-full bg-gray-50 animate-pulse rounded-xl"></div>
         </div>
 
         <!-- Empty State -->
-        <div v-else class="flex flex-col items-center justify-center py-20 text-center">
+        <div v-else class="flex flex-col items-center justify-center py-6 text-center">
            <div class="h-24 w-24 bg-gray-50 rounded-full flex items-center justify-center mb-4">
               <CheckBadgeIcon class="h-10 w-10 text-gray-300" />
            </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8">
+  <div class="space-y-5">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <h1 class="text-2xl font-semibold text-gray-900">Agents</h1>
@@ -8,7 +8,7 @@
     </div>
 
     <!-- Stats Overview -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
       <UiBaseCard v-for="stat in computedStats" :key="stat.label" padding>
         <div class="flex items-center justify-between">
           <div>

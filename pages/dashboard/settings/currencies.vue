@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8 animate-in fade-in duration-700">
+  <div class="space-y-5 animate-in fade-in duration-700">
     <div class="flex items-center justify-between">
       <div>
         <h2 class="text-3xl  text-gray-900 ">Currency Management</h2>
@@ -12,16 +12,16 @@
     </div>
 
     <!-- Stats Overview -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-none">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white p-4 rounded-3xl border border-gray-200 shadow-none">
         <p class="text-gray-400 font-bold uppercase  text-xs mb-1">Total Currencies</p>
         <p class="text-3xl  text-gray-900">{{ currencies.length }}</p>
       </div>
-      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-none">
+      <div class="bg-white p-4 rounded-3xl border border-gray-200 shadow-none">
         <p class="text-gray-400 font-bold uppercase  text-xs mb-1">Active Rates</p>
         <p class="text-3xl  text-emerald-500">{{ currencies.filter(c => c.isActive).length }}</p>
       </div>
-      <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-none">
+      <div class="bg-white p-4 rounded-3xl border border-gray-200 shadow-none">
         <p class="text-gray-400 font-bold uppercase  text-xs mb-1">Avg Margin</p>
         <p class="text-3xl  text-primary">{{ avgMargin.toFixed(1) }}%</p>
       </div>
@@ -32,17 +32,17 @@
       <table class="min-w-[650px] w-full text-left">
         <thead>
           <tr class="bg-gray-50 border-b border-gray-200">
-            <th class="px-8 py-6 text-xs  text-gray-400 uppercase ">Currency</th>
-            <th class="px-8 py-6 text-xs  text-gray-400 uppercase ">Market Rate (1 USD)</th>
-            <th class="px-8 py-6 text-xs  text-gray-400 uppercase ">Margin %</th>
-            <th class="px-8 py-6 text-xs  text-gray-400 uppercase ">Client Rate</th>
-            <th class="px-8 py-6 text-xs  text-gray-400 uppercase ">Status</th>
-            <th class="px-8 py-6 text-xs  text-gray-400 uppercase  text-right">Actions</th>
+            <th class="px-5 py-6 text-xs  text-gray-400 uppercase ">Currency</th>
+            <th class="px-5 py-6 text-xs  text-gray-400 uppercase ">Market Rate (1 USD)</th>
+            <th class="px-5 py-6 text-xs  text-gray-400 uppercase ">Margin %</th>
+            <th class="px-5 py-6 text-xs  text-gray-400 uppercase ">Client Rate</th>
+            <th class="px-5 py-6 text-xs  text-gray-400 uppercase ">Status</th>
+            <th class="px-5 py-6 text-xs  text-gray-400 uppercase  text-right">Actions</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-50">
           <tr v-for="currency in currencies" :key="currency.code" class="hover:bg-gray-50/50 transition-colors group">
-            <td class="px-8 py-6">
+            <td class="px-5 py-6">
               <div class="flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center text-xl font-bold text-gray-600 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                   {{ currency.symbol }}
@@ -53,21 +53,21 @@
                 </div>
               </div>
             </td>
-            <td class="px-8 py-6 font-bold text-gray-700">
+            <td class="px-5 py-6 font-bold text-gray-700">
               {{ currency.rateToBase.toLocaleString() }}
             </td>
-            <td class="px-8 py-6">
+            <td class="px-5 py-6">
               <span class="px-3 py-1 bg-primary/5 text-primary text-sm  rounded-full">+{{ currency.marginPercentage }}%</span>
             </td>
-            <td class="px-8 py-6  text-gray-900">
+            <td class="px-5 py-6  text-gray-900">
               {{ (currency.rateToBase * (1 + currency.marginPercentage / 100)).toLocaleString() }}
             </td>
-            <td class="px-8 py-6">
+            <td class="px-5 py-6">
               <div @click="toggleStatus(currency)" class="w-12 h-6 rounded-full relative cursor-pointer transition-colors duration-300" :class="currency.isActive ? 'bg-emerald-500' : 'bg-gray-200'">
                 <div class="absolute top-1 left-1 w-4 h-4 rounded-full bg-white transition-transform duration-300" :class="currency.isActive ? 'translate-x-6' : ''"></div>
               </div>
             </td>
-            <td class="px-8 py-6 text-right">
+            <td class="px-5 py-6 text-right">
               <button @click="openEditModal(currency)" class="p-2 text-gray-400 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">
                 <PencilSquareIcon class="h-6 w-6" />
               </button>
@@ -86,8 +86,8 @@
       size="md"
       @close="isModalOpen = false"
     >
-      <div class="space-y-6">
-        <div class="grid grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
           <div class="space-y-2">
             <label class="text-xs  text-gray-400 uppercase  ml-1">Currency Code</label>
             <input v-model="form.code" :disabled="isEditing" placeholder="e.g. NGN" class="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-5  uppercase  focus:bg-white focus:ring-2 focus:ring-primary/20 outline-none transition-all disabled:opacity-50" />
@@ -101,7 +101,7 @@
           <label class="text-xs  text-gray-400 uppercase  ml-1">Currency Name</label>
           <input v-model="form.name" placeholder="e.g. Nigerian Naira" class="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-5  focus:bg-white focus:ring-2 focus:ring-primary/20 outline-none transition-all" />
         </div>
-        <div class="grid grid-cols-2 gap-6">
+        <div class="grid grid-cols-2 gap-4">
           <div class="space-y-2">
             <label class="text-xs  text-gray-400 uppercase  ml-1">Market Rate (per 1 USD)</label>
             <input v-model.number="form.rateToBase" type="number" step="0.0001" class="w-full h-14 bg-gray-50 border border-gray-200 rounded-2xl px-5  focus:bg-white focus:ring-2 focus:ring-primary/20 outline-none transition-all" />

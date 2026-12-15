@@ -1,6 +1,6 @@
 <template>
-  <div class="space-y-10 pb-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+  <div class="space-y-4 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
        <div class="space-y-1">
          <h1 class="text-2xl font-bold text-gray-900 ">Team</h1>
          <p class="text-gray-600 font-medium text-sm">Manage your administrators and support staff</p>
@@ -18,7 +18,7 @@
     </div>
 
     <!-- Quick Stats -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <UiBaseCard v-for="s in computedUserStats" :key="s.label" padding class="group transition-all duration-300">
          <p class="text-sm font-bold text-gray-500   mb-1">{{ s.label }}</p>
          <div class="flex items-center justify-between">
@@ -31,7 +31,7 @@
     </div>
 
     <!-- Tabs -->
-    <div class="flex border-b border-gray-200 mt-8 mb-6">
+    <div class="flex border-b border-gray-200 mt-5 mb-4">
       <button @click="activeTab = 'team'" :class="['px-6 py-3 font-bold text-sm border-b-2 transition-colors', activeTab === 'team' ? 'border-brand-blue text-brand-blue' : 'border-transparent text-gray-500 hover:text-gray-700']">Active Team</button>
       <button @click="activeTab = 'invitations'" :class="['px-6 py-3 font-bold text-sm border-b-2 transition-colors', activeTab === 'invitations' ? 'border-brand-blue text-brand-blue' : 'border-transparent text-gray-500 hover:text-gray-700']">Sent Invitations</button>
     </div>
@@ -154,7 +154,7 @@
       size="full"
       @close="showCreateDrawer = false"
     >
-      <div class="space-y-8">
+      <div class="space-y-5">
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
           <p class="text-sm text-amber-800 font-bold">🔒 Security notice</p>
           <p class="text-sm text-amber-600 mt-1.5 leading-relaxed font-medium">This creates a fully verified account with immediate access. The user will receive login credentials via email.</p>
@@ -195,7 +195,7 @@
       size="full"
       @close="showInviteDrawer = false"
     >
-      <div class="space-y-8">
+      <div class="space-y-5">
         <p class="text-sm text-gray-600 leading-relaxed font-medium">Send a secure invitation to a new administrative or support staff member.</p>
         
         <div class="space-y-4">
@@ -227,7 +227,7 @@
       size="full"
       @close="showEditDrawer = false; editingUserId = null"
     >
-      <div class="space-y-6">
+      <div class="space-y-4">
         <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 mb-4">
           <p class="text-sm text-blue-900 font-bold mb-1">Modify access level</p>
           <p class="text-xs text-blue-700 leading-relaxed font-medium">Changing a user's role will immediately update their permissions and platform access horizontally across all endpoints.</p>
@@ -254,8 +254,8 @@
       size="md"
       @close="showDetailsDrawer = false; selectedMember = null"
     >
-      <div v-if="selectedMember" class="space-y-8">
-        <div class="flex items-center space-x-4 bg-gray-50 p-6 rounded-3xl border border-gray-100">
+      <div v-if="selectedMember" class="space-y-5">
+        <div class="flex items-center space-x-4 bg-gray-50 p-4 rounded-3xl border border-gray-100">
           <div class="h-16 w-16 rounded-2xl bg-[#033958] flex items-center justify-center font-bold text-white text-2xl shadow-sm">
             {{ selectedMember.name?.[0] || selectedMember.firstName?.[0] || '?' }}
           </div>

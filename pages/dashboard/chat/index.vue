@@ -7,7 +7,7 @@
   >
     <!-- Drag Overlay Indicator -->
     <div v-if="isDragging" class="absolute inset-0 z-[100] bg-[#008069]/10 backdrop-blur-sm border-4 border-dashed border-[#00a884] flex flex-col items-center justify-center pointer-events-none animate-in fade-in duration-200">
-       <div class="p-10 bg-white rounded-3xl shadow-none flex flex-col items-center gap-4">
+       <div class="p-4 bg-white rounded-3xl shadow-none flex flex-col items-center gap-4">
           <PhotoIcon class="h-20 w-20 text-[#00a884] animate-bounce" />
           <h2 class="text-2xl font-medium text-[#111b21]">Drop image to share</h2>
        </div>
@@ -59,10 +59,10 @@
 
         <!-- Room List -->
         <div class="flex-1 overflow-y-auto scrollbar-hide">
-          <div v-if="loadingRooms" class="flex justify-center p-10">
+          <div v-if="loadingRooms" class="flex justify-center p-4">
             <div class="animate-spin h-6 w-6 border-2 border-[#00a884] border-t-transparent rounded-full" />
           </div>
-          <div v-else-if="filteredRooms.length === 0" class="p-10 text-center text-[#667781] text-sm">No chats yet. Click + to start.</div>
+          <div v-else-if="filteredRooms.length === 0" class="p-4 text-center text-[#667781] text-sm">No chats yet. Click + to start.</div>
           <div v-else>
             <div 
               v-for="room in filteredRooms" 
@@ -130,7 +130,7 @@
           <!-- Messages Container -->
           <div class="flex-1 overflow-y-auto px-[4%] md:px-[6%] py-6 flex flex-col gap-1.5 z-10 custom-scrollbar" ref="messageContainer">
             <template v-if="loadingMessages">
-               <div class="flex justify-center py-20"><div class="animate-spin h-6 w-6 border-2 border-[#00a884] border-t-transparent rounded-full" /></div>
+               <div class="flex justify-center py-6"><div class="animate-spin h-6 w-6 border-2 border-[#00a884] border-t-transparent rounded-full" /></div>
             </template>
             <template v-else>
               <div 
@@ -216,14 +216,14 @@
           <!-- Attachment Preview Overlay -->
           <Transition name="fade">
             <div v-if="attachmentPreview" class="absolute inset-0 z-[60] bg-[#e9edef] flex flex-col">
-               <div class="px-6 py-4 flex items-center gap-6 shrink-0 bg-white shadow-none border-b border-[#d1d7db]">
+               <div class="px-4 py-3 flex items-center gap-4 shrink-0 bg-white shadow-none border-b border-[#d1d7db]">
                   <button @click="cancelAttachment" class="text-[#54656f] p-2 hover:bg-gray-100 rounded-full"><XMarkIcon class="h-6 w-6" /></button>
                   <span class="text-lg font-medium text-[#111b21]">Preview</span>
                </div>
-               <div class="flex-1 flex flex-col items-center justify-center p-6 min-h-0">
+               <div class="flex-1 flex flex-col items-center justify-center p-4 min-h-0">
                   <img :src="attachmentPreviewUrl" class="max-h-full max-w-full object-contain shadow-none rounded-lg" />
                </div>
-               <div class="p-6 bg-[#f0f2f5] flex flex-col gap-4 shrink-0 border-t border-[#d1d7db]">
+               <div class="p-4 bg-[#f0f2f5] flex flex-col gap-4 shrink-0 border-t border-[#d1d7db]">
                   <input v-model="attachmentCaption" type="text" placeholder="Add a caption..." class="w-full px-5 py-3.5 bg-white border-none rounded-xl text-[15px] focus:ring-0 text-[#3b4a54] shadow-none" @keyup.enter="sendAttachment" />
                   <div class="flex justify-end items-center">
                      <button @click="sendAttachment" :disabled="uploading" class="h-14 w-14 bg-[#00a884] text-white rounded-full flex items-center justify-center shadow-none hover:brightness-110 disabled:opacity-50 transition-all">
@@ -283,7 +283,7 @@
 
         <!-- Placeholder Splash -->
         <div v-else class="flex-1 flex flex-col items-center justify-center p-12 bg-[#f8f9fa] z-10 border-b-[6px] border-[#00a884]">
-           <div class="w-full max-w-lg space-y-8 flex flex-col items-center">
+           <div class="w-full max-w-lg space-y-5 flex flex-col items-center">
               <div class="h-48 w-48 bg-[#f5f6f6] rounded-full flex items-center justify-center">
                 <ChatBubbleLeftRightIcon class="h-24 w-24 text-[#8696a0]/30" />
               </div>
@@ -301,7 +301,7 @@
       <div v-if="showNewChatModal" class="fixed inset-0 z-[200] flex items-center justify-center p-4 sheet-overlay">
         <div class="absolute inset-0 bg-[#f0f2f5]/90 backdrop-blur-sm" @click="showNewChatModal = false" />
         <div class="relative bg-white w-full max-w-md h-[85vh] flex flex-col shadow-none border border-[#d1d7db] rounded-lg overflow-hidden sheet-panel">
-          <div class="p-4 bg-[#008069] text-white shrink-0 flex items-center gap-6">
+          <div class="p-4 bg-[#008069] text-white shrink-0 flex items-center gap-4">
              <button @click="showNewChatModal = false" class="p-1 hover:bg-black/10 rounded-full transition-colors"><ArrowLeftIcon class="h-6 w-6" /></button>
              <h3 class="text-lg font-medium">New Chat</h3>
           </div>

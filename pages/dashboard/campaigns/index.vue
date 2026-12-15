@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-10 container mx-auto pb-20">
+  <div class="space-y-4 container mx-auto pb-20">
     <!-- Header Area -->
-    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-6">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4">
       <div>
         <p class="text-sm text-brand-green mb-2 font-bold">Marketing center</p>
         <h1 class="text-2xl text-gray-900 font-bold">Email campaigns</h1>
@@ -21,8 +21,8 @@
     </div>
 
     <!-- Stats Dashboard -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-       <div v-for="stat in stats" :key="stat.label" class="bg-white border border-gray-200 rounded-3xl p-8 transition-premium hover:border-brand-blue/30 shadow-none">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+       <div v-for="stat in stats" :key="stat.label" class="bg-white border border-gray-200 rounded-3xl p-5 transition-premium hover:border-brand-blue/30 shadow-none">
           <p class="text-xs font-bold text-gray-400 mb-2">{{ stat.label }}</p>
           <div class="flex items-end justify-between">
              <h3 class="text-3xl font-bold text-gray-900 leading-none">{{ stat.value }}</h3>
@@ -52,16 +52,16 @@
           <table class="w-full min-w-[700px] border-collapse">
              <thead>
                 <tr class="bg-gray-50/50 border-b border-gray-200">
-                   <th class="px-8 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Campaign information</th>
-                   <th class="px-8 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Audience</th>
-                   <th class="px-8 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Status</th>
-                   <th class="px-8 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Created date</th>
-                   <th class="px-8 py-6 text-right text-sm font-bold text-gray-400 uppercase ">Actions</th>
+                   <th class="px-5 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Campaign information</th>
+                   <th class="px-5 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Audience</th>
+                   <th class="px-5 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Status</th>
+                   <th class="px-5 py-6 text-left text-sm font-bold text-gray-400 uppercase ">Created date</th>
+                   <th class="px-5 py-6 text-right text-sm font-bold text-gray-400 uppercase ">Actions</th>
                 </tr>
              </thead>
              <tbody class="divide-y divide-gray-50">
                 <tr v-for="campaign in campaigns" :key="campaign._id" class="group hover:bg-gray-50/30 transition-premium cursor-pointer" @click="viewCampaign(campaign)">
-                   <td class="px-8 py-6">
+                   <td class="px-5 py-6">
                       <div class="flex items-center space-x-4">
                          <div class="h-12 w-12 bg-gray-50 rounded-xl flex items-center justify-center text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-premium">
                             <PaperAirplaneIcon class="h-5 w-5" />
@@ -72,21 +72,21 @@
                          </div>
                       </div>
                    </td>
-                   <td class="px-8 py-6">
+                   <td class="px-5 py-6">
                       <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-gray-50 text-sm font-bold text-gray-500 capitalize border border-gray-200">
                          {{ campaign.targetAudience }}
                       </span>
                    </td>
-                   <td class="px-8 py-6">
+                   <td class="px-5 py-6">
                       <div class="flex items-center space-x-2">
                          <div class="h-1.5 w-1.5 rounded-full" :class="getStatusColor(campaign.status)"></div>
                          <span class="text-[11px] font-bold text-gray-600 capitalize">{{ campaign.status || 'Draft' }}</span>
                       </div>
                    </td>
-                   <td class="px-8 py-6 text-sm text-gray-500 font-medium">
+                   <td class="px-5 py-6 text-sm text-gray-500 font-medium">
                       {{ new Date(campaign.createdAt).toLocaleDateString() }}
                    </td>
-                   <td class="px-8 py-6 text-right" @click.stop>
+                   <td class="px-5 py-6 text-right" @click.stop>
                       <div class="flex justify-end items-center space-x-2">
                          <button 
                            @click="sendNow(campaign)"
@@ -121,7 +121,7 @@
       maxWidth="max-w-5xl"
       @close="showViewDrawer = false"
     >
-       <div v-if="selectedCampaign" class="space-y-10">
+       <div v-if="selectedCampaign" class="space-y-4">
           <div class="space-y-3">
              <p class="text-sm font-bold text-gray-400 capitalize">Internal name</p>
              <h2 class="text-2xl font-bold text-gray-900 leading-tight">{{ selectedCampaign.title }}</h2>
@@ -132,11 +132,11 @@
           </div>
           
           <div class="grid grid-cols-2 gap-4">
-             <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+             <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200">
                 <p class="text-sm font-bold text-gray-400 uppercase  mb-1">Status</p>
                 <p class="font-bold text-gray-900 capitalize text-sm">{{ selectedCampaign.status }}</p>
              </div>
-             <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+             <div class="p-4 bg-gray-50 rounded-2xl border border-gray-200">
                 <p class="text-sm font-bold text-gray-400 uppercase  mb-1">Audience</p>
                 <p class="font-bold text-gray-900 capitalize text-sm">{{ selectedCampaign.targetAudience }}</p>
              </div>
@@ -165,7 +165,7 @@
                  </div>
              </div>
              
-             <div class="bg-gray-50 rounded-[2.5rem] p-6 overflow-y-auto border border-gray-200 flex justify-center items-start shadow-inner min-h-[600px]">
+             <div class="bg-gray-50 rounded-2xl p-4 overflow-y-auto border border-gray-200 flex justify-center items-start shadow-inner min-h-[600px]">
                  <iframe 
                     v-if="previewContent"
                     :srcdoc="previewContent" 

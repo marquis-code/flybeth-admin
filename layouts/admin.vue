@@ -117,7 +117,7 @@
       </header>
 
       <!-- Page content -->
-      <main class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-6 sm:py-6 md:p-8 scroll-smooth bg-gray-50/30 w-full min-w-0">
+      <main class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-5 sm:py-5 md:p-6 scroll-smooth bg-gray-50/30 w-full min-w-0">
         <div class="w-full max-w-full min-w-0">
           <slot />
         </div>

@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-10 pb-12">
+  <div class="space-y-4 pb-12">
     <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
        <div class="space-y-1">
          <h1 class="text-2xl font-bold text-gray-900">Booking Records</h1>
          <p class="text-gray-600 font-medium text-sm">Monitor and oversee all travel transactions across the global network</p>
@@ -25,9 +25,9 @@
     </div>
 
     <!-- Stats Overview -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
       <UiBaseCard v-for="s in computedBookingStats" :key="s.label" padding class="group relative overflow-hidden transition-all duration-300">
-        <div class="absolute right-0 top-0 p-6 opacity-[0.05] group-hover:scale-110 transition-transform">
+        <div class="absolute right-0 top-0 p-4 opacity-[0.05] group-hover:scale-110 transition-transform">
           <component :is="s.icon" class="h-16 w-16 text-gray-900" />
         </div>
         <p class="text-sm font-bold text-gray-500 mb-1 leading-none">{{ s.label }}</p>
@@ -40,7 +40,7 @@
 
     <!-- Filter & Search Bar -->
     <UiBaseCard padding overflow-visible class="!py-4 transition-all duration-300 relative z-20">
-      <div class="flex flex-col lg:flex-row gap-6 items-center">
+      <div class="flex flex-col lg:flex-row gap-4 items-center">
         <div class="w-full lg:flex-grow max-w-xl">
           <UiAnimatedInput 
             v-model="searchQuery" 
@@ -65,7 +65,7 @@
     </UiBaseCard>
 
     <!-- Table Section -->
-    <div v-if="loading && bookings.length === 0" class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-gray-200">
+    <div v-if="loading && bookings.length === 0" class="flex flex-col items-center justify-center py-6 bg-white rounded-3xl border border-gray-200">
       <div class="h-10 w-10 border-4 border-brand-blue/10 border-t-brand-blue rounded-full animate-spin"></div>
       <p class="mt-4 text-sm font-bold text-gray-900/40  ">Querying global ledger...</p>
     </div>
@@ -140,7 +140,7 @@
       size="full"
       @close="showNewBooking = false"
     >
-      <div class="space-y-8">
+      <div class="space-y-5">
         <p class="text-sm text-gray-600 leading-relaxed font-medium">Manually record a booking for auditing and ledger reconciliation.</p>
         
         <div class="space-y-4">
@@ -179,7 +179,7 @@
       size="md"
       @close="showDetailsDrawer = false"
     >
-      <div class="space-y-6" v-if="selectedBooking">
+      <div class="space-y-4" v-if="selectedBooking">
         
         <!-- Status & Dates -->
         <div class="flex justify-between items-start bg-gray-50 p-4 rounded-2xl border border-gray-100">

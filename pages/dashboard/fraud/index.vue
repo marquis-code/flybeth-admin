@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8">
+  <div class="space-y-5">
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
@@ -21,7 +21,7 @@
 
     <!-- Stats Row -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div v-for="stat in stats" :key="stat.label" class="bg-white p-6 rounded-2xl border border-gray-200 shadow-none hover:shadow-none transition-all duration-300">
+      <div v-for="stat in stats" :key="stat.label" class="bg-white p-4 rounded-2xl border border-gray-200 shadow-none hover:shadow-none transition-all duration-300">
         <div :class="['w-10 h-10 rounded-xl mb-4 flex items-center justify-center', stat.colorClass]">
           <component :is="stat.icon" class="w-5 h-5" />
         </div>
@@ -36,7 +36,7 @@
 
     <!-- High Risk Bookings Table -->
     <div class="bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
-      <div class="p-6 border-b border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+      <div class="p-4 border-b border-gray-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
           High Risk Bookings
           <span class="px-2 py-0.5 bg-red-100 text-red-600 text-sm rounded-full   ">Requires Action</span>
@@ -54,29 +54,29 @@
         <table class="w-full min-w-[700px] text-left">
           <thead class="bg-gray-50/80">
             <tr>
-              <th class="px-6 py-4 text-sm  text-gray-400  ">Booking / PNR</th>
-              <th class="px-6 py-4 text-sm  text-gray-400  ">User / IP</th>
-              <th class="px-6 py-4 text-sm  text-gray-400   text-center">Risk Score</th>
-              <th class="px-6 py-4 text-sm  text-gray-400  ">Fraud Signals</th>
-              <th class="px-6 py-4 text-sm  text-gray-400  ">Amount</th>
-              <th class="px-6 py-4 text-sm  text-gray-400   text-right">Actions</th>
+              <th class="px-4 py-3 text-sm  text-gray-400  ">Booking / PNR</th>
+              <th class="px-4 py-3 text-sm  text-gray-400  ">User / IP</th>
+              <th class="px-4 py-3 text-sm  text-gray-400   text-center">Risk Score</th>
+              <th class="px-4 py-3 text-sm  text-gray-400  ">Fraud Signals</th>
+              <th class="px-4 py-3 text-sm  text-gray-400  ">Amount</th>
+              <th class="px-4 py-3 text-sm  text-gray-400   text-right">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
             <tr v-for="booking in filteredBookings" :key="booking._id || booking.id" class="hover:bg-blue-50/30 transition-colors">
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <div class="flex flex-col">
                   <span class="font-bold text-gray-900 text-sm">{{ booking.pnr }}</span>
                   <span class="text-sm text-gray-400 font-semibold   mt-0.5">{{ booking.date }}</span>
                 </div>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <div class="flex flex-col">
                   <span class="font-semibold text-gray-700 text-sm">{{ booking.user?.firstName }} {{ booking.user?.lastName }}</span>
                   <span class="text-sm font-mono text-orange-500 mt-0.5">{{ booking.ipAddress }}</span>
                 </div>
               </td>
-              <td class="px-6 py-4 text-center">
+              <td class="px-4 py-3 text-center">
                 <div
                   class="inline-flex items-center justify-center w-12 h-12 rounded-full border-[3px] transition-all"
                   :style="{ borderColor: getRiskColor(booking.riskScore), color: getRiskColor(booking.riskScore) }"
@@ -84,7 +84,7 @@
                   <span class="text-sm ">{{ booking.riskScore }}</span>
                 </div>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <div class="flex flex-wrap gap-1.5 max-w-[280px]">
                   <span v-for="signal in booking.fraudSignals" :key="signal"
                     class="px-2 py-0.5 bg-gray-100 text-gray-600 text-sm rounded-lg font-bold whitespace-nowrap">
@@ -92,10 +92,10 @@
                   </span>
                 </div>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-4 py-3">
                 <span class="font-bold text-gray-900 text-sm">{{ booking.pricing?.totalAmount }} {{ booking.pricing?.currency }}</span>
               </td>
-              <td class="px-6 py-4 text-right">
+              <td class="px-4 py-3 text-right">
                 <div class="flex justify-end gap-1.5">
                   <template v-if="isActionable(booking)">
                     <button @click="approveBooking(booking)"
@@ -133,14 +133,14 @@
 
     <!-- Recent Bot Activity -->
     <div class="bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
-      <div class="p-6 border-b border-gray-200">
+      <div class="p-4 border-b border-gray-200">
         <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
           Recent Bot Guard Activity
           <span class="px-2 py-0.5 bg-blue-100 text-blue-600 text-sm rounded-full   ">Auto-blocked</span>
         </h3>
       </div>
       <div class="divide-y divide-gray-50">
-        <div v-for="event in botEvents" :key="event._id" class="px-6 py-4 flex items-center justify-between hover:bg-gray-50/50 transition-colors">
+        <div v-for="event in botEvents" :key="event._id" class="px-4 py-3 flex items-center justify-between hover:bg-gray-50/50 transition-colors">
           <div class="flex items-center gap-4">
             <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-red-100 text-red-600">
               <ShieldExclamationIcon class="w-4 h-4" />
@@ -165,7 +165,7 @@
       <div v-if="selectedBooking" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto sheet-overlay">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl my-8 flex flex-col max-h-[90vh] sheet-panel">
         <!-- Modal Header -->
-        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center shrink-0">
+        <div class="px-4 py-3 border-b border-gray-200 flex justify-between items-center shrink-0">
           <div class="flex items-center gap-3">
             <h2 class="text-xl font-bold text-gray-900">Booking Details</h2>
             <span class="px-3 py-1 bg-gray-100 text-gray-700 font-mono text-sm font-bold rounded-lg">{{ selectedBooking.pnr }}</span>
@@ -176,9 +176,9 @@
         </div>
         
         <!-- Modal Body -->
-        <div class="p-6 overflow-y-auto flex-1 space-y-6 bg-gray-50/50">
+        <div class="p-4 overflow-y-auto flex-1 space-y-4 bg-gray-50/50">
           <!-- Security Context -->
-          <div class="bg-white p-5 rounded-xl border border-red-100 shadow-sm flex flex-col md:flex-row gap-6">
+          <div class="bg-white p-5 rounded-xl border border-red-100 shadow-sm flex flex-col md:flex-row gap-4">
             <div class="flex flex-col items-center justify-center min-w-[120px] p-4 rounded-xl" :style="{ backgroundColor: getRiskColor(selectedBooking.riskScore) + '1A' }">
               <span class="text-3xl font-black" :style="{ color: getRiskColor(selectedBooking.riskScore) }">{{ selectedBooking.riskScore }}</span>
               <span class="text-xs font-bold uppercase tracking-wider text-gray-500 mt-1">Risk Score</span>
@@ -196,7 +196,7 @@
           </div>
 
           <!-- Customer & Contact -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white p-5 rounded-xl border border-gray-200 shadow-sm space-y-4">
               <h4 class="font-bold text-gray-900 border-b border-gray-100 pb-2">Customer Details</h4>
               <div class="space-y-3">
@@ -266,7 +266,7 @@
         </div>
 
         <!-- Modal Footer Actions -->
-        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-end gap-3 shrink-0 rounded-b-2xl">
+        <div class="px-4 py-3 bg-gray-50 border-t border-gray-200 flex justify-end gap-3 shrink-0 rounded-b-2xl">
           <button @click="selectedBooking = null" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition-colors">
             Close
           </button>

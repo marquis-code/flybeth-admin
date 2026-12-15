@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8 pb-12">
+  <div class="space-y-5 pb-12">
     <!-- Loading State -->
     <div v-if="loading && !dashboardData" class="flex items-center justify-center min-h-[400px]">
       <div class="flex flex-col items-center space-y-4">
@@ -10,7 +10,7 @@
 
     <template v-else>
       <!-- Dashboard Header & Actions -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
         <div>
           <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Dashboard Overview</h1>
           <p class="text-sm sm:text-base text-gray-500 font-medium">A quick glance at your business performance</p>
@@ -60,7 +60,7 @@
       </div>
 
       <!-- Tables Grid -->
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
         <!-- Top performing partners -->
         <div class="space-y-5">
           <div class="flex items-end justify-between">
@@ -149,9 +149,9 @@
       size="full"
       @close="showDetailsDrawer = false"
     >
-      <div v-if="selectedItem" class="space-y-8">
+      <div v-if="selectedItem" class="space-y-5">
         <!-- Overview Header -->
-        <div class="flex items-center space-x-4 p-6 bg-gray-50 rounded-2xl">
+        <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl">
           <div class="h-14 w-14 rounded-xl bg-white border border-gray-200 flex items-center justify-center shadow-none">
             <component :is="selectedType === 'booking' ? TicketIcon : BuildingOfficeIcon" class="h-7 w-7 text-blue-600" />
           </div>
@@ -162,7 +162,7 @@
         </div>
 
         <!-- Details Grid -->
-        <div class="grid grid-cols-1 gap-6 px-2">
+        <div class="grid grid-cols-1 gap-4 px-2">
           <template v-if="selectedType === 'booking'">
             <div class="space-y-1">
               <p class="text-sm font-bold text-gray-400  uppercase">Customer</p>
@@ -238,15 +238,15 @@
         leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
       >
         <div v-if="showDownloadModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md sheet-overlay" @click.self="showDownloadModal = false">
-          <div class="bg-white rounded-[2.5rem] border border-white/20 w-full max-w-lg shadow-none shadow-slate-900/20 sheet-panel" @click.stop>
-            <div class="px-10 py-8 flex items-center justify-between border-b border-gray-100 rounded-t-[2.5rem]">
+          <div class="bg-white rounded-2xl border border-white/20 w-full max-w-lg shadow-none shadow-slate-900/20 sheet-panel" @click.stop>
+            <div class="px-10 py-5 flex items-center justify-between border-b border-gray-100 rounded-t-[2.5rem]">
               <h3 class="text-2xl font-bold text-gray-900">Download Ledger</h3>
               <button @click="showDownloadModal = false" class="p-2 hover:bg-gray-100 rounded-2xl transition-all text-gray-400 hover:text-gray-900">
                 <XMarkIcon class="h-6 w-6" />
               </button>
             </div>
             
-            <div class="px-10 py-8 space-y-8">
+            <div class="px-10 py-5 space-y-5">
               <div>
                 <p class="text-[15px] text-gray-500 font-medium mb-3">Please select the date range to download the ledger for.</p>
                 <div class="relative z-[110]">
@@ -256,7 +256,7 @@
 
               <div class="space-y-4">
                 <label class="block text-sm font-bold text-gray-900">Export Format</label>
-                <div class="flex gap-6">
+                <div class="flex gap-4">
                   <label class="flex items-center gap-3 cursor-pointer group">
                     <div class="relative flex items-center justify-center">
                       <input type="radio" v-model="downloadFormat" value="csv" class="peer sr-only">
@@ -277,14 +277,14 @@
               </div>
             </div>
 
-            <div class="px-10 py-8 bg-gray-50/50 flex justify-end space-x-3 rounded-b-[2.5rem]">
+            <div class="px-10 py-5 bg-gray-50/50 flex justify-end space-x-3 rounded-b-[2.5rem]">
               <UiBaseButton variant="outline" @click="showDownloadModal = false" class="shadow-none border-gray-200">Cancel</UiBaseButton>
               <UiBaseButton 
                 variant="primary" 
                 @click="handleDownloadLedger" 
                 :loading="downloading" 
                 :disabled="!ledgerDateRange"
-                class="bg-gray-900 text-white shadow-none px-8"
+                class="bg-gray-900 text-white shadow-none px-5"
               >
                 Submit
               </UiBaseButton>

@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-10 max-w-7xl mx-auto pb-20">
+  <div class="space-y-4 max-w-7xl mx-auto pb-20">
     <!-- Action Header -->
-    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 bg-white border border-gray-200 p-5 sm:p-8 rounded-2xl sm:rounded-3xl transition-premium shadow-none">
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white border border-gray-200 p-5 sm:p-5 rounded-2xl sm:rounded-3xl transition-premium shadow-none">
       <div class="flex items-center space-x-4 sm:space-x-6">
         <button @click="navigateTo('/dashboard/campaigns')" class="h-11 w-11 sm:h-14 sm:w-14 bg-gray-50 rounded-xl sm:rounded-2xl flex items-center justify-center text-gray-400 hover:bg-brand-blue hover:text-white transition-premium group shadow-none flex-shrink-0">
           <ArrowLeftIcon class="h-5 w-5 sm:h-6 sm:w-6 group-hover:-translate-x-1 transition-premium" />
@@ -26,22 +26,22 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
       <!-- Main Configuration Column -->
-      <div class="lg:col-span-2 space-y-10">
+      <div class="lg:col-span-2 space-y-4">
         <!-- Section 1: Basic Information -->
-        <div class="bg-white border border-gray-200 rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 space-y-8 sm:space-y-12 shadow-none">
+        <div class="bg-white border border-gray-200 rounded-2xl sm:rounded-2xl p-5 sm:p-5 md:p-12 space-y-5 sm:space-y-12 shadow-none">
            <div class="flex items-center space-x-3 mb-2">
               <div class="h-2.5 w-2.5 rounded-full bg-brand-blue"></div>
               <h3 class="text-lg font-bold text-gray-900">1. Basic information</h3>
            </div>
            
-           <div class="space-y-10">
+           <div class="space-y-4">
               <div class="space-y-3">
                  <label class="text-sm font-bold text-gray-700 ml-1">Campaign name (Internal use)</label>
                  <input 
                    v-model="form.title" 
                    type="text" 
                    placeholder="e.g. October flight special"
-                   class="w-full bg-gray-50 border border-gray-200 rounded-2xl py-6 px-8 text-lg font-bold text-gray-900 focus:ring-4 focus:ring-brand-blue/5 focus:bg-white transition-premium outline-none shadow-none"
+                   class="w-full bg-gray-50 border border-gray-200 rounded-2xl py-6 px-5 text-lg font-bold text-gray-900 focus:ring-4 focus:ring-brand-blue/5 focus:bg-white transition-premium outline-none shadow-none"
                  />
               </div>
               <div class="space-y-3">
@@ -50,7 +50,7 @@
                    v-model="form.subject" 
                    type="text" 
                    placeholder="e.g. ✈️ 20% off your next trip!"
-                   class="w-full bg-gray-50 border border-gray-200 rounded-2xl py-6 px-8 text-lg font-bold text-gray-900 focus:ring-4 focus:ring-brand-blue/5 focus:bg-white transition-premium outline-none shadow-none"
+                   class="w-full bg-gray-50 border border-gray-200 rounded-2xl py-6 px-5 text-lg font-bold text-gray-900 focus:ring-4 focus:ring-brand-blue/5 focus:bg-white transition-premium outline-none shadow-none"
                  />
               </div>
 
@@ -59,7 +59,7 @@
                  <label class="text-sm font-bold text-gray-700 ml-1">Campaign banner image</label>
                  <div 
                    @click="triggerUpload"
-                   class="relative group cursor-pointer overflow-hidden rounded-[2.5rem] border-2 border-dashed border-gray-200 hover:border-brand-blue/30 transition-premium aspect-[21/9] flex items-center justify-center bg-gray-50 shadow-none"
+                   class="relative group cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed border-gray-200 hover:border-brand-blue/30 transition-premium aspect-[21/9] flex items-center justify-center bg-gray-50 shadow-none"
                  >
                     <!-- Loading Spinner Layer -->
                     <div v-if="uploading" class="absolute inset-0 bg-white/95 flex flex-col items-center justify-center z-50 animate-in fade-in duration-300">
@@ -74,7 +74,7 @@
 
                     <img v-if="form.imageUrl && !uploading" :src="form.imageUrl" class="absolute inset-0 w-full h-full object-cover transition-premium group-hover:scale-105 shadow-none" />
                     
-                    <div v-if="!form.imageUrl && !uploading" class="text-center p-8">
+                    <div v-if="!form.imageUrl && !uploading" class="text-center p-5">
                        <PhotoIcon class="h-12 w-12 text-gray-500 mx-auto mb-4 group-hover:text-brand-blue transition-premium" />
                        <p class="text-base font-bold text-gray-900">Click to upload a banner image</p>
                        <p class="text-sm text-gray-400 mt-2">Recommended: 1200 x 500px</p>
@@ -91,7 +91,7 @@
         </div>
 
         <!-- Section 2: Email Content -->
-        <div class="bg-white border border-gray-200 rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 space-y-8 sm:space-y-12 shadow-none">
+        <div class="bg-white border border-gray-200 rounded-2xl sm:rounded-2xl p-5 sm:p-5 md:p-12 space-y-5 sm:space-y-12 shadow-none">
            <div class="flex items-center space-x-3 mb-2">
               <div class="h-2.5 w-2.5 rounded-full bg-brand-green"></div>
               <h3 class="text-lg font-bold text-gray-900">2. Email content</h3>
@@ -104,11 +104,11 @@
       </div>
 
       <!-- Control Sidebar -->
-      <div class="space-y-10">
+      <div class="space-y-4">
         <!-- Target Selection Card -->
-        <div class="bg-white border border-gray-200 rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 space-y-8 sm:space-y-10 sticky top-24 shadow-none">
+        <div class="bg-white border border-gray-200 rounded-2xl sm:rounded-2xl p-5 sm:p-5 md:p-4 space-y-5 sm:space-y-4 sticky top-24 shadow-none">
            <div>
-              <p class="text-xs font-bold text-gray-400 uppercase  mb-6">Who should get this?</p>
+              <p class="text-xs font-bold text-gray-400 uppercase  mb-4">Who should get this?</p>
               
               <!-- Custom Dropdown Selector -->
               <div class="relative z-50">
@@ -220,7 +220,7 @@
 
            <!-- Deployment Strategy (Dropdown) -->
            <div class="relative z-40">
-              <p class="text-xs font-bold text-gray-400 uppercase  mb-6">When to send?</p>
+              <p class="text-xs font-bold text-gray-400 uppercase  mb-4">When to send?</p>
               <div class="relative">
                  <!-- Click-outside Overlay -->
                  <div v-if="showTimingList" @click="showTimingList = false" class="fixed inset-0 z-40"></div>
@@ -265,7 +265,7 @@
            </div>
 
            <!-- Summary Section -->
-           <div class="p-8 bg-gray-50 rounded-[2rem] space-y-5 border border-gray-200 shadow-none">
+           <div class="p-5 bg-gray-50 rounded-[2rem] space-y-5 border border-gray-200 shadow-none">
               <div class="flex justify-between items-center text-xs font-bold uppercase ">
                  <span class="text-gray-400">Target count</span>
                  <span class="text-brand-blue font-bold">{{ recipientCount }}</span>
@@ -283,7 +283,7 @@
     <UiBaseModal :show="showPreviewModal" @close="showPreviewModal = false" title="Campaign Preview" maxWidth="max-w-5xl">
        <div class="flex flex-col h-[75vh]">
           <!-- Device Toggle -->
-          <div class="flex justify-center mb-6">
+          <div class="flex justify-center mb-4">
              <div class="bg-gray-100 p-1.5 rounded-2xl inline-flex border border-gray-200 shadow-none">
                 <button 
                   @click="previewDevice = 'mobile'"
@@ -303,7 +303,7 @@
              </div>
           </div>
           
-          <div class="flex-1 bg-gray-50 rounded-[2.5rem] p-6 overflow-y-auto border border-gray-200 flex justify-center items-start shadow-inner">
+          <div class="flex-1 bg-gray-50 rounded-2xl p-4 overflow-y-auto border border-gray-200 flex justify-center items-start shadow-inner">
              <iframe 
                 v-if="previewContent"
                 :srcdoc="previewContent" 

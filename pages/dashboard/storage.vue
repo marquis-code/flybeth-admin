@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-8">
+  <div class="space-y-5">
     <!-- Header/Stats -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <UiBaseCard padding>
@@ -72,32 +72,32 @@
             </thead>
             <tbody class="divide-y divide-gray-50">
               <tr v-for="item in filteredFiles" :key="item.publicId" @click="viewFileDetails(item)" class="hover:bg-gray-50/50 transition-colors cursor-pointer">
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <div class="h-10 w-10 rounded-lg bg-gray-100 overflow-hidden flex items-center justify-center">
                     <img v-if="item.resourceType === 'image'" :src="item.url" class="h-full w-full object-cover" />
                     <DocumentTextIcon v-else class="h-5 w-5 text-gray-400" />
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <div class="flex flex-col">
                     <span class="text-base font-semibold text-gray-900 truncate max-w-[200px]">{{ item.label || item.publicId }}</span>
                     <span v-if="item.label" class="text-sm text-gray-400 truncate max-w-[200px]">{{ item.publicId }}</span>
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <span v-if="item.category" class="px-2.5 py-1 text-base font-medium bg-blue-50 text-blue-700 rounded-md">{{ item.category }}</span>
                   <span v-else class="text-sm text-gray-400">—</span>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap">
+                <td class="px-4 py-3 whitespace-nowrap">
                   <span class="px-2 py-1 text-base font-medium bg-gray-100 rounded text-gray-500">{{ item.format }}</span>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
                   {{ formatFileSize(item.size) }}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
                    {{ new Date(item.createdAt).toLocaleDateString() }}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-right">
+                <td class="px-4 py-3 whitespace-nowrap text-right">
                   <div class="flex items-center justify-end space-x-1">
                     <a :href="item.url" target="_blank" @click.stop class="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
                       <EyeIcon class="h-4 w-4" />
@@ -129,7 +129,7 @@
       subtitle="View and manage asset metadata"
       @close="showDetailsDrawer = false"
     >
-      <div v-if="selectedFile" class="space-y-6">
+      <div v-if="selectedFile" class="space-y-4">
         <!-- Preview -->
         <div class="rounded-xl overflow-hidden bg-gray-50 border border-gray-100 flex items-center justify-center min-h-[300px] w-full">
           <!-- Image -->
@@ -208,12 +208,12 @@
       size="full"
       @close="closeUploadDrawer"
     >
-      <div class="space-y-6">
+      <div class="space-y-4">
         <p class="text-sm text-gray-500">Upload a new file to cloud storage. You can optionally give it a custom name and category for easier searching.</p>
 
         <!-- File Drop Zone -->
         <div 
-          class="border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer"
+          class="border-2 border-dashed rounded-xl p-5 text-center transition-colors cursor-pointer"
           :class="uploadForm.file ? 'border-blue-300 bg-blue-50/50' : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50'"
           @click="triggerFileInput"
         >

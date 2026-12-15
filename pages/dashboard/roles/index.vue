@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-10 pb-24 text-brand-gray/80 font-medium container mx-auto">
+  <div class="space-y-4 pb-24 text-brand-gray/80 font-medium container mx-auto">
     <!-- Header Architecture -->
-    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-6 bg-white border border-gray-200 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem] shadow-none transition-premium">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 bg-white border border-gray-200 p-5 sm:p-5 rounded-2xl sm:rounded-[2rem] shadow-none transition-premium">
       <div class="space-y-2">
         <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Roles & Permissions</h1>
         <p class="text-gray-500 font-medium text-xs sm:text-sm">Create and manage what different team members can see and do on the platform.</p>
@@ -29,18 +29,18 @@
         <table class="w-full min-w-[750px] text-left border-collapse">
           <thead>
             <tr class="bg-gray-50/80 border-b border-gray-100">
-              <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Role Name</th>
-              <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/3">Description</th>
-              <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Access Rights</th>
-              <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Type</th>
-              <th class="px-8 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right">Actions</th>
+              <th class="px-5 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Role Name</th>
+              <th class="px-5 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 w-1/3">Description</th>
+              <th class="px-5 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Access Rights</th>
+              <th class="px-5 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Type</th>
+              <th class="px-5 py-5 text-[10px] font-black uppercase tracking-widest text-gray-400 text-right">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100">
             <template v-for="role in roles" :key="role._id">
               <!-- Main Row -->
               <tr @click="expandedRole = expandedRole === role._id ? null : role._id" class="group hover:bg-gray-50/50 transition-colors cursor-pointer" :class="{'bg-gray-50/50': expandedRole === role._id}">
-                <td class="px-8 py-6">
+                <td class="px-5 py-6">
                   <div class="flex items-center gap-4">
                     <div class="h-10 w-10 rounded-xl bg-brand-blue/5 flex items-center justify-center text-brand-blue shrink-0 transition-all duration-300" :class="{'bg-brand-blue text-white shadow-md': expandedRole === role._id}">
                       <ShieldCheckIcon class="h-5 w-5" />
@@ -50,10 +50,10 @@
                     </div>
                   </div>
                 </td>
-                <td class="px-8 py-6">
+                <td class="px-5 py-6">
                   <p class="text-xs text-gray-500 leading-relaxed font-medium line-clamp-2">{{ role.description || 'No specific description provided.' }}</p>
                 </td>
-                <td class="px-8 py-6">
+                <td class="px-5 py-6">
                   <div class="flex items-center gap-2 flex-wrap max-w-[280px]">
                      <span v-for="perm in getSamplePermissions(role.permissions)" :key="perm" class="px-2.5 py-1 bg-white border border-gray-200 text-gray-600 text-[10px] font-bold rounded-lg shadow-sm whitespace-nowrap">
                        {{ getPermissionName(perm) }}
@@ -66,11 +66,11 @@
                      </span>
                   </div>
                 </td>
-                <td class="px-8 py-6">
+                <td class="px-5 py-6">
                   <span v-if="role.isDefault" class="inline-flex px-2.5 py-1 rounded-md bg-gray-900 text-[9px] font-black text-white uppercase tracking-wider">System</span>
                   <span v-else class="inline-flex px-2.5 py-1 rounded-md bg-emerald-50 text-[9px] font-black text-emerald-600 uppercase tracking-wider border border-emerald-100">Custom</span>
                 </td>
-                <td class="px-8 py-6 text-right">
+                <td class="px-5 py-6 text-right">
                   <div class="flex justify-end items-center gap-4">
                     <div class="flex items-center gap-2" @click.stop>
                       <button @click="handleEdit(role)" class="h-9 w-9 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-400 hover:text-brand-blue hover:border-brand-blue/30 transition-all shadow-sm">
@@ -88,13 +88,13 @@
               <!-- Expanded Mapping Details -->
               <tr v-if="expandedRole === role._id">
                  <td colspan="5" class="p-0 border-t border-gray-100 bg-gray-50/50">
-                    <div class="px-8 py-8 border-b border-gray-200/50">
+                    <div class="px-5 py-5 border-b border-gray-200/50">
                        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
-                          <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                          <div class="px-4 py-3 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
                              <h4 class="text-xs font-black text-gray-900 uppercase tracking-widest">Permission Mapping</h4>
                              <span class="px-3 py-1 bg-brand-blue/10 text-brand-blue font-black text-[10px] uppercase tracking-wider rounded-lg">{{ role.permissions?.length || 0 }} Enabled</span>
                           </div>
-                          <div class="p-8">
+                          <div class="p-5">
                              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
                                <div v-for="category in getPermissionsByCategory(role.permissions)" :key="category.name" class="space-y-5">
                                   <h5 class="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2 border-b border-gray-100 pb-2">
@@ -125,7 +125,7 @@
               </tr>
             </template>
             <tr v-if="!roles?.length && !loading">
-              <td colspan="5" class="px-8 py-20 text-center">
+              <td colspan="5" class="px-5 py-6 text-center">
                 <div class="flex flex-col items-center justify-center space-y-3 opacity-60">
                   <SearchIcon class="h-10 w-10 text-gray-300" />
                   <h3 class="text-lg font-bold text-gray-900">No roles found</h3>
@@ -149,8 +149,8 @@
       size="full"
       @close="showModal = false"
     >
-      <div class="space-y-10 py-4">
-         <div class="p-6 bg-brand-blue/5 rounded-[2rem] border border-brand-blue/10 space-y-3">
+      <div class="space-y-4 py-4">
+         <div class="p-4 bg-brand-blue/5 rounded-[2rem] border border-brand-blue/10 space-y-3">
             <h4 class="text-xs font-bold text-brand-blue uppercase  flex items-center">
                <InfoIcon class="h-4 w-4 mr-2" />
                Quick Tips
@@ -158,7 +158,7 @@
             <p class="text-sm text-gray-700 leading-relaxed font-medium">Select a name for the role and choose exactly what permissions members assigned to this role should have.</p>
          </div>
          
-         <div class="space-y-8">
+         <div class="space-y-5">
            <div class="space-y-3">
               <label class="text-xs font-bold text-gray-400 uppercase  ml-1">Role Name</label>
               <input 
@@ -180,7 +180,7 @@
               ></textarea>
            </div>
            
-           <div class="space-y-6">
+           <div class="space-y-4">
              <div class="flex justify-between items-center px-1">
                 <label class="text-xs font-bold text-gray-400 uppercase ">Assigned Permissions</label>
                 <button @click="toggleSelectAll" class="text-sm font-bold text-brand-blue uppercase  hover:underline transition-premium">{{ allSelected ? 'Deselect all' : 'Select all' }}</button>
@@ -190,9 +190,9 @@
                 <table class="w-full min-w-[380px] text-left border-collapse">
                    <thead>
                       <tr class="bg-gray-50 border-b border-gray-200 uppercase  text-[9px] font-bold text-gray-400">
-                         <th class="px-6 py-4">Capability Name</th>
-                         <th class="px-6 py-4">Group</th>
-                         <th class="px-6 py-4 text-right">Enabled</th>
+                         <th class="px-4 py-3">Capability Name</th>
+                         <th class="px-4 py-3">Group</th>
+                         <th class="px-4 py-3 text-right">Enabled</th>
                       </tr>
                    </thead>
                    <tbody class="divide-y divide-gray-50 font-medium">
