@@ -324,10 +324,10 @@ const uploadForm = ref<{
 const mappedFiles = computed(() => {
   return files.value.map(item => {
     const parts = item.publicId.split('/');
-    const folderName = parts.length > 2 ? parts[parts.length - 2] : (parts.length > 1 ? parts[parts.length - 2] : 'general');
+    const folderName = item.folder || (parts.length > 2 ? parts[parts.length - 2] : (parts.length > 1 ? parts[parts.length - 2] : 'general'));
     const category = folderName.charAt(0).toUpperCase() + folderName.slice(1);
     
-    const rawName = parts[parts.length - 1] || 'unknown';
+    const rawName = item.filename || parts[parts.length - 1] || 'unknown';
     const extMatch = rawName.match(/\.([^.]+)$/);
     const format = extMatch ? extMatch[1].toLowerCase() : 'unknown';
     const isImage = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'].includes(format);

@@ -95,7 +95,7 @@ export const adminApiFactory = {
         return GATEWAY_ENDPOINT_WITH_AUTH.get("/admin/storage", { params });
     },
     deleteStorageFile(publicId: string) {
-        return GATEWAY_ENDPOINT_WITH_AUTH.delete(`/admin/storage/${publicId}`);
+        return GATEWAY_ENDPOINT_WITH_AUTH.delete(`/admin/storage/${encodeURIComponent(publicId)}`);
     },
     createCampaign(data: any) {
         return GATEWAY_ENDPOINT_WITH_AUTH.post("/admin/campaigns", data);
