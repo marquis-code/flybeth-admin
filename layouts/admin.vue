@@ -178,7 +178,6 @@
     </Teleport>
 
     <!-- Global Confirmation Modal -->
-    <UiConfirmationModal />
   </div>
 </template>
 
