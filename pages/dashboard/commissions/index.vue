@@ -36,13 +36,8 @@
           </div>
         </template>
         <template #cell(actions)="{ item }">
-          <div class="flex space-x-3">
-            <button @click="editCommission(item)" class="text-sm font-bold text-gray-900 hover:underline">
-              Edit
-            </button>
-            <button @click="deleteCommission(item._id)" class="text-sm font-bold text-red-500 hover:underline">
-              Delete
-            </button>
+          <div class="flex justify-end">
+            <UiActionMenu :items="commissionActions(item)" />
           </div>
         </template>
       </UiBaseTable>

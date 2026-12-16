@@ -76,16 +76,8 @@
         </template>
 
         <template #cell(actions)="{ item }">
-          <div class="flex items-center justify-end space-x-2">
-            <button @click="handleView(item)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-gray-50 text-gray-600 text-xs font-bold transition-colors hover:text-gray-900 hover:bg-brand-blue/5">
-              <EyeIcon class="h-3.5 w-3.5 mr-1.5" /> View
-            </button>
-            <button @click="handleEdit(item)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-gray-50 text-gray-600 text-xs font-bold transition-colors hover:text-gray-900 hover:bg-brand-blue/5">
-              <PencilSquareIcon class="h-3.5 w-3.5 mr-1.5" /> Edit
-            </button>
-            <button @click="handleDelete(item._id)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-red-50 text-red-600 text-xs font-bold transition-colors hover:text-red-700 hover:bg-red-100">
-              <TrashIcon class="h-3.5 w-3.5 mr-1.5" /> Revoke
-            </button>
+          <div class="flex items-center justify-end">
+            <UiActionMenu :items="userActions(item)" />
           </div>
         </template>
       </UiBaseTable>
@@ -131,16 +123,8 @@
         </template>
 
         <template #cell(actions)="{ item }">
-          <div class="flex items-center justify-end space-x-2" v-if="item.status === 'pending'">
-            <button @click="handleResend(item._id)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-gray-50 text-gray-600 text-xs font-bold transition-colors hover:text-gray-900 hover:bg-brand-blue/5">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-3.5 mr-1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-              </svg>
-              Resend
-            </button>
-            <button @click="handleCancelInvite(item._id)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-red-50 text-red-600 text-xs font-bold transition-colors hover:text-red-700 hover:bg-red-100">
-              <TrashIcon class="h-3.5 w-3.5 mr-1.5" /> Cancel
-            </button>
+          <div class="flex items-center justify-end" v-if="item.status === 'pending'">
+            <UiActionMenu :items="inviteActions(item)" />
           </div>
         </template>
       </UiBaseTable>

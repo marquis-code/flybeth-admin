@@ -771,22 +771,7 @@
                     </span>
                   </div>
                   <div class="flex items-center gap-1">
-                    <button 
-                      type="button" 
-                      @click="editAccount(idx)" 
-                      class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all"
-                      title="Edit Account"
-                    >
-                      <EditIcon class="h-4 w-4" />
-                    </button>
-                    <button 
-                      type="button" 
-                      @click="deleteAccount(idx)" 
-                      class="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all"
-                      title="Delete Account"
-                    >
-                      <TrashIcon class="h-4 w-4" />
-                    </button>
+                    <UiActionMenu :items="accountActions(idx)" />
                   </div>
                 </div>
 
@@ -1150,6 +1135,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { 
   RefreshCw as RefreshCwIcon,
   Save as SaveIcon,
@@ -1173,6 +1159,7 @@ import { useAdminSettings } from '@/composables/modules/admin/useAdminSettings'
 import { useCustomToast } from '@/composables/core/useCustomToast'
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
 
 const { 
   loading, 
@@ -1236,11 +1223,16 @@ const editAccount = (idx: number) => {
 }
 
 const deleteAccount = async (idx: number) => {
-  if (confirm('Are you sure you want to remove this settlement account?')) {
-    config.value.bankAccounts.splice(idx, 1)
-    await apiSaveConfig(config.value)
-    showToast({ title: 'Account Removed', message: 'Bank account deleted successfully.', toastType: 'success' })
-  }
+  const approved = await confirm({
+    title: 'Remove settlement account?',
+    message: 'Remove this bank account from the settlement list? Customers will no longer see it as a bank transfer destination.',
+    confirmText: 'Remove account',
+    variant: 'danger',
+  })
+  if (!approved) return
+  config.value.bankAccounts.splice(idx, 1)
+  await apiSaveConfig(config.value)
+  showToast({ title: 'Account Removed', message: 'Bank account deleted successfully.', toastType: 'success' })
 }
 
 const toggleAccountActive = async (idx: number) => {

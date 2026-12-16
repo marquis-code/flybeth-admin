@@ -35,9 +35,8 @@
               <p v-if="item.code" class="mt-0.5 text-[11px] font-bold text-brand-blue">Code: {{ item.code }}</p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button class="rounded-lg bg-brand-blue/10 px-3 py-1.5 text-xs font-bold text-brand-blue" @click="openEdit(item)">Edit</button>
-            <button class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600" @click="remove(item)">Delete</button>
+          <div class="flex items-center">
+            <UiActionMenu :items="promotionActions(item)" />
           </div>
         </div>
       </div>
@@ -126,6 +125,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { PlusIcon } from '@heroicons/vue/24/outline'
 import { promotionsApi } from '@/api_factory/modules/promotions'
 import { adminApiFactory } from '@/api_factory/modules/admin'
@@ -134,6 +134,12 @@ import { useCustomToast } from '@/composables/core/useCustomToast'
 definePageMeta({ layout: 'admin' })
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
+
+const promotionActions = (item: any) => [
+  { label: 'Edit promotion', onClick: () => openEdit(item) },
+  { label: 'Delete promotion', danger: true, onClick: () => remove(item) },
+]
 const placements = [
   { value: 'home-strip', label: 'Homepage deal strip' },
   { value: 'app-banner', label: 'App banner' },
@@ -201,7 +207,13 @@ const save = async () => {
 }
 
 const remove = async (item: any) => {
-  if (!confirm(`Delete "${item.title}"?`)) return
+  const approved = await confirm({
+    title: 'Delete this promotion?',
+    message: `Delete "${item.title}"? This cannot be undone.`,
+    confirmText: 'Delete promotion',
+    variant: 'danger',
+  })
+  if (!approved) return
   try {
     await promotionsApi.remove(item._id)
     await fetchAll()
@@ -243,7 +255,13 @@ const restoreSamples = async () => {
 }
 
 const removeSamples = async () => {
-  if (!confirm('Remove the shipped sample promotions? Promotions you created are not touched.')) return
+  const approved = await confirm({
+    title: 'Remove sample promotions?',
+    message: 'Remove the shipped sample promotions? Promotions you created are not touched.',
+    confirmText: 'Remove samples',
+    variant: 'danger',
+  })
+  if (!approved) return
   seeding.value = true
   try {
     const res: any = await promotionsApi.removeSamples()

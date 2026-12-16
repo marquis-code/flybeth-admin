@@ -72,13 +72,8 @@
                 </td>
                 <td class="px-5 py-6 text-right">
                   <div class="flex justify-end items-center gap-4">
-                    <div class="flex items-center gap-2" @click.stop>
-                      <button @click="handleEdit(role)" class="h-9 w-9 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-400 hover:text-brand-blue hover:border-brand-blue/30 transition-all shadow-sm">
-                        <PencilIcon class="h-4 w-4" />
-                      </button>
-                      <button v-if="!role.isDefault" @click="handleDelete(role)" class="h-9 w-9 flex items-center justify-center rounded-xl bg-white border border-gray-200 text-gray-400 hover:text-red-500 hover:border-red-200 transition-all shadow-sm">
-                        <Trash2Icon class="h-4 w-4" />
-                      </button>
+                    <div class="flex items-center gap-2">
+                      <UiActionMenu :items="roleActions(role)" />
                     </div>
                     <ChevronDownIcon class="h-5 w-5 text-gray-400 transition-transform duration-300" :class="{'rotate-180 text-brand-blue': expandedRole === role._id}" />
                   </div>
@@ -341,13 +336,18 @@ const getPermissionsByCategory = (perms: string[] | undefined) => {
 }
 
 const handleDelete = async (role: any) => {
-  if (confirm(`Are you sure you want to delete the "${role.name}" role?`)) {
-    try {
-      await apiDeleteRole(role._id)
-      await fetchData()
-    } catch (e) {
-      console.error(e)
-    }
+  const approved = await confirm({
+    title: 'Delete this role?',
+    message: `Delete the "${role.name}" role? Staff with this role will lose the permissions it grants.`,
+    confirmText: 'Delete role',
+    variant: 'danger',
+  })
+  if (!approved) return
+  try {
+    await apiDeleteRole(role._id)
+    await fetchData()
+  } catch (e) {
+    console.error(e)
   }
 }
 

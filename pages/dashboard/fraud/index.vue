@@ -98,14 +98,7 @@
               <td class="px-4 py-3 text-right">
                 <div class="flex justify-end gap-1.5">
                   <template v-if="isActionable(booking)">
-                    <button @click="approveBooking(booking)"
-                      class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-all" title="Approve & Issue Ticket">
-                      <CheckCircleIcon class="w-5 h-5" />
-                    </button>
-                    <button @click="rejectBooking(booking)"
-                      class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all" title="Reject & Refund">
-                      <XCircleIcon class="w-5 h-5" />
-                    </button>
+                    <UiActionMenu :items="fraudActions(booking)" />
                   </template>
                   <template v-else>
                     <span class="px-2 py-1 text-xs font-bold rounded-lg uppercase whitespace-nowrap"

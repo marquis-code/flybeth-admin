@@ -68,12 +68,59 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { dealBookingsApi } from '@/api_factory/modules/dealBookings'
 import { useCustomToast } from '@/composables/core/useCustomToast'
 
 definePageMeta({ layout: 'admin' })
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
+
+const bookingActions = (booking: any) => {
+  const actions: Array<{ label: string; onClick: () => void; danger?: boolean }> = []
+  if (booking.status === 'pending') {
+    actions.push({ label: 'Mark as paid', onClick: () => changeStatus(booking, 'paid') })
+  }
+  if (booking.status !== 'confirmed') {
+    actions.push({ label: 'Confirm booking', onClick: () => changeStatus(booking, 'confirmed') })
+  }
+  if (booking.status !== 'cancelled') {
+    actions.push({ label: 'Cancel booking', danger: true, onClick: () => changeStatus(booking, 'cancelled') })
+  }
+  return actions
+}
+
+const changeStatus = async (booking: any, status: string) => {
+  const copy: Record<string, { title: string; message: string; confirmText: string }> = {
+    paid: {
+      title: 'Mark this booking as paid?',
+      message: `Record payment for ${booking.reference} (${booking.currency} ${booking.amount})? Only do this when the payment has actually been received.`,
+      confirmText: 'Mark as paid',
+    },
+    confirmed: {
+      title: 'Confirm this booking?',
+      message: `Confirm ${booking.reference} for ${booking.customer?.name || booking.customer?.email || 'this customer'}?`,
+      confirmText: 'Confirm booking',
+    },
+    cancelled: {
+      title: 'Cancel this booking?',
+      message: `Cancel ${booking.reference}? The customer will need to be told separately if they have not been already.`,
+      confirmText: 'Cancel booking',
+    },
+  }
+  const text = copy[status]
+  if (text) {
+    const approved = await confirm({
+      title: text.title,
+      message: text.message,
+      confirmText: text.confirmText,
+      variant: status === 'cancelled' ? 'danger' : 'primary',
+    })
+    if (!approved) return
+  }
+  await setStatus(booking, status)
+}
 const items = ref<any[]>([])
 const loading = ref(true)
 const filters = reactive({ search: '', status: 'all' })

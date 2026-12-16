@@ -46,21 +46,39 @@
               <span class="truncate">{{ item.name }}</span>
             </NuxtLink>
 
-            <!-- Deal types nested under Deals -->
-            <div v-if="item.name === 'Deals' && hasPermission('manage_packages')" class="mb-2 pl-3">
-              <p class="px-2 pb-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/30">Create a deal</p>
-              <div class="grid grid-cols-2 gap-1">
-                <NuxtLink
-                  v-for="d in dealNav"
-                  :key="d.value"
-                  :to="`/dashboard/packages?type=${d.value}`"
-                  class="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-white/60 transition hover:bg-white/10 hover:text-white"
-                  @click="isMobileMenuOpen = false"
-                >
-                  <span>{{ d.icon }}</span>
-                  <span class="truncate">{{ d.label }}</span>
-                </NuxtLink>
-              </div>
+            <!-- Create a deal dropdown under Deals -->
+            <div v-if="item.name === 'Deals' && hasPermission('manage_packages')" class="relative mb-1 pl-3">
+              <button
+                type="button"
+                class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-white/35 transition hover:bg-white/5 hover:text-white/70"
+                :class="{ 'text-white/80': dealNavOpen }"
+                :aria-expanded="dealNavOpen"
+                @click="dealNavOpen = !dealNavOpen"
+              >
+                <span>Create a deal</span>
+                <ChevronDownIcon class="h-3.5 w-3.5 transition-transform duration-200" :class="{ 'rotate-180': dealNavOpen }" />
+              </button>
+              <Transition
+                enter-active-class="transition ease-out duration-150"
+                enter-from-class="opacity-0 -translate-y-1"
+                enter-to-class="opacity-100 translate-y-0"
+                leave-active-class="transition ease-in duration-100"
+                leave-from-class="opacity-100 translate-y-0"
+                leave-to-class="opacity-0 -translate-y-1"
+              >
+                <div v-if="dealNavOpen" class="mt-1 overflow-hidden rounded-xl border border-white/10 bg-[#0F1B42] p-1 shadow-xl shadow-black/30">
+                  <NuxtLink
+                    v-for="d in dealNav"
+                    :key="d.value"
+                    :to="`/dashboard/packages?type=${d.value}`"
+                    class="flex items-center gap-2 rounded-lg px-2 py-2 text-[11.5px] font-semibold text-white/65 transition hover:bg-white/10 hover:text-white"
+                    @click="isMobileMenuOpen = false"
+                  >
+                    <span class="text-[13px]">{{ d.icon }}</span>
+                    <span class="truncate">{{ d.label }}</span>
+                  </NuxtLink>
+                </div>
+              </Transition>
             </div>
           </template>
         </div>
@@ -186,7 +204,8 @@ import { UserCircleIcon, PencilSquareIcon,
   ChatBubbleLeftRightIcon,
   ArrowRightIcon,
   CurrencyDollarIcon,
-  GiftIcon
+  GiftIcon,
+  ChevronDownIcon
 } from '@heroicons/vue/24/outline'
 import { useRealtime } from '@/composables/core/useRealtime'
 

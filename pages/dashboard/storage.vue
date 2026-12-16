@@ -98,14 +98,7 @@
                    {{ new Date(item.createdAt).toLocaleDateString() }}
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap text-right">
-                  <div class="flex items-center justify-end space-x-1">
-                    <a :href="item.url" target="_blank" @click.stop class="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
-                      <EyeIcon class="h-4 w-4" />
-                    </a>
-                    <button @click.stop="onDelete(item.publicId)" class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
-                      <TrashIcon class="h-4 w-4" />
-                    </button>
-                  </div>
+                  <UiActionMenu :items="fileActions(item)" />
                 </td>
               </tr>
               <tr v-if="!loading && filteredFiles.length === 0">

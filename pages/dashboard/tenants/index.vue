@@ -116,20 +116,8 @@
       </template>
 
       <template #cell(actions)="{ item }">
-        <div class="flex items-center justify-end space-x-2">
-          <button @click="navigateTo(`/dashboard/tenants/${item._id}`)" class="h-9 w-9 flex items-center justify-center rounded-xl bg-gray-50 text-gray-500 transition-colors hover:text-gray-900 hover:bg-brand-blue/5">
-            <ArrowTopRightOnSquareIcon class="h-4 w-4" />
-          </button>
-          
-          <button v-if="item.status === 'pending' || item.status === 'under_review'" @click="handleStatusUpdate(item._id, 'approved')" title="Approve" class="h-9 w-9 flex items-center justify-center rounded-xl bg-gray-50 text-brand-green/60 transition-colors hover:text-brand-green hover:bg-brand-green/5">
-            <CheckBadgeIcon class="h-4 w-4" />
-          </button>
-          <button v-if="item.status === 'pending' || item.status === 'under_review'" @click="handleStatusUpdate(item._id, 'rejected')" title="Reject" class="h-9 w-9 flex items-center justify-center rounded-xl bg-gray-50 text-red-300 transition-colors hover:text-red-500 hover:bg-red-50">
-            <NoSymbolIcon class="h-4 w-4" />
-          </button>
-          <button v-if="item.status === 'approved' || item.status === 'active'" @click="handleStatusUpdate(item._id, 'suspended')" title="Suspend" class="h-9 w-9 flex items-center justify-center rounded-xl bg-gray-50 text-red-300 transition-colors hover:text-red-500 hover:bg-red-50">
-            <NoSymbolIcon class="h-4 w-4" />
-          </button>
+        <div class="flex items-center justify-end">
+          <UiActionMenu :items="tenantActions(item)" />
         </div>
       </template>
     </UiBaseTable>

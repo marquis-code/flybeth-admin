@@ -69,6 +69,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { siteContentApi } from '@/api_factory/modules/siteContent'
 import { adminApiFactory } from '@/api_factory/modules/admin'
 import { useCustomToast } from '@/composables/core/useCustomToast'
@@ -76,6 +77,7 @@ import { useCustomToast } from '@/composables/core/useCustomToast'
 definePageMeta({ layout: 'admin' })
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
 
 const groups = ref<any[]>([])
 const values = ref<Record<string, any>>({})
@@ -154,7 +156,13 @@ const saveAll = async () => {
 }
 
 const resetGroup = async (group: any) => {
-  if (!confirm(`Reset "${group.group}" to the shipped defaults?`)) return
+  const approved = await confirm({
+    title: 'Reset this content group?',
+    message: `Reset "${group.group}" to the shipped defaults? Your current text in this group will be replaced.`,
+    confirmText: 'Reset group',
+    variant: 'danger',
+  })
+  if (!approved) return
   const keys = group.fields.map((f: any) => f.key)
   try {
     await siteContentApi.reset(keys)

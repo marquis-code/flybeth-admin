@@ -81,16 +81,8 @@
         </template>
 
         <template #cell(actions)="{ item }">
-          <div class="flex items-center justify-end space-x-2">
-            <button @click="previewTemplate = item" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-brand-blue/5 text-brand-blue text-xs font-bold transition-colors hover:bg-brand-blue/10 border border-transparent hover:border-brand-blue/20">
-              <EyeIcon class="h-3.5 w-3.5 mr-1.5" /> Preview
-            </button>
-            <button @click="navigateTo(`/dashboard/emails/${item._id}`)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-gray-50 text-gray-600 text-xs font-bold transition-colors hover:text-gray-900 hover:bg-gray-100 border border-transparent hover:border-gray-200">
-              <PencilSquareIcon class="h-3.5 w-3.5 mr-1.5" /> Edit
-            </button>
-            <button @click="handleDelete(item._id)" class="px-3 py-1.5 flex items-center justify-center rounded-xl bg-red-50 text-red-600 text-xs font-bold transition-colors hover:text-red-700 hover:bg-red-100 border border-transparent hover:border-red-200">
-              <TrashIcon class="h-3.5 w-3.5 mr-1.5" /> Delete
-            </button>
+          <div class="flex items-center justify-end">
+            <UiActionMenu :items="templateActions(item)" />
           </div>
         </template>
       </UiBaseTable>

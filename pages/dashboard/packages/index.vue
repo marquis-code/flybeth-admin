@@ -94,11 +94,7 @@
             </div>
             <div class="mt-3 flex items-center justify-between">
               <span class="text-sm font-black text-gray-900">{{ money(deal.fromPrice || deal.totalPrice, deal.currency) }}</span>
-              <div class="flex gap-1.5">
-                <button class="rounded-lg bg-brand-green/10 px-2.5 py-1.5 text-[11px] font-bold text-brand-green" @click="openShare(deal)">Share</button>
-                <button class="rounded-lg bg-brand-blue/10 px-2.5 py-1.5 text-[11px] font-bold text-brand-blue" @click="openEdit(deal)">Edit</button>
-                <button class="rounded-lg bg-red-50 px-2.5 py-1.5 text-[11px] font-bold text-red-600" @click="removeDeal(deal)">Delete</button>
-              </div>
+              <UiActionMenu :items="dealActions(deal)" />
             </div>
           </article>
           <p v-if="!deals.length" class="py-5 text-center text-sm text-gray-500">No deals yet. Create your first one.</p>
@@ -133,11 +129,8 @@
                 <td class="px-4 py-3 font-bold text-gray-900">{{ money(deal.fromPrice || deal.totalPrice, deal.currency) }}</td>
                 <td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-[10px] font-bold" :class="statusClass(deal)">{{ statusLabel(deal) }}</span></td>
                 <td class="px-4 py-3">
-                  <div class="flex items-center justify-end gap-2 whitespace-nowrap">
-                    <button class="font-bold text-brand-green hover:underline" @click="openShare(deal)">Share</button>
-                    <button class="font-medium text-brand-blue hover:underline" @click="openEdit(deal)">Edit</button>
-                    <button class="font-medium text-gray-500 hover:underline" @click="duplicateDeal(deal)">Duplicate</button>
-                    <button class="font-medium text-red-600 hover:underline" @click="removeDeal(deal)">Delete</button>
+                  <div class="flex items-center justify-end">
+                    <UiActionMenu :items="dealActions(deal)" />
                   </div>
                 </td>
               </tr>
@@ -514,6 +507,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { PlusIcon } from '@heroicons/vue/24/outline'
 import { packagesApi } from '@/api_factory/modules/packages'
 import { adminApiFactory } from '@/api_factory/modules/admin'
@@ -522,6 +516,14 @@ import { useCustomToast } from '@/composables/core/useCustomToast'
 definePageMeta({ layout: 'admin' })
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
+
+const dealActions = (deal: any) => [
+  { label: 'Share deal', onClick: () => openShare(deal) },
+  { label: 'Edit deal', onClick: () => openEdit(deal) },
+  { label: 'Duplicate', onClick: () => duplicateDeal(deal) },
+  { label: 'Delete deal', danger: true, onClick: () => removeDeal(deal) },
+]
 const route = useRoute()
 const router = useRouter()
 
@@ -841,7 +843,13 @@ const restoreSamples = async () => {
 }
 
 const removeSamples = async () => {
-  if (!confirm(`Remove the shipped sample deals for ${scopeLabel()}? Deals you created yourself are not touched.`)) return
+  const approved = await confirm({
+    title: 'Remove sample deals?',
+    message: `Remove the shipped sample deals for ${scopeLabel()}? Deals you created yourself are not touched.`,
+    confirmText: 'Remove samples',
+    variant: 'danger',
+  })
+  if (!approved) return
   seedingSamples.value = true
   try {
     const res: any = await packagesApi.removeSamples(activeScope())
@@ -1017,7 +1025,13 @@ const duplicateDeal = async (deal: any) => {
 }
 
 const removeDeal = async (deal: any) => {
-  if (!confirm(`Delete "${deal.name}"? This cannot be undone.`)) return
+  const approved = await confirm({
+    title: 'Delete this deal?',
+    message: `Delete "${deal.name}"? This cannot be undone.`,
+    confirmText: 'Delete deal',
+    variant: 'danger',
+  })
+  if (!approved) return
   try {
     await packagesApi.remove(deal._id)
     showToast({ title: 'Deal deleted', message: '', toastType: 'success' })

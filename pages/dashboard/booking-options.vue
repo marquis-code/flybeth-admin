@@ -33,9 +33,8 @@
             <p class="text-xs text-gray-500">{{ item.description }}</p>
             <p class="mt-0.5 text-[11px] font-bold text-gray-700">{{ item.price }} <span class="font-normal text-gray-400">/ {{ item.per === 'person' ? 'person' : 'booking' }}</span></p>
           </div>
-          <div class="flex items-center gap-2">
-            <button class="rounded-lg bg-brand-blue/10 px-3 py-1.5 text-xs font-bold text-brand-blue" @click="openEdit(item)">Edit</button>
-            <button class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600" @click="remove(item)">Delete</button>
+          <div class="flex items-center">
+            <UiActionMenu :items="optionActions(item)" />
           </div>
         </div>
       </div>
@@ -93,6 +92,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { PlusIcon } from '@heroicons/vue/24/outline'
 import { dealOptionsApi } from '@/api_factory/modules/dealOptions'
 import { useCustomToast } from '@/composables/core/useCustomToast'
@@ -100,6 +100,12 @@ import { useCustomToast } from '@/composables/core/useCustomToast'
 definePageMeta({ layout: 'admin' })
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
+
+const optionActions = (item: any) => [
+  { label: 'Edit option', onClick: () => openEdit(item) },
+  { label: 'Delete option', danger: true, onClick: () => remove(item) },
+]
 const tabs = [
   { value: 'customise', label: 'Customise (extras)' },
   { value: 'protect', label: 'Protect (insurance)' },
@@ -168,7 +174,13 @@ const save = async () => {
 }
 
 const remove = async (item: any) => {
-  if (!confirm(`Delete "${item.label}"?`)) return
+  const approved = await confirm({
+    title: 'Delete this option?',
+    message: `Delete "${item.label}"? Customers will no longer be able to select it at checkout.`,
+    confirmText: 'Delete option',
+    variant: 'danger',
+  })
+  if (!approved) return
   try {
     await dealOptionsApi.remove(item._id)
     await fetchAll()
@@ -189,7 +201,13 @@ const restoreSamples = async () => {
 }
 
 const removeSamples = async () => {
-  if (!confirm('Remove the shipped sample options? Your own options are not touched.')) return
+  const approved = await confirm({
+    title: 'Remove sample options?',
+    message: 'Remove the shipped sample options? Your own options are not touched.',
+    confirmText: 'Remove samples',
+    variant: 'danger',
+  })
+  if (!approved) return
   seeding.value = true
   try {
     const res: any = await dealOptionsApi.removeSamples()

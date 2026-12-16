@@ -126,11 +126,13 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useConfirmation } from '@/composables/core/useConfirmation'
 import { departmentApiFactory } from '@/api_factory/modules/department'
 import { useCustomToast } from '@/composables/core/useCustomToast'
 import ManageDepartmentMembersModal from '@/components/ManageDepartmentMembersModal.vue'
 
 const { showToast } = useCustomToast()
+const { confirm } = useConfirmation()
 const loading = ref(true)
 const departments = ref<any[]>([])
 
@@ -188,7 +190,13 @@ const submitCreate = async () => {
 }
 
 const deleteDepartment = async (id: string) => {
-  if (!confirm('Are you sure you want to delete this department?')) return
+  const approved = await confirm({
+    title: 'Delete this department?',
+    message: 'This department will be removed. Make sure no deals, jobs or staff rely on it.',
+    confirmText: 'Delete department',
+    variant: 'danger',
+  })
+  if (!approved) return
   try {
     await departmentApiFactory.deleteDepartment(id)
     showToast({ title: 'Success', message: 'Department deleted', toastType: 'success' })
