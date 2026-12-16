@@ -324,6 +324,48 @@
                 <p class="mt-1.5 text-[11px] text-gray-500">Percent of the adult per-person fare (e.g. 75 = 25% off). Family prices are per package and ignore bands.</p>
               </div>
 
+              <div class="rounded-xl border border-gray-200 p-3.5">
+                <p class="mb-2.5 text-xs font-bold uppercase tracking-wider text-gray-500">Booking setup</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Cabin baggage included</label>
+                    <input v-model="form.baggage.cabin" placeholder="1 personal item + 1 carry-on bag" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Checked baggage included</label>
+                    <input v-model="form.baggage.checked" placeholder="2 checked bags up to 23kg" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Extra bag price (per bag / traveller)</label>
+                    <input v-model.number="form.baggage.extraBagPrice" type="number" min="0" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Max extra bags per traveller</label>
+                    <UiSelectMenu v-model="form.baggage.maxExtraBags" :options="maxBagOptions" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Seat selection</label>
+                    <UiSelectMenu v-model="form.seatSelection.enabled" :options="enabledOptions" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Seat price (per seat)</label>
+                    <input v-model.number="form.seatSelection.price" type="number" min="0" :disabled="!form.seatSelection.enabled" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm disabled:bg-gray-100" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Require date of birth</label>
+                    <UiSelectMenu v-model="form.travellerRequirements.dob" :options="enabledOptions" />
+                  </div>
+                  <div>
+                    <label class="mb-1 block text-xs font-bold text-gray-700">Require gender</label>
+                    <UiSelectMenu v-model="form.travellerRequirements.gender" :options="enabledOptions" />
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Cancellation policy</label>
+                  <input v-model="form.cancellationPolicy" placeholder="Free cancellation up to 72 hours before travel" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
+                </div>
+              </div>
+
               <div class="grid grid-cols-2 gap-3">
                 <UiSelectMenu v-model="form.discountPercentage" :options="discountOptions" label="Discount %" @update:model-value="(v) => form.discountPercentage = Number(v)" />
                 <UiSelectMenu v-model="form.stars" :options="starOptions" label="Star rating" />
@@ -573,6 +615,11 @@ const nightOptions = Array.from({ length: 30 }, (_, i) => ({
   label: `${i + 1} night${i ? 's' : ''}`,
 }))
 
+const maxBagOptions = [0, 1, 2, 3, 4, 5].map((n) => ({ value: n, label: `${n} bag${n === 1 ? '' : 's'}` }))
+const enabledOptions = [
+  { value: true, label: 'Enabled' },
+  { value: false, label: 'Disabled' },
+]
 const discountOptions = [0, 5, 10, 15, 20, 25, 30, 40, 50].map((v) => ({
   value: v,
   label: v === 0 ? 'No discount' : `${v}% off`,
@@ -690,6 +737,10 @@ const blankForm = () => ({
   seoTitle: '', seoDescription: '',
   isFeatured: false, isPublished: false,
   source: 'business',
+  baggage: { cabin: '1 personal item + 1 carry-on bag', checked: '2 checked bags up to 23kg', extraBagPrice: 35, maxExtraBags: 3 },
+  cancellationPolicy: 'Free cancellation up to 72 hours before travel',
+  seatSelection: { enabled: false, price: 0 },
+  travellerRequirements: { dob: true, gender: false },
 })
 
 const form = ref<any>(blankForm())
@@ -840,6 +891,9 @@ const openEdit = (deal: any) => {
     ...deal,
     composition: { ...blankForm().composition, ...(deal.composition || {}) },
     childPricing: Array.isArray(deal.childPricing) && deal.childPricing.length ? deal.childPricing.map((b: any) => ({ ...b })) : blankForm().childPricing,
+    baggage: { ...blankForm().baggage, ...(deal.baggage || {}) },
+    seatSelection: { ...blankForm().seatSelection, ...(deal.seatSelection || {}) },
+    travellerRequirements: { ...blankForm().travellerRequirements, ...(deal.travellerRequirements || {}) },
     priceTiers: { ...blankForm().priceTiers, ...(deal.priceTiers || {}) },
     inclusions: (deal.inclusions || []).length ? [...deal.inclusions] : [''],
     exclusions: [...(deal.exclusions || [])],
