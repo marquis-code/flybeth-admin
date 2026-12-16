@@ -156,8 +156,8 @@
     </div>
 
     <!-- Builder -->
-    <UiBaseModal :show="showBuilder" :title="editing ? 'Edit deal' : 'Create deal'" maxWidth="max-w-3xl" contentClass="px-4 py-4 sm:px-6" @close="closeBuilder">
-      <div class="space-y-5">
+    <UiBaseModal :show="showBuilder" :title="editing ? 'Edit deal' : 'Create deal'" maxWidth="max-w-5xl" contentClass="px-4 py-4 sm:px-6" @close="closeBuilder">
+      <div class="space-y-4">
         <!-- Stepper -->
         <div class="flex items-center gap-1.5">
           <button v-for="(step, index) in steps" :key="step" type="button" class="flex flex-1 items-center gap-1.5" @click="goStep(index + 1)">
@@ -169,247 +169,255 @@
 
         <p v-if="formError" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{{ formError }}</p>
 
-        <!-- Step 1: Basics -->
-        <div v-if="currentStep === 1" class="space-y-4">
-          <div>
-            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Deal type</label>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <button v-for="type in dealTypes" :key="type.value" type="button"
-                class="rounded-xl border px-2 py-2.5 text-left text-xs font-bold transition"
-                :class="form.dealType === type.value ? 'border-brand-blue bg-brand-blue/5 text-brand-blue' : 'border-gray-200 text-gray-600 hover:border-brand-blue/30'"
-                @click="form.dealType = type.value">
-                <span class="mr-1">{{ type.icon }}</span>{{ type.label }}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">Title *</label>
-            <input v-model="form.name" maxlength="90" placeholder="e.g. Escape to Cape Town, South Africa" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-          </div>
-
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">Short summary</label>
-            <input v-model="form.summary" maxlength="140" placeholder="One line shown on cards and link previews" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-          </div>
-
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">Full description *</label>
-            <textarea v-model="form.description" rows="4" placeholder="What makes this deal special…" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-          </div>
-
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Destination</label>
-              <input v-model="form.destination" placeholder="Cape Town" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Country</label>
-              <input v-model="form.country" placeholder="South Africa" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Departure city</label>
-              <input v-model="form.departureCity" placeholder="Lagos" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Supplier / partner</label>
-              <input v-model="form.supplier" placeholder="Optional" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Sold by</label>
-              <UiSelectMenu v-model="form.source" :options="sourceOptions" />
-              <p class="mt-1 text-[11px] text-gray-500">“Flybeth” = your own deal. Duffel/Amadeus/Partner mark third-party fulfilled deals.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Inclusions -->
-        <div v-if="currentStep === 2" class="space-y-4">
-          <div v-if="form.dealType === 'package'">
-            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Package includes</label>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              <label v-for="component in components" :key="component.key" class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
-                <input v-model="form.composition[component.key]" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-blue" />
-                {{ component.label }}
-              </label>
-            </div>
-            <div class="mt-2 flex flex-wrap gap-1.5">
-              <button v-for="preset in presets" :key="preset.label" type="button" class="rounded-full border border-gray-200 px-2.5 py-1 text-[11px] font-bold text-gray-600 hover:border-brand-blue/40 hover:text-brand-blue" @click="applyPreset(preset)">
-                {{ preset.label }}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">What's included</label>
-            <div class="space-y-2">
-              <div v-for="(item, index) in form.inclusions" :key="`inc-${index}`" class="flex gap-2">
-                <input v-model="form.inclusions[index]" placeholder="e.g. 8 nights waterfront hotel" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
-                <button type="button" class="rounded-lg px-2 text-gray-400 hover:bg-gray-100 hover:text-red-600" @click="form.inclusions.splice(index, 1)">✕</button>
+        <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_290px]">
+          <!-- ── Form column ─────────────────────────────────────────── -->
+          <div class="min-w-0 space-y-4">
+            <!-- Step 1: Basics -->
+            <div v-if="currentStep === 1" class="space-y-3.5">
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-[190px_minmax(0,1fr)]">
+                <UiSelectMenu v-model="form.dealType" :options="dealTypeOptions" label="Deal type" />
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Title *</label>
+                  <input v-model="form.name" maxlength="90" placeholder="e.g. Escape to Cape Town, South Africa" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
               </div>
-            </div>
-            <button type="button" class="mt-2 text-xs font-bold text-brand-blue" @click="form.inclusions.push('')">+ Add inclusion</button>
-          </div>
 
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">Not included</label>
-            <div class="space-y-2">
-              <div v-for="(item, index) in form.exclusions" :key="`exc-${index}`" class="flex gap-2">
-                <input v-model="form.exclusions[index]" placeholder="e.g. Travel insurance" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
-                <button type="button" class="rounded-lg px-2 text-gray-400 hover:bg-gray-100 hover:text-red-600" @click="form.exclusions.splice(index, 1)">✕</button>
+              <div>
+                <label class="mb-1 block text-xs font-bold text-gray-700">Short summary</label>
+                <input v-model="form.summary" maxlength="140" placeholder="One line shown on cards and link previews" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
               </div>
-            </div>
-            <button type="button" class="mt-2 text-xs font-bold text-brand-blue" @click="form.exclusions.push('')">+ Add exclusion</button>
-          </div>
 
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">Terms & conditions</label>
-            <textarea v-model="form.terms" rows="3" placeholder="Payment deadlines, cancellation policy…" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-          </div>
-        </div>
+              <div>
+                <label class="mb-1 block text-xs font-bold text-gray-700">Full description *</label>
+                <textarea v-model="form.description" rows="3" placeholder="What makes this deal special…" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+              </div>
 
-        <!-- Step 3: Dates & pricing -->
-        <div v-if="currentStep === 3" class="space-y-4">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Nights</label>
-              <input v-model.number="form.duration" type="number" min="0" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Days</label>
-              <input v-model.number="form.days" type="number" min="0" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Travel from</label>
-              <input v-model="form.validFrom" type="date" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Travel until</label>
-              <input v-model="form.validUntil" type="date" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Booking deadline</label>
-              <input v-model="form.bookingDeadline" type="date" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Currency</label>
-              <UiSelectMenu v-model="form.currency" :options="currencyOptions" />
-            </div>
-          </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <UiCombobox label="Destination" :model-value="form.destination" :options="destinationOptions" placeholder="Pick or type a city" @update:model-value="onDestination" />
+                <UiCombobox label="Country" :model-value="form.country" :options="countryOptions" placeholder="Country" @update:model-value="(v) => form.country = v" />
+                <UiCombobox label="Departure city" :model-value="form.departureCity" :options="departureOptions" placeholder="Lagos" @update:model-value="(v) => form.departureCity = v" />
+                <UiCombobox label="Supplier / partner" :model-value="form.supplier" :options="supplierOptions" placeholder="Pick or type" @update:model-value="(v) => form.supplier = v" />
+              </div>
 
-          <div>
-            <div class="mb-1.5 flex items-center justify-between">
-              <label class="text-xs font-bold uppercase tracking-wider text-gray-500">Prices</label>
-              <span class="text-[11px] font-bold text-brand-blue">From {{ money(computedFrom, form.currency) }}</span>
-            </div>
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div v-for="tier in tiers" :key="tier.key" class="flex items-center justify-between gap-2 rounded-lg border border-gray-200 px-3 py-2">
-                <span class="text-xs font-semibold text-gray-600">{{ tier.label }}</span>
-                <div class="flex items-center gap-1">
-                  <span class="text-xs text-gray-400">{{ symbol(form.currency) }}</span>
-                  <input v-model.number="form.priceTiers[tier.key]" type="number" min="0" class="w-24 rounded-md border border-gray-200 p-1.5 text-right text-sm" />
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <UiSelectMenu v-model="form.source" :options="sourceOptions" label="Sold by" />
+                  <p class="mt-1 text-[11px] text-gray-500">“Flybeth” = your own deal; Duffel/Amadeus/Partner mark third-party fulfilled deals.</p>
                 </div>
               </div>
             </div>
-            <p class="mt-1.5 text-[11px] text-gray-500">Leave a tier at 0 if you don't sell it. “From” uses the lowest positive price.</p>
-          </div>
 
-          <div>
-            <div class="mb-1.5 flex items-center justify-between">
-              <label class="text-xs font-bold uppercase tracking-wider text-gray-500">Children's pricing</label>
-              <button type="button" class="text-xs font-bold text-brand-blue" @click="addChildBand">+ Add age band</button>
-            </div>
-            <div class="space-y-2">
-              <div v-for="(band, idx) in form.childPricing" :key="`band-${idx}`" class="grid grid-cols-12 items-center gap-2">
-                <input v-model="band.label" placeholder="Label (e.g. Child 2-11)" class="col-span-12 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-4" />
-                <input v-model.number="band.minAge" type="number" min="0" max="17" placeholder="From age" class="col-span-4 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-2" />
-                <input v-model.number="band.maxAge" type="number" min="0" max="17" placeholder="To age" class="col-span-4 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-2" />
-                <div class="col-span-3 flex items-center gap-1 sm:col-span-3">
-                  <input v-model.number="band.percent" type="number" min="0" max="100" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs" />
-                  <span class="text-xs text-gray-500">%</span>
+            <!-- Step 2: Inclusions -->
+            <div v-if="currentStep === 2" class="space-y-3.5">
+              <div v-if="form.dealType === 'package'" class="rounded-xl border border-gray-200 p-3">
+                <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-gray-500">Package includes</label>
+                <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  <label v-for="component in components" :key="component.key" class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                    <input v-model="form.composition[component.key]" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-blue" />
+                    {{ component.label }}
+                  </label>
                 </div>
-                <button type="button" class="col-span-1 text-gray-400 hover:text-red-600" @click="form.childPricing.splice(idx, 1)">✕</button>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <button v-for="preset in presets" :key="preset.label" type="button" class="rounded-full border border-gray-200 px-2.5 py-1 text-[11px] font-bold text-gray-600 hover:border-brand-blue/40 hover:text-brand-blue" @click="applyPreset(preset)">
+                    {{ preset.label }}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-bold text-gray-700">What's included</label>
+                <div class="space-y-2">
+                  <div v-for="(item, index) in form.inclusions" :key="`inc-${index}`" class="flex gap-2">
+                    <input v-model="form.inclusions[index]" placeholder="e.g. 8 nights waterfront hotel" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
+                    <button type="button" class="rounded-lg px-2 text-gray-400 hover:bg-gray-100 hover:text-red-600" @click="form.inclusions.splice(index, 1)">✕</button>
+                  </div>
+                </div>
+                <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <UiSelectMenu class="sm:w-72" :model-value="inclusionPick" :options="inclusionPickOptions" placeholder="Add a common inclusion…" @update:model-value="addPresetItem('inclusions', $event)" />
+                  <button type="button" class="text-xs font-bold text-brand-blue" @click="form.inclusions.push('')">+ Custom</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-bold text-gray-700">Not included</label>
+                <div class="space-y-2">
+                  <div v-for="(item, index) in form.exclusions" :key="`exc-${index}`" class="flex gap-2">
+                    <input v-model="form.exclusions[index]" placeholder="e.g. Travel insurance" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2.5 text-sm" />
+                    <button type="button" class="rounded-lg px-2 text-gray-400 hover:bg-gray-100 hover:text-red-600" @click="form.exclusions.splice(index, 1)">✕</button>
+                  </div>
+                </div>
+                <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <UiSelectMenu class="sm:w-72" :model-value="exclusionPick" :options="exclusionPickOptions" placeholder="Add a common exclusion…" @update:model-value="addPresetItem('exclusions', $event)" />
+                  <button type="button" class="text-xs font-bold text-brand-blue" @click="form.exclusions.push('')">+ Custom</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-bold text-gray-700">Terms & conditions</label>
+                <textarea v-model="form.terms" rows="3" placeholder="Payment deadlines, cancellation policy…" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
               </div>
             </div>
-            <p class="mt-1.5 text-[11px] text-gray-500">Percent of the adult per-person fare (e.g. 75 = 25% off). Children outside every band pay full fare. Family prices are per package and ignore bands.</p>
-          </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Discount %</label>
-              <input v-model.number="form.discountPercentage" type="number" min="0" max="100" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Star rating</label>
-              <UiSelectMenu v-model="form.stars" :options="starOptions" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 4: Media, contact, publish -->
-        <div v-if="currentStep === 4" class="space-y-4">
-          <div>
-            <label class="mb-1 block text-xs font-bold text-gray-700">Images</label>
-            <div class="flex flex-wrap gap-2">
-              <div v-for="(image, index) in form.images" :key="`img-${index}`" class="relative h-20 w-28 overflow-hidden rounded-lg border border-gray-200">
-                <img :src="image" alt="" class="h-full w-full object-cover" />
-                <button type="button" class="absolute right-1 top-1 rounded bg-black/60 px-1.5 text-[10px] font-bold text-white" @click="removeImage(index)">✕</button>
+            <!-- Step 3: Dates & pricing -->
+            <div v-if="currentStep === 3" class="space-y-3.5">
+              <div class="grid grid-cols-2 gap-3">
+                <UiSelectMenu :model-value="form.duration" :options="nightOptions" label="Nights" @update:model-value="onNights" />
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Days</label>
+                  <input :value="form.days" type="number" disabled class="w-full rounded-xl border border-gray-200 bg-gray-100 p-3 text-sm text-gray-500" />
+                </div>
               </div>
-              <label class="flex h-20 w-28 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 text-[11px] font-bold text-gray-500 hover:border-brand-blue">
-                <span v-if="!uploading">{{ form.images.length ? 'Add' : 'Upload' }}</span>
-                <span v-else>Uploading…</span>
-                <input type="file" accept="image/*" class="hidden" :disabled="uploading" @change="uploadImage" />
-              </label>
-            </div>
-            <input v-model="imageUrlInput" type="url" placeholder="…or paste an image URL and press Enter" class="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm" @keyup.enter="addImageUrl" />
-          </div>
 
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Contact phone</label>
-              <input v-model="form.contactPhone" placeholder="+234…" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">Contact email</label>
-              <input v-model="form.contactEmail" type="email" placeholder="sales@flybeth.com" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-          </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Travel from</label>
+                  <input v-model="form.validFrom" type="date" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Travel until</label>
+                  <input v-model="form.validUntil" type="date" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+              </div>
 
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">SEO title</label>
-              <input v-model="form.seoTitle" maxlength="70" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-bold text-gray-700">SEO description</label>
-              <input v-model="form.seoDescription" maxlength="160" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
-            </div>
-          </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Booking deadline</label>
+                  <input v-model="form.bookingDeadline" type="date" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+                <UiSelectMenu v-model="form.currency" :options="currencyOptions" label="Currency" />
+              </div>
 
-          <div class="space-y-2 rounded-xl border border-gray-200 p-3">
-            <label class="flex items-center justify-between text-sm font-semibold text-gray-700">
-              Featured on the homepage
-              <input v-model="form.isFeatured" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-blue" />
-            </label>
-            <label class="flex items-center justify-between text-sm font-semibold text-gray-700">
-              Publish now
-              <input v-model="form.isPublished" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-blue" />
-            </label>
-          </div>
+              <div>
+                <div class="mb-1.5 flex items-center justify-between">
+                  <label class="text-xs font-bold uppercase tracking-wider text-gray-500">Prices</label>
+                  <span class="text-[11px] font-bold text-brand-blue">From {{ money(computedFrom, form.currency) }}</span>
+                </div>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div v-for="tier in tiers" :key="tier.key" class="flex items-center justify-between gap-2 rounded-lg border border-gray-200 px-3 py-2">
+                    <span class="text-xs font-semibold text-gray-600">{{ tier.label }}</span>
+                    <div class="flex items-center gap-1">
+                      <span class="text-xs text-gray-400">{{ symbol(form.currency) }}</span>
+                      <input v-model.number="form.priceTiers[tier.key]" type="number" min="0" class="w-24 rounded-md border border-gray-200 p-1.5 text-right text-sm" />
+                    </div>
+                  </div>
+                </div>
+                <p class="mt-1.5 text-[11px] text-gray-500">Leave a tier at 0 if you don't sell it. “From” uses the lowest positive price.</p>
+              </div>
 
-          <!-- Live preview -->
-          <div class="rounded-xl border border-gray-200 bg-white p-3">
-            <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">Preview</p>
-            <div class="flex gap-3">
-              <img v-if="form.images[0]" :src="form.images[0]" alt="" class="h-20 w-28 rounded-lg object-cover" />
-              <div class="min-w-0">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-brand-blue">{{ typeLabel(form.dealType) }}</p>
-                <p class="truncate text-sm font-bold text-gray-900">{{ form.name || 'Untitled deal' }}</p>
-                <p class="text-xs text-gray-500">{{ form.destination || 'Destination' }}<span v-if="form.duration"> · {{ form.duration }} nights</span></p>
-                <p class="mt-1 text-sm font-black text-gray-900">{{ money(computedFrom, form.currency) }}</p>
+              <div>
+                <div class="mb-1.5 flex items-center justify-between">
+                  <label class="text-xs font-bold uppercase tracking-wider text-gray-500">Children's pricing</label>
+                  <button type="button" class="text-xs font-bold text-brand-blue" @click="addChildBand">+ Add age band</button>
+                </div>
+                <div class="space-y-2">
+                  <div v-for="(band, idx) in form.childPricing" :key="`band-${idx}`" class="grid grid-cols-12 items-center gap-2">
+                    <input v-model="band.label" placeholder="Label (e.g. Child 2-11)" class="col-span-12 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-4" />
+                    <input v-model.number="band.minAge" type="number" min="0" max="17" placeholder="From age" class="col-span-4 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-2" />
+                    <input v-model.number="band.maxAge" type="number" min="0" max="17" placeholder="To age" class="col-span-4 rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs sm:col-span-2" />
+                    <div class="col-span-3 flex items-center gap-1 sm:col-span-3">
+                      <input v-model.number="band.percent" type="number" min="0" max="100" class="w-full rounded-lg border border-gray-200 bg-gray-50/50 p-2 text-xs" />
+                      <span class="text-xs text-gray-500">%</span>
+                    </div>
+                    <button type="button" class="col-span-1 text-gray-400 hover:text-red-600" @click="form.childPricing.splice(idx, 1)">✕</button>
+                  </div>
+                </div>
+                <p class="mt-1.5 text-[11px] text-gray-500">Percent of the adult per-person fare (e.g. 75 = 25% off). Family prices are per package and ignore bands.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <UiSelectMenu v-model="form.discountPercentage" :options="discountOptions" label="Discount %" @update:model-value="(v) => form.discountPercentage = Number(v)" />
+                <UiSelectMenu v-model="form.stars" :options="starOptions" label="Star rating" />
               </div>
             </div>
+
+            <!-- Step 4: Media, contact, publish -->
+            <div v-if="currentStep === 4" class="space-y-3.5">
+              <div>
+                <label class="mb-1 block text-xs font-bold text-gray-700">Images</label>
+                <div class="flex flex-wrap gap-2">
+                  <div v-for="(image, index) in form.images" :key="`img-${index}`" class="relative h-20 w-28 overflow-hidden rounded-lg border border-gray-200">
+                    <img :src="image" alt="" class="h-full w-full object-cover" />
+                    <button type="button" class="absolute right-1 top-1 rounded bg-black/60 px-1.5 text-[10px] font-bold text-white" @click="removeImage(index)">✕</button>
+                  </div>
+                  <label class="flex h-20 w-28 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-300 text-[11px] font-bold text-gray-500 hover:border-brand-blue">
+                    <span v-if="!uploading">{{ form.images.length ? 'Add' : 'Upload' }}</span>
+                    <span v-else>Uploading…</span>
+                    <input type="file" accept="image/*" class="hidden" :disabled="uploading" @change="uploadImage" />
+                  </label>
+                </div>
+                <input v-model="imageUrlInput" type="url" placeholder="…or paste an image URL and press Enter" class="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50/50 p-2.5 text-sm" @keyup.enter="addImageUrl" />
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Contact phone</label>
+                  <input v-model="form.contactPhone" placeholder="+234…" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">Contact email</label>
+                  <input v-model="form.contactEmail" type="email" placeholder="sales@flybeth.com" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">SEO title</label>
+                  <input v-model="form.seoTitle" maxlength="70" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold text-gray-700">SEO description</label>
+                  <input v-model="form.seoDescription" maxlength="160" class="w-full rounded-xl border border-gray-200 bg-gray-50/50 p-3 text-sm" />
+                </div>
+              </div>
+
+              <div class="space-y-2 rounded-xl border border-gray-200 p-3">
+                <label class="flex items-center justify-between text-sm font-semibold text-gray-700">
+                  Featured on the homepage
+                  <input v-model="form.isFeatured" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-blue" />
+                </label>
+                <label class="flex items-center justify-between text-sm font-semibold text-gray-700">
+                  Publish now
+                  <input v-model="form.isPublished" type="checkbox" class="h-4 w-4 rounded border-gray-300 text-brand-blue" />
+                </label>
+              </div>
+            </div>
           </div>
+
+          <!-- ── Live preview column ─────────────────────────────────── -->
+          <aside class="hidden lg:block">
+            <div class="sticky top-4 space-y-3">
+              <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+                <div class="relative h-36 bg-gray-100">
+                  <img v-if="form.images[0]" :src="form.images[0]" alt="" class="h-full w-full object-cover" />
+                  <span class="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-brand-blue">{{ typeLabel(form.dealType) }}</span>
+                  <span v-if="form.discountPercentage > 0" class="absolute right-2 top-2 rounded-full bg-[#EB4405] px-2 py-0.5 text-[10px] font-bold text-white">{{ form.discountPercentage }}% off</span>
+                </div>
+                <div class="p-3.5">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">{{ form.destination || 'Destination' }}<span v-if="form.duration"> · {{ form.duration }} nights</span></p>
+                  <p class="mt-0.5 truncate text-sm font-black text-gray-900">{{ form.name || 'Untitled deal' }}</p>
+                  <p class="mt-1 line-clamp-2 text-[11px] leading-relaxed text-gray-500">{{ form.summary || form.description || 'Your deal description preview…' }}</p>
+                  <div class="mt-3 flex items-end justify-between">
+                    <div>
+                      <p class="text-[9px] uppercase tracking-wider text-gray-400">From</p>
+                      <p class="text-sm font-black text-gray-900">{{ money(computedFrom, form.currency) }}</p>
+                    </div>
+                    <span class="text-[11px] font-bold text-brand-blue">View →</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl border border-gray-200 bg-white p-3.5 text-[11px]">
+                <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-400">At a glance</p>
+                <ul class="space-y-1.5 text-gray-600">
+                  <li class="flex justify-between"><span>Type</span><span class="font-bold text-gray-800">{{ typeLabel(form.dealType) }}</span></li>
+                  <li class="flex justify-between"><span>Sold by</span><span class="font-bold text-gray-800">{{ sourceLabel(form.source) }}</span></li>
+                  <li class="flex justify-between"><span>Pricing tiers</span><span class="font-bold text-gray-800">{{ soldTierCount }}</span></li>
+                  <li class="flex justify-between"><span>Images</span><span class="font-bold text-gray-800">{{ form.images.length }}</span></li>
+                  <li class="flex justify-between"><span>Status</span><span class="font-bold" :class="form.isPublished ? 'text-emerald-600' : 'text-amber-600'">{{ form.isPublished ? 'Published' : 'Draft' }}</span></li>
+                </ul>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
 
@@ -514,6 +522,106 @@ const tiers = [
   { key: 'family6', label: 'Family of 6' },
   { key: 'family8', label: 'Family of 8' },
 ]
+
+const dealTypeOptions = dealTypes.map((t) => ({
+  value: t.value,
+  label: `${t.icon} ${t.label.charAt(0).toUpperCase() + t.label.slice(1)} deal`,
+}))
+
+const destinationOptions = [
+  'Cape Town', 'Johannesburg', 'Durban', 'London', 'Dubai', 'Abu Dhabi', 'Doha', 'Paris', 'Rome',
+  'Barcelona', 'Amsterdam', 'Istanbul', 'Cairo', 'Nairobi', 'Mombasa', 'Accra', 'Lagos', 'Abuja',
+  'Port Harcourt', 'Kigali', 'Zanzibar', 'Marrakech', 'Maldives', 'Bali', 'Bangkok', 'Singapore',
+  'Tokyo', 'New York', 'Los Angeles', 'Miami', 'Orlando', 'Toronto', 'Mexico City', 'Rio de Janeiro',
+  'Seychelles', 'Mauritius',
+]
+
+const destinationCountries: Record<string, string> = {
+  'Cape Town': 'South Africa', Johannesburg: 'South Africa', Durban: 'South Africa',
+  London: 'United Kingdom', Dubai: 'United Arab Emirates', 'Abu Dhabi': 'United Arab Emirates',
+  Doha: 'Qatar', Paris: 'France', Rome: 'Italy', Barcelona: 'Spain', Amsterdam: 'Netherlands',
+  Istanbul: 'Türkiye', Cairo: 'Egypt', Nairobi: 'Kenya', Mombasa: 'Kenya', Accra: 'Ghana',
+  Lagos: 'Nigeria', Abuja: 'Nigeria', 'Port Harcourt': 'Nigeria', Kigali: 'Rwanda',
+  Zanzibar: 'Tanzania', Marrakech: 'Morocco', Maldives: 'Maldives', Bali: 'Indonesia',
+  Bangkok: 'Thailand', Singapore: 'Singapore', Tokyo: 'Japan', 'New York': 'United States',
+  'Los Angeles': 'United States', Miami: 'United States', Orlando: 'United States',
+  Toronto: 'Canada', 'Mexico City': 'Mexico', 'Rio de Janeiro': 'Brazil',
+  Seychelles: 'Seychelles', Mauritius: 'Mauritius',
+}
+
+const countryOptions = [
+  'South Africa', 'United Kingdom', 'United Arab Emirates', 'Qatar', 'France', 'Italy', 'Spain',
+  'Netherlands', 'Türkiye', 'Egypt', 'Kenya', 'Ghana', 'Nigeria', 'Rwanda', 'Tanzania', 'Morocco',
+  'Maldives', 'Indonesia', 'Thailand', 'Singapore', 'Japan', 'United States', 'Canada', 'Mexico',
+  'Brazil', 'Seychelles', 'Mauritius',
+]
+
+const departureOptions = [
+  'Lagos', 'Abuja', 'Port Harcourt', 'Kano', 'Ibadan', 'Enugu', 'Benin City', 'London', 'Dubai',
+  'Doha', 'Accra', 'Nairobi', 'Johannesburg', 'Cairo', 'Addis Ababa', 'Istanbul', 'Amsterdam',
+  'Paris', 'Frankfurt', 'New York', 'Toronto',
+]
+
+const supplierOptions = [
+  'Flybeth', 'Duffel', 'Amadeus', 'Hotelbeds', 'Agoda', 'Expedia Partner Solutions',
+  'Booking.com', 'Qatar Airways', 'Emirates', 'British Airways', 'Kenya Airways',
+  'Royal Air Maroc', 'Air Peace', 'Other',
+]
+
+const nightOptions = Array.from({ length: 30 }, (_, i) => ({
+  value: i + 1,
+  label: `${i + 1} night${i ? 's' : ''}`,
+}))
+
+const discountOptions = [0, 5, 10, 15, 20, 25, 30, 40, 50].map((v) => ({
+  value: v,
+  label: v === 0 ? 'No discount' : `${v}% off`,
+}))
+
+const inclusionPick = ref('')
+const exclusionPick = ref('')
+
+const inclusionPresets = [
+  'Return flights', 'Airport transfers', 'Hotel accommodation', 'Daily breakfast',
+  'Visa assistance', 'Travel insurance', 'Tour guide', 'Welcome dinner', 'Airport taxes', 'All meals',
+]
+const exclusionPresets = [
+  'Travel insurance', 'Visa fees', 'Personal expenses', 'Optional tours',
+  'Meals not mentioned', 'Tips & gratuities', 'Airport taxes', 'Peak season supplement',
+]
+
+const inclusionPickOptions = computed(() =>
+  inclusionPresets
+    .filter((item) => !form.value.inclusions.includes(item))
+    .map((item) => ({ value: item, label: item })),
+)
+const exclusionPickOptions = computed(() =>
+  exclusionPresets
+    .filter((item) => !form.value.exclusions.includes(item))
+    .map((item) => ({ value: item, label: item })),
+)
+
+const addPresetItem = (field: 'inclusions' | 'exclusions', value: string) => {
+  if (value && !form.value[field].includes(value)) form.value[field].push(value)
+  if (field === 'inclusions') inclusionPick.value = ''
+  else exclusionPick.value = ''
+}
+
+const onDestination = (value: string) => {
+  form.value.destination = value
+  const country = destinationCountries[String(value || '').trim()]
+  if (country) form.value.country = country
+}
+
+const onNights = (value: any) => {
+  const nights = Number(value) || 1
+  form.value.duration = nights
+  form.value.days = nights + 1
+}
+
+const soldTierCount = computed(
+  () => Object.values(form.value.priceTiers || {}).filter((value: any) => Number(value) > 0).length,
+)
 
 const currencies = ['USD', 'NGN', 'GBP', 'EUR']
 const currencyOptions = currencies.map((c) => ({ label: c, value: c }))
@@ -760,6 +868,7 @@ const validateStep = () => {
   if (currentStep.value === 1) {
     if (!f.name.trim()) return 'Give the deal a title'
     if (!f.description.trim()) return 'Add a description'
+    if (!f.destination || !String(f.destination).trim()) return 'Choose a destination'
   }
   if (currentStep.value === 3) {
     const hasPrice = Object.values(f.priceTiers || {}).some((v: any) => Number(v) > 0)
