@@ -9,79 +9,76 @@
 
     <!-- Sidebar -->
     <aside
-      class="fixed inset-y-0 left-0 z-[70] flex h-screen w-[272px] flex-shrink-0 flex-col border-r border-gray-200 bg-white transition-transform duration-300"
+      class="fixed inset-y-0 left-0 z-[70] flex h-screen w-[272px] flex-shrink-0 flex-col bg-[#0A1435] text-white transition-transform duration-300"
       :class="isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
     >
       <!-- Brand -->
       <div class="flex items-center justify-between px-5 pb-4 pt-5">
-        <img src="/logo.png" class="h-8 w-auto" alt="Flybeth" />
-        <button @click="isMobileMenuOpen = false" class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-900 lg:hidden" aria-label="Close menu">
+        <div class="rounded-xl bg-white px-3 py-2">
+          <img src="/logo.png" class="h-7 w-auto" alt="Flybeth" />
+        </div>
+        <button
+          @click="isMobileMenuOpen = false"
+          class="rounded-lg p-2 text-white/60 transition hover:bg-white/10 hover:text-white lg:hidden"
+          aria-label="Close menu"
+        >
           <XMarkIcon class="h-5 w-5" />
         </button>
       </div>
 
       <!-- Navigation -->
       <nav class="custom-scrollbar flex-grow overflow-y-auto px-3 pb-2">
-        <div v-for="group in navigationGroups" :key="group.label" class="mb-4">
-          <p class="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400">{{ group.label }}</p>
-          <NuxtLink
-            v-for="item in group.items"
-            :key="item.name"
-            :to="item.href"
-            class="group mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold transition-colors"
-            :class="isActive(item.href) ? 'bg-brand-blue text-white' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'"
-            @click="isMobileMenuOpen = false"
-          >
-            <component
-              :is="item.icon"
-              class="h-[18px] w-[18px] shrink-0 transition-colors"
-              :class="isActive(item.href) ? 'text-white' : 'text-gray-400 group-hover:text-gray-700'"
-            />
-            <span class="truncate">{{ item.name }}</span>
-            <span v-if="isActive(item.href)" class="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-white/80" />
-          </NuxtLink>
-        </div>
+        <div v-for="group in navigationGroups" :key="group.label" class="mb-5">
+          <p class="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/35">{{ group.label }}</p>
 
-        <!-- Create a deal (collapsible) -->
-        <div v-if="hasPermission('manage_packages')" class="mb-4">
-          <button
-            type="button"
-            class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 transition hover:text-gray-700"
-            @click="dealNavOpen = !dealNavOpen"
-          >
-            <span>Create a deal</span>
-            <svg class="h-3.5 w-3.5 transition-transform" :class="{ 'rotate-180': dealNavOpen }" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-            </svg>
-          </button>
-          <div v-show="dealNavOpen" class="mt-1 grid grid-cols-2 gap-1 px-1">
+          <template v-for="item in group.items" :key="item.name">
             <NuxtLink
-              v-for="d in dealNav"
-              :key="d.value"
-              :to="`/dashboard/packages?type=${d.value}`"
-              class="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11.5px] font-semibold text-gray-500 transition hover:bg-gray-50 hover:text-gray-900"
+              :to="item.href"
+              class="group mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold transition-colors"
+              :class="isActive(item.href) ? 'bg-white text-[#0B1B33]' : 'text-white/70 hover:bg-white/10 hover:text-white'"
               @click="isMobileMenuOpen = false"
             >
-              <span>{{ d.icon }}</span>
-              <span class="truncate">{{ d.label }}</span>
+              <component
+                :is="item.icon"
+                class="h-[18px] w-[18px] shrink-0 transition-colors"
+                :class="isActive(item.href) ? 'text-brand-blue' : 'text-white/45 group-hover:text-white'"
+              />
+              <span class="truncate">{{ item.name }}</span>
             </NuxtLink>
-          </div>
+
+            <!-- Deal types nested under Deals -->
+            <div v-if="item.name === 'Deals' && hasPermission('manage_packages')" class="mb-2 pl-3">
+              <p class="px-2 pb-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/30">Create a deal</p>
+              <div class="grid grid-cols-2 gap-1">
+                <NuxtLink
+                  v-for="d in dealNav"
+                  :key="d.value"
+                  :to="`/dashboard/packages?type=${d.value}`"
+                  class="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-white/60 transition hover:bg-white/10 hover:text-white"
+                  @click="isMobileMenuOpen = false"
+                >
+                  <span>{{ d.icon }}</span>
+                  <span class="truncate">{{ d.label }}</span>
+                </NuxtLink>
+              </div>
+            </div>
+          </template>
         </div>
       </nav>
 
       <!-- Account -->
-      <div v-if="user" class="border-t border-gray-100 p-3">
-        <div class="flex items-center gap-2.5 rounded-xl px-2 py-2">
-          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-900 text-xs font-bold text-white">
+      <div v-if="user" class="border-t border-white/10 p-3">
+        <div class="flex items-center gap-2.5 rounded-xl bg-white/[0.06] px-2 py-2">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-xs font-bold text-[#0B1B33]">
             {{ user.firstName?.[0] }}{{ user.lastName?.[0] }}
           </div>
           <div class="min-w-0 flex-1">
-            <p class="truncate text-[13px] font-bold text-gray-900">{{ user.firstName }} {{ user.lastName }}</p>
-            <p class="truncate text-[10px] font-bold uppercase tracking-widest text-gray-400">{{ userDisplayRole }}</p>
+            <p class="truncate text-[13px] font-bold text-white">{{ user.firstName }} {{ user.lastName }}</p>
+            <p class="truncate text-[10px] font-bold uppercase tracking-widest text-white/40">{{ userDisplayRole }}</p>
           </div>
           <button
             @click="showLogoutModal = true"
-            class="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+            class="rounded-lg p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
             title="Sign out"
             aria-label="Sign out"
           >
