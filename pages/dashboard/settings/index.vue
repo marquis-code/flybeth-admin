@@ -1,6 +1,6 @@
 <template>
-  <div class="container mx-auto space-y-12 pb-24 text-brand-gray">
-    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 bg-white border border-gray-200 p-5 sm:p-5 rounded-2xl sm:rounded-[2rem] shadow-none transition-premium">
+  <div class="settings-page container mx-auto max-w-7xl space-y-8 pb-24 text-brand-gray">
+    <div class="flex flex-col justify-between gap-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-none transition-premium sm:flex-row sm:items-center sm:p-8">
       <div class="space-y-2">
         <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Platform Settings</h1>
         <p class="text-gray-500 font-medium text-xs sm:text-sm">Manage commissions, regional access, and infrastructure connectors.</p>
@@ -17,11 +17,25 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-      <div class="lg:col-span-2 space-y-12">
+    <!-- Settings tabs -->
+    <div class="flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-gray-200 bg-white p-1.5">
+      <button
+        v-for="t in settingsTabs"
+        :key="t.id"
+        type="button"
+        class="flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all"
+        :class="activeTab === t.id ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'"
+        @click="activeTab = t.id"
+      >
+        <component :is="t.icon" class="h-4 w-4" />
+        <span>{{ t.label }}</span>
+      </button>
+    </div>
+
+    <div class="space-y-8">
         <!-- Commission & Service Fees -->
-        <UiBaseCard padding>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+        <UiBaseCard v-if="activeTab === 'pricing'" padding>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-4">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue">
                 <PercentIcon class="h-5 w-5" />
@@ -71,7 +85,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">Domestic Engine</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               <!-- B2B Fee -->
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <div class="flex items-center justify-between">
@@ -192,7 +206,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">International Engine</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               <!-- B2B Fee -->
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <div class="flex items-center justify-between">
@@ -313,7 +327,7 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 bg-gray-200 px-2 py-0.5 rounded-md">Baseline Services</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Agency Fee (B2B)</label>
                 <div class="relative group">
@@ -357,7 +371,7 @@
         </UiBaseCard>
 
         <!-- Agency Fee Taxonomy & Legal Refund Protection -->
-        <UiBaseCard padding>
+        <UiBaseCard v-if="activeTab === 'legal'" padding>
           <div class="flex items-center justify-between mb-5">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
@@ -384,7 +398,7 @@
               </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <!-- Agency Fee Label -->
               <div class="space-y-3 bg-gray-50/60 p-5 rounded-2xl border border-gray-200">
                 <label class="text-xs font-bold text-gray-700 uppercase tracking-wider block">Customer-Facing Fee Label</label>
@@ -459,7 +473,7 @@
         </UiBaseCard>
 
         <!-- Extra Services Pricing -->
-        <UiBaseCard padding>
+        <UiBaseCard v-if="activeTab === 'pricing'" padding>
           <div class="flex items-center space-x-3 mb-5">
             <div class="h-10 w-10 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-500">
               <BriefcaseIcon class="h-5 w-5" />
@@ -470,7 +484,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Extra Baggage -->
             <div class="space-y-3 bg-gray-50/60 p-4 rounded-2xl border border-gray-200">
               <div class="flex items-center justify-between gap-2">
@@ -606,8 +620,8 @@
         </UiBaseCard>
 
         <!-- Corporate Profile & Registered Business Address -->
-        <UiBaseCard padding>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-gray-100">
+        <UiBaseCard v-if="activeTab === 'profile'" padding>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-4 pb-4 border-b border-gray-100">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
                 <BuildingIcon class="h-5 w-5" />
@@ -713,8 +727,8 @@
         </UiBaseCard>
 
         <!-- Bank Accounts & Settlement Instructions -->
-        <UiBaseCard padding>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <UiBaseCard v-if="activeTab === 'payments'" padding>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-5">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
                 <LandmarkIcon class="h-5 w-5" />
@@ -748,7 +762,7 @@
             </button>
           </div>
 
-          <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div 
               v-for="(acc, idx) in config.bankAccounts" 
               :key="idx" 
@@ -840,7 +854,7 @@
         </UiBaseCard>
 
         <!-- Geo-Fencing -->
-        <UiBaseCard padding>
+        <UiBaseCard v-if="activeTab === 'access'" padding>
           <div class="flex items-center justify-between mb-5">
             <div class="flex items-center space-x-3">
               <div class="h-10 w-10 bg-brand-green/10 rounded-2xl flex items-center justify-center text-brand-green">
@@ -888,7 +902,7 @@
         </UiBaseCard>
 
         <!-- Infrastructure Connectors -->
-        <UiBaseCard padding>
+        <UiBaseCard v-if="activeTab === 'access'" padding>
           <div class="flex items-center space-x-3 mb-5">
             <div class="h-10 w-10 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue">
               <CloudIcon class="h-5 w-5" />
@@ -928,7 +942,7 @@
         </UiBaseCard>
 
         <!-- Department Management -->
-        <UiBaseCard padding>
+        <UiBaseCard v-if="activeTab === 'access'" padding>
           <div class="flex items-center space-x-3 mb-5">
             <div class="h-10 w-10 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-500">
               <UsersIcon class="h-5 w-5" />
@@ -950,23 +964,25 @@
              </div>
           </div>
         </UiBaseCard>
-      </div>
 
-      <!-- Right Sidebar -->
-      <div class="space-y-12">
-        <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-5">
-           <h4 class="text-xs font-bold text-gray-400 uppercase ">System Status</h4>
-           <div class="space-y-4">
-              <div v-for="env in ['Flight Engine 4.0', 'Booking Gateway', 'Margin Resolver']" :key="env" class="flex items-center justify-between p-5 bg-white border border-gray-200 rounded-2xl shadow-none hover:border-brand-blue/20 transition-premium">
-                 <span class="text-xs font-bold text-gray-700 ">{{ env }}</span>
-                 <div class="flex items-center">
-                    <span class="text-[9px] font-bold text-emerald-500 uppercase mr-3 ">Active</span>
-                    <div class="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-none"></div>
-                 </div>
+      <!-- System status tab -->
+      <div v-if="activeTab === 'system'" class="space-y-5">
+        <UiBaseCard padding>
+          <div class="mb-6">
+            <h3 class="text-xl font-bold text-gray-900">System Status</h3>
+            <p class="mt-1 text-xs font-medium text-gray-500">Live state of the platform's core engines.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div v-for="env in ['Flight Engine 4.0', 'Booking Gateway', 'Margin Resolver']" :key="env" class="flex items-center justify-between rounded-2xl border border-gray-200 bg-gray-50/60 p-5">
+              <span class="text-sm font-bold text-gray-700">{{ env }}</span>
+              <div class="flex items-center gap-2.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Active</span>
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
               </div>
-           </div>
-           <p class="text-sm text-center text-gray-400 font-medium">Platform version: 2026.04.1</p>
-        </div>
+            </div>
+          </div>
+          <p class="mt-6 text-xs font-medium text-gray-400">Platform version: 2026.04.1</p>
+        </UiBaseCard>
       </div>
     </div>
 
@@ -1161,6 +1177,17 @@ import { useCustomToast } from '@/composables/core/useCustomToast'
 const { showToast } = useCustomToast()
 const { confirm } = useConfirmation()
 
+/** Settings sections grouped into tabs so the page stays readable. */
+const activeTab = ref('pricing')
+const settingsTabs = [
+  { id: 'pricing', label: 'Pricing & fees', icon: PercentIcon },
+  { id: 'legal', label: 'Legal & compliance', icon: ShieldCheckIcon },
+  { id: 'payments', label: 'Payments & payouts', icon: LandmarkIcon },
+  { id: 'profile', label: 'Business profile', icon: BuildingIcon },
+  { id: 'access', label: 'Access & infrastructure', icon: CloudIcon },
+  { id: 'system', label: 'System status', icon: AlertCircleIcon },
+]
+
 const { 
   loading, 
   saving, 
@@ -1221,6 +1248,11 @@ const editAccount = (idx: number) => {
   }
   showAccountModal.value = true
 }
+
+const accountActions = (idx: number) => [
+  { label: 'Edit account', onClick: () => editAccount(idx) },
+  { label: 'Remove account', danger: true, onClick: () => deleteAccount(idx) },
+]
 
 const deleteAccount = async (idx: number) => {
   const approved = await confirm({

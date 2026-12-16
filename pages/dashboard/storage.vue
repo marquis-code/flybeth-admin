@@ -442,6 +442,11 @@ const closeUploadDrawer = () => {
   if (fileInput.value) fileInput.value.value = ''
 }
 
+const fileActions = (item: any) => [
+  { label: 'Preview file', onClick: () => window.open(item.url, '_blank', 'noopener') },
+  { label: 'Delete file', danger: true, onClick: () => onDelete(item.publicId) },
+]
+
 const onDelete = async (publicId: string) => {
   const confirmed = await confirm({
     title: 'Delete file',

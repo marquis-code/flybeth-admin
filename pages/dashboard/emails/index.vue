@@ -148,6 +148,12 @@ const handleSeed = async () => {
   await seedTemplates()
 }
 
+const templateActions = (item: any) => [
+  { label: 'Preview template', onClick: () => { previewTemplate.value = item } },
+  { label: 'Edit template', onClick: () => navigateTo(`/dashboard/emails/${item._id}`) },
+  { label: 'Delete template', danger: true, onClick: () => handleDelete(item._id) },
+]
+
 const handleDelete = async (id: string) => {
   const confirmed = await confirm({
     title: 'Delete Template',

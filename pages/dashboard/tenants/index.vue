@@ -240,6 +240,20 @@ const statusClass = (status: string) => {
   }
 }
 
+const tenantActions = (item: any) => {
+  const actions: Array<{ label: string; onClick: () => void | Promise<void>; danger?: boolean }> = [
+    { label: 'Open agency', onClick: () => navigateTo(`/dashboard/tenants/${item._id}`) },
+  ]
+  if (['pending', 'under_review'].includes(item.status)) {
+    actions.push({ label: 'Approve agency', onClick: () => handleStatusUpdate(item._id, 'approved') })
+    actions.push({ label: 'Reject agency', danger: true, onClick: () => handleStatusUpdate(item._id, 'rejected') })
+  }
+  if (['approved', 'active'].includes(item.status)) {
+    actions.push({ label: 'Suspend agency', danger: true, onClick: () => handleStatusUpdate(item._id, 'suspended') })
+  }
+  return actions
+}
+
 const handleStatusUpdate = async (id: string, status: string) => {
   const confirmed = await confirm({
     title: 'Update agency status',

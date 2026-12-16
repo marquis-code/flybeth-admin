@@ -477,6 +477,17 @@ const submitEdit = async () => {
   }
 }
 
+const userActions = (item: any) => [
+  { label: 'View user', onClick: () => handleView(item) },
+  { label: 'Edit user', onClick: () => handleEdit(item) },
+  { label: 'Revoke access', danger: true, onClick: () => handleDelete(item._id) },
+]
+
+const inviteActions = (item: any) => [
+  { label: 'Resend invite', onClick: () => handleResend(item._id) },
+  { label: 'Cancel invite', danger: true, onClick: () => handleCancelInvite(item._id) },
+]
+
 const handleDelete = async (id: string) => {
     const confirmed = await confirm({
       title: 'Remove staff member',

@@ -335,6 +335,14 @@ const getPermissionsByCategory = (perms: string[] | undefined) => {
   })).sort((a, b) => a.name.localeCompare(b.name))
 }
 
+const roleActions = (role: any) => {
+  const actions: Array<{ label: string; onClick: () => void | Promise<void>; danger?: boolean }> = [
+    { label: 'Edit role & permissions', onClick: () => handleEdit(role) },
+  ]
+  if (!role.isDefault) actions.push({ label: 'Delete role', danger: true, onClick: () => handleDelete(role) })
+  return actions
+}
+
 const handleDelete = async (role: any) => {
   const approved = await confirm({
     title: 'Delete this role?',

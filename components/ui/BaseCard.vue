@@ -2,7 +2,7 @@
   <div 
     class="bg-white rounded-3xl border border-gray-200/80 transition-premium"
     :class="[
-      padding ? 'p-4 sm:p-6' : '',
+      padding ? 'p-5 sm:p-7' : '',
       overflowVisible ? '' : 'overflow-hidden hover:border-brand-blue/20'
     ]"
   >

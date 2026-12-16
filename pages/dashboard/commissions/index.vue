@@ -154,6 +154,11 @@ const saveCommission = async () => {
   }
 }
 
+const commissionActions = (item: any) => [
+  { label: 'Edit override', onClick: () => editCommission(item) },
+  { label: 'Delete override', danger: true, onClick: () => deleteCommission(item._id) },
+]
+
 const deleteCommission = async (id: string) => {
   const confirmed = await confirm({
     title: 'Delete Commission',

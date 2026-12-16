@@ -380,6 +380,11 @@ const refreshData = async () => {
   await fetchBotEvents()
 }
 
+const fraudActions = (booking: any) => [
+  { label: 'Approve & issue ticket', onClick: () => approveBooking(booking) },
+  { label: 'Reject & refund', danger: true, onClick: () => rejectBooking(booking) },
+]
+
 const approveBooking = async (booking: any) => {
   const confirmed = await confirm({
     title: 'Booking Approved',
