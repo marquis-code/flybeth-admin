@@ -1,10 +1,10 @@
 <template>
-  <div class="p-4 lg:p-4 space-y-5">
-    
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <div class="flex h-full min-h-0 flex-col overflow-hidden bg-[#f0f2f5]">
+
+    <div class="flex shrink-0 flex-col justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3 md:flex-row md:items-center">
       <div>
-        <h1 class="text-3xl  text-gray-900 ">Support & Outreach</h1>
-        <p class="text-sm text-gray-500 font-medium mt-1">Manage user inquiries and newsletter subscriptions.</p>
+        <h1 class="text-xl font-black text-gray-900">Support &amp; Outreach</h1>
+        <p class="mt-0.5 text-xs font-medium text-gray-500">Manage user inquiries and newsletter subscriptions.</p>
       </div>
       
       <div class="flex items-center gap-2 p-1 bg-gray-100 rounded-xl w-fit">
@@ -21,12 +21,13 @@
     </div>
 
     <!-- ── Live Chats Tab ── -->
-    <div v-if="activeTab === 'live_chats'" class="relative h-[80vh] min-h-[600px] bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
+    <div v-if="activeTab === 'live_chats'" class="relative min-h-0 flex-1 overflow-hidden bg-[#f0f2f5]">
       <SupportChatInterface />
     </div>
 
     <!-- ── Newsletter Tab ── -->
-    <div v-if="activeTab === 'newsletter'" class="bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
+    <div v-if="activeTab === 'newsletter'" class="min-h-0 flex-1 overflow-y-auto p-4">
+      <div class="bg-white border border-gray-200 overflow-hidden">
       <div class="p-4 border-b border-gray-200 flex items-center justify-between">
         <h3 class="font-bold text-gray-800">Newsletter Subscriptions</h3>
         <button @click="fetchSubscriptions" class="p-2 hover:bg-gray-50 rounded-lg text-gray-400">
@@ -70,10 +71,12 @@
           </tbody>
         </table>
       </div>
+      </div>
     </div>
 
     <!-- ── Inquiries Tab ── -->
-    <div v-if="activeTab === 'inquiries'" class="bg-white rounded-none border border-gray-200 shadow-none overflow-hidden">
+    <div v-if="activeTab === 'inquiries'" class="min-h-0 flex-1 overflow-y-auto p-4">
+      <div class="bg-white border border-gray-200 overflow-hidden">
       <div class="p-4 border-b border-gray-200 flex items-center justify-between">
         <h3 class="font-bold text-gray-800">Contact Inquiries</h3>
         <button @click="fetchInquiries" class="p-2 hover:bg-gray-50 rounded-lg text-gray-400">
@@ -129,6 +132,7 @@
             </tr>
           </tbody>
         </table>
+      </div>
       </div>
     </div>
 
@@ -255,7 +259,7 @@ onMounted(() => {
 })
 
 definePageMeta({
-  layout: 'admin',
+  layout: 'support',
 })
 </script>
 
