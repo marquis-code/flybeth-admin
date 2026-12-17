@@ -16,6 +16,12 @@ export const adminApiFactory = {
     getBookings(params?: any) {
         return GATEWAY_ENDPOINT_WITH_AUTH.get("/admin/bookings", { params });
     },
+    getEmailLogs(params?: any) {
+        return GATEWAY_ENDPOINT_WITH_AUTH.get("/admin/email-logs", { params });
+    },
+    getEmailLog(id: string) {
+        return GATEWAY_ENDPOINT_WITH_AUTH.get(`/admin/email-logs/${id}`);
+    },
     getSystemHealth() {
         return GATEWAY_ENDPOINT_WITH_AUTH.get("/admin/system-health");
     },

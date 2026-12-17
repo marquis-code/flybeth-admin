@@ -195,6 +195,14 @@
           </div>
         </div>
 
+        <NuxtLink
+          :to="{ path: '/dashboard/bookings/emails', query: { search: selectedBooking.pnr } }"
+          class="flex items-center justify-between rounded-2xl border border-brand-blue/15 bg-brand-blue/5 px-4 py-3 text-sm font-bold text-brand-blue hover:bg-brand-blue/10 transition"
+        >
+          <span>View all emails sent for this booking</span>
+          <span aria-hidden="true">→</span>
+        </NuxtLink>
+
         <!-- Customer & Agent Info -->
         <div class="space-y-4">
           <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider">Contact & Agent</h4>
@@ -233,6 +241,16 @@
           </div>
           <div v-if="!selectedBooking.flights?.length && !selectedBooking.stays?.length" class="text-sm text-gray-500">
             No specific service details available.
+          </div>
+        </div>
+
+        <!-- Supplier ticket information -->
+        <div v-if="selectedBooking.supplierPnr || selectedBooking.ticketNumbers?.length || selectedBooking.remoteOrderId" class="space-y-4">
+          <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider">Airline Ticket</h4>
+          <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 space-y-2">
+            <p class="text-sm text-gray-700"><span class="font-bold">Airline PNR:</span> <span class="font-mono font-black text-emerald-900">{{ selectedBooking.supplierPnr || '—' }}</span></p>
+            <p class="text-sm text-gray-700"><span class="font-bold">Ticket number(s):</span> <span class="font-mono">{{ selectedBooking.ticketNumbers?.length ? selectedBooking.ticketNumbers.join(', ') : '—' }}</span></p>
+            <p v-if="selectedBooking.remoteOrderId" class="text-[11px] text-gray-500 break-all">Supplier order: {{ selectedBooking.remoteOrderId }}</p>
           </div>
         </div>
 
